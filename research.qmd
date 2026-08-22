@@ -1,56 +1,70 @@
 ---
-title: ""
+title: "Research"
+description: "Selected research on ocean waves, floating structures, experiments, and reduced-order models."
 format:
   html:
     title-block: false
 ---
 
-::: {.section-page}
+::: {.collection-page}
 
-# Research
-
-This section presents broader research themes and the scientific context tying the work together.
+```{=html}
+<header class="collection-header">
+  <div>
+    <p class="eyebrow">Selected research</p>
+    <h1>Questions grounded in physical systems.</h1>
+  </div>
+  <p class="collection-header__dek">I study marine-energy systems by moving between first-principles models, controlled experiments, environmental records, and interpretable statistical models.</p>
+</header>
 
 <div class="project-list">
 
-<div class="project-item">
-<a class="project-link" href="research/pacwave-nonlinear-wave-propagation.qmd">
-<div class="project-number">1.1</div>
-<div class="project-text">
-<div class="project-title">Nonlinear Wave Propagation and Structural Response Analysis for PacWave South</div>
-<div class="project-tags">
-<span class="project-tag">time series analysis</span>
-<span class="project-tag">dynamics simulation</span>
-<span class="project-tag">wave energy</span>
-<span class="project-tag">nonlinear modeling</span>
-<span class="project-tag">ocean engineering</span>
-<span class="project-tag">statistical characterization</span>
-</div>
-</div>
+<a class="project-card" href="research/pacwave-nonlinear-wave-propagation.html">
+  <span class="project-card__meta">Nonlinear waves · Extreme response</span>
+  <div>
+    <h2>Nonlinear forcing preserves the heavy tails that matter for WEC response.</h2>
+    <p>Measured time series, nonlinear propagation, and device simulation show why mean power alone can miss design-relevant extremes.</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">→</span>
 </a>
-</div>
 
-<div class="project-divider"></div>
-
-<div class="project-item">
-<a class="project-link" href="research/pacwave-mooring-load-prediction.qmd">
-<div class="project-number">1.2</div>
-<div class="project-text">
-<div class="project-title">Mooring Line Load Prediction and Anchor Sensitivity for PacWave South</div>
-<div class="project-tags">
-<span class="project-tag">mooring dynamics</span>
-<span class="project-tag">extreme value analysis</span>
-<span class="project-tag">fatigue screening</span>
-<span class="project-tag">numerical simulation</span>
-<span class="project-tag">ocean engineering</span>
-<span class="project-tag">model validation</span>
-</div>
-</div>
+<a class="project-card" href="research/pacwave-mooring-load-prediction.html">
+  <span class="project-card__meta">Mooring dynamics · Long-term loads</span>
+  <div>
+    <h2>A few sea states dominate simulated mooring fatigue demand.</h2>
+    <p>Coupled time-domain simulations identify the governing leg for extremes and a compact set of conditions for fatigue screening.</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">→</span>
 </a>
-</div>
 
-<div class="project-divider"></div>
+<a class="project-card" href="data-analysis/beam-point-identification.html">
+  <span class="project-card__meta">Wave-basin experiments · Measurement</span>
+  <div>
+    <h2>Geometry turns inconsistent motion-capture records into an analysis-ready archive.</h2>
+    <p>A classifier identifies beam, calibration, and field markers without relying on unstable labels across the experimental campaign.</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">→</span>
+</a>
+
+<a class="project-card" href="physics-based-simulation/simulating-wec-arrays-in-wamit.html">
+  <span class="project-card__meta">Hydrodynamics · Array interaction</span>
+  <div>
+    <h2>Resolving how two wave-energy devices modify one another’s wave field.</h2>
+    <p>Frequency-domain hydrodynamics links device geometry, scattering, radiation, spacing, and directional response.</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">→</span>
+</a>
+
+<a class="project-card" href="data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html">
+  <span class="project-card__meta">Reduced-order modeling · Interpretation</span>
+  <div>
+    <h2>Twelve polynomial terms capture the dominant WEC-array power response.</h2>
+    <p>A reduced model reproduces the main response surface and makes sensitivity to wave height and period explicit.</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">→</span>
+</a>
 
 </div>
+```
 
 :::

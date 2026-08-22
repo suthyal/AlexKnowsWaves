@@ -1,1 +1,1 @@
-Sitemap: https://suthyal.github.io/alex-sutherland-site/sitemap.xml
+Sitemap: https://suthyal.github.io/AlexKnowsWaves/sitemap.xml

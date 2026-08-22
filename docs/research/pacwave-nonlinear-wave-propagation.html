@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.35">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="A study of how nonlinear wave propagation changes extreme-event statistics and simulated wave-energy-converter response.">
 
-<title>pacwave-nonlinear-wave-propagation – Alex Sutherland</title>
+<title>Nonlinear Waves and Extreme WEC Response – Alex Sutherland</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,16 +27,50 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<link href="../assets/icons/siteLogo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/icons/siteLogo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -69,175 +104,201 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Nonlinear Waves and Extreme WEC Response – Alex Sutherland">
+<meta property="og:description" content="A study of how nonlinear wave propagation changes extreme-event statistics and simulated wave-energy-converter response.">
+<meta property="og:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/pacwave-nonlinear-wave-propagation/PacWaveSouthTestingSite.jpg">
+<meta property="og:site_name" content="Alex Sutherland">
+<meta name="twitter:title" content="Nonlinear Waves and Extreme WEC Response – Alex Sutherland">
+<meta name="twitter:description" content="A study of how nonlinear wave propagation changes extreme-event statistics and simulated wave-energy-converter response.">
+<meta name="twitter:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/pacwave-nonlinear-wave-propagation/PacWaveSouthTestingSite.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body>
+<body class="nav-fixed fullcontent quarto-light">
 
-
-
-
-
-<section id="nonlinear-wave-propagation-and-structural-response-analysis-for-pacwave-south" class="project-page">
-<h1>1.1 Nonlinear Wave Propagation and Structural Response Analysis for PacWave South</h1>
-<div>
-<blockquote>
-<p><strong>Full report</strong></p>
-<p>This page is adapted from the full Task 4 research report, available <a href="../assets/pdfs/pacwave-task4-report.pdf">here</a>.</p>
-</blockquote>
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Alex Sutherland</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../outputs.html"> 
+<span class="menu-text">Outputs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
 </div>
-<h2 id="overview" class="anchored">Overview</h2>
-<p>This project examined how nonlinear wave propagation changes the statistical character of ocean-wave forcing and how those changes carry through into wave energy converter response. The motivating question was practical: if a device is simulated with a standard linear wave model, what behavior is missed when the true sea state contains stronger non-Gaussian structure?</p>
-<p>The report addressed that question in three stages. First, it characterized the PacWave South site and compared available wave datasets. Second, it selected an appropriate nonlinear propagation model for PacWave-like conditions. Third, it propagated measured wave time series under both linear and nonlinear models, used those wave fields as forcing in WEC-Sim, and compared the resulting device response.</p>
-<p>The main conclusion was not that nonlinear modeling dramatically changes mean absorbed power. Instead, the report showed something more targeted and more important for design: nonlinear propagation preserves elevated kurtosis and makes extreme wave events more common, and those changes are reflected in the WEC response as well.</p>
-<!-- Full report Figure 1: PacWave South Testing Site -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Nonlinear Waves and Extreme WEC Response</h1>
+</div>
+
+<div>
+  <div class="description">
+    A study of how nonlinear wave propagation changes extreme-event statistics and simulated wave-energy-converter response.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="article-shell">
+<p class="article-kicker">
+Selected research · Nonlinear waves
+</p>
+<section id="nonlinear-forcing-preserves-the-heavy-tails-that-matter-for-wec-response." class="level1">
+<h1>Nonlinear forcing preserves the heavy tails that matter for WEC response.</h1>
+<p class="article-dek">
+Mean absorbed power changed little between linear and nonlinear forcing, but the nonlinear cases retained heavier-tailed wave and heave statistics—the part of the response most relevant to extremes.
+</p>
+<div class="article-meta">
+<div>
+<strong>System</strong>Point-absorber WEC
+</div>
+<div>
+<strong>Evidence</strong>Measured wave records and simulation
+</div>
+<div>
+<strong>Focus</strong>Extreme response statistics
+</div>
+</div>
+<section id="key-findings" class="level2 key-findings">
+<h2 data-anchor-id="key-findings">Key findings</h2>
+<ul>
+<li>Linear propagation rapidly moved wave statistics toward a Gaussian baseline.</li>
+<li>Nonlinear Schrödinger propagation retained elevated kurtosis over distance.</li>
+<li>The difference carried into simulated heave response even when mean absorbed power remained similar.</li>
+</ul>
+</section>
+<section id="research-question" class="level2">
+<h2 data-anchor-id="research-question">Research question</h2>
+<p>Wave-energy studies often emphasize average power. Structural excursions, mooring loads, and survivability are controlled by a different part of the distribution: rare events in the upper tail. The question here was whether a linear wave description can reproduce those events well enough for design-oriented simulation.</p>
+<p>The comparison separated two effects that are easy to conflate:</p>
+<ol type="1">
+<li>changes in mean energy capture, and</li>
+<li>changes in the probability of unusually large waves and motions.</li>
+</ol>
 <div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img src="../assets/images/pacwave-nonlinear-wave-propagation/PacWaveSouthTestingSite.jpg" class="img-fluid"></p>
+<figure class="figure">
+<p><img src="../assets/images/pacwave-nonlinear-wave-propagation/PacWaveSouthTestingSite.jpg" class="img-fluid figure-img"></p>
 <figcaption>PacWave South testing site and berth region.</figcaption>
 </figure>
 </div>
-<h2 id="why-this-problem-matters" class="anchored">Why this problem matters</h2>
-<p>For wave energy systems, average behavior is only part of the design problem. Mooring loads, structural excursions, and survivability are strongly influenced by rare events and heavy-tailed response statistics. A model that reproduces the mean response while underrepresenting extremes can still be inadequate for engineering decisions.</p>
-<p>That is why the report focused on skewness, kurtosis, and extreme-event probability rather than only on mean quantities. The project’s core argument was that nonlinearity matters not because it necessarily changes the average sea state, but because it changes the distribution of events around that average.</p>
-<h2 id="site-characterization-and-data-selection" class="anchored">Site characterization and data selection</h2>
-<p>The work began with PacWave South, a grid-connected open-ocean test site offshore of Newport, Oregon. The report then compared three wave-data sources:</p>
-<ul>
-<li>PacWave Spotter buoy data</li>
-<li>regional hindcast data</li>
-<li>Ekofisk North Sea laser-altimeter time series</li>
-</ul>
-<p>The key distinction was that the Spotter and hindcast products primarily provided wave statistics or spectra, while the North Sea record provided raw measured time series. Because the project needed model-independent time histories that could be propagated under both linear and nonlinear assumptions, the North Sea dataset was selected as the most useful forcing source.</p>
-<p>A major part of the study was therefore not just simulation, but choosing a forcing dataset that preserved the information needed to test nonlinear evolution properly.</p>
-<!-- Full report Figure 11: Contour Plot of Hs and Tp for the Ekofisk North Sea data for 2002–2020 -->
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img src="../assets/images/pacwave-nonlinear-wave-propagation/NorthSea_Hs_Tp_Contour.svg" class="img-fluid"></p>
-<figcaption>Example contour view of sea-state coverage in the North Sea dataset.</figcaption>
-</figure>
-</div>
-<h2 id="why-a-nonlinear-model-was-needed" class="anchored">Why a nonlinear model was needed</h2>
-<p>A central point of the report is that spectra and bulk statistics already carry modeling assumptions. In particular, standard linear random-wave analysis assumes that the free surface can be represented as a superposition of sinusoids,</p>
-<p><span class="math display">\[
-\eta(t) = \sum_{i=1}^{\infty} a_i \sin(\omega_i t + \phi_i).
-\]</span></p>
-<p>That assumption is useful, but it also fixes the statistical structure of the wave field. Under the linear framework, amplitude statistics are taken to be Gaussian, and wave-height statistics become Rayleigh-distributed. The report used this as the baseline against which nonlinear behavior was compared.</p>
-<p>From there, the project considered two nonlinear models:</p>
-<ul>
-<li>the Korteweg–de Vries equation for shallow-water behavior</li>
-<li>the nonlinear Schrödinger equation for deep to intermediate water</li>
-</ul>
-<p>The final model choice was based on PacWave-like wave conditions, bandwidth, and depth regime. The report concluded that the nonlinear Schrödinger equation was the better choice because PacWave South conditions lie mainly in the deep-to-intermediate range and are approximately narrow-banded.</p>
-<p>The NLS envelope equation was written in the report as</p>
-<p><span class="math display">\[
-i(\psi_t + C_g \psi_x) + \mu \psi_{xx} + \nu |\psi|^2 \psi = 0.
-\]</span></p>
-<p>Here, <span class="math inline">\(\psi\)</span> is the wave envelope, <span class="math inline">\(C_g\)</span> is the group velocity, and the nonlinear term <span class="math inline">\(|\psi|^2 \psi\)</span> allows the model to preserve effects that are absent in a purely linear propagator.</p>
-<h2 id="simulation-workflow" class="anchored">Simulation workflow</h2>
-<p>Once the data source and wave model were selected, the workflow moved from site characterization to device simulation.</p>
-<p>The North Sea records were first segmented into approximately 54-minute windows. That duration was chosen to preserve enough waves to estimate skewness and kurtosis reliably while also matching a power-of-two record length for FFT-based processing. Each time series was then propagated at a sequence of distances using both linear and nonlinear evolution models.</p>
-<p>Those propagated wave records were used as forcing functions in WEC-Sim for a LUPA point absorber, with analysis focused on float heave response. The device model also included a peak-period-based PTO damping scheme, so the workflow connected wave statistics, device dynamics, and absorbed power within one simulation chain.</p>
-<!-- Full report Figure 18: Data qualification and simulation process -->
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img src="../assets/images/pacwave-nonlinear-wave-propagation/SimulationWorkflow.png" class="img-fluid"></p>
-<figcaption>Data qualification and simulation workflow.</figcaption>
-</figure>
-</div>
-<h2 id="statistical-metrics-used-in-the-comparison" class="anchored">Statistical metrics used in the comparison</h2>
-<p>The report used skewness and kurtosis as the main low-order indicators of non-Gaussian behavior. Skewness was used to measure asymmetry in the free-surface distribution, while kurtosis measured tail heaviness and concentration around the mean.</p>
-<p>The skewness was defined as</p>
-<p><span class="math display">\[
-s
-=
-\frac{\mathbb{E}[(\eta-\mu)^3]}{\sigma^3},
-\]</span></p>
-<p>and the kurtosis as</p>
-<p><span class="math display">\[
-\kappa
-=
-\frac{\mathbb{E}[(\eta-\mu)^4]}{\sigma^4}.
-\]</span></p>
-<p>For a Gaussian process, the skewness is zero and the kurtosis is three. In practice, the report emphasized that elevated kurtosis is especially important because it indicates a greater likelihood of large-magnitude events.</p>
-<p>The project then fit Pearson distributions to the measured moments in order to estimate excess tail area. This gave a more direct way to compare how much more likely extremes became once nonlinear propagation was retained.</p>
-<h2 id="what-changed-under-nonlinear-propagation" class="anchored">What changed under nonlinear propagation</h2>
-<p>One of the clearest results in the report is that linear propagation rapidly drives the wave statistics back toward the Gaussian baseline, while nonlinear propagation preserves elevated kurtosis over distance.</p>
-<p>That result appeared first in the wave input itself. When representative time series were propagated under linear theory, their skewness and kurtosis moved quickly toward the linear-theory reference point on the skewness–kurtosis plots. Under NLS propagation, the skewness still diminished, but the larger kurtosis values were better preserved.</p>
-<p>The same pattern then appeared in the WEC response. WEC-Sim includes some nonlinearity internally, so even linear input can generate mildly nonlinear response statistics. But when the forcing came from nonlinearly propagated waves, the heave motion retained systematically larger kurtosis and therefore a greater prevalence of extremes.</p>
-<!-- Full report Figure 24: Contour plots of skewness and kurtosis for 5000m of wave propagation -->
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img src="../assets/images/pacwave-nonlinear-wave-propagation/SkewnessKurtosis.svg" class="img-fluid"></p>
-<figcaption>Representative skewness–kurtosis result for propagated cases.</figcaption>
-</figure>
-</div>
-<h2 id="why-the-equations-of-motion-still-matter" class="anchored">Why the equations of motion still matter</h2>
-<p>The report did not present this as a purely wave-statistics problem. The point was to understand how wave-model choice affects actual device behavior in WEC-Sim.</p>
-<p>The governing equation of motion used in the report was</p>
-<p><span class="math display">\[
-M \ddot{X}
-=
-\vec{F}_{\mathrm{exc}}(t)
-+
-\vec{F}_{\mathrm{rad}}(t)
-+
-\vec{F}_{\mathrm{pto}}(t)
-+
-\vec{F}_{v}
-+
-\vec{F}_{me}(t)
-+
-\vec{F}_{B}(t)
-+
-\vec{F}_{m}(t).
-\]</span></p>
-<p>This matters because the device response is not just a filtered copy of the wave elevation. It is shaped by excitation, radiation, PTO behavior, buoyancy, viscous effects, Morison-type forcing, and mooring response.</p>
-<p>For the PTO model, the report also used the instantaneous absorbed-power relation</p>
-<p><span class="math display">\[
-P_{\mathrm{pto}} = -F_{\mathrm{pto}} X_{\mathrm{rel}}.
-\]</span></p>
-<p>This helps explain why the project looked separately at mean power capture and tail behavior. Mean absorbed power is dominated by the typical motion range, while structural and survivability concerns are more sensitive to the upper tail of the response.</p>
-<h2 id="power-versus-extremes" class="anchored">Power versus extremes</h2>
-<p>A particularly useful outcome of the project is that it separates two engineering questions that are often blurred together.</p>
-<p>The first is whether nonlinear forcing substantially changes average power capture.</p>
-<p>The second is whether nonlinear forcing changes the probability of large motions and extreme events.</p>
-<p>The report’s answer was that average power capture under the peak-period PTO scheme remained broadly similar between linear and nonlinear forcing, while the extreme-event statistics changed more meaningfully. That is the central design implication: nonlinearity may not dominate the mean, but it matters in the tails.</p>
-<!-- Full report Figure 26: Instantaneous WEC power output using a peak period control scheme -->
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img src="../assets/images/pacwave-nonlinear-wave-propagation/PowerOutputs.png" class="img-fluid"></p>
-<figcaption>Instantaneous WEC power output for linear and nonlinear forcing.</figcaption>
-</figure>
-</div>
-<h2 id="design-implication" class="anchored">Design implication</h2>
-<p>The report closed by proposing a practical simplified procedure for incorporating nonlinear analysis into WEC design studies.</p>
-<p>The recommendation was not that every case requires a full nonlinear treatment from the start. Instead, the suggested workflow was:</p>
-<ol type="1">
-<li>characterize whether the site is in the depth and bandwidth range where NLS-type modeling is appropriate</li>
-<li>work with time series directly when possible</li>
-<li>ensure that the analyzed test set includes sufficiently high-kurtosis cases</li>
-<li>evaluate dynamics with those higher-kurtosis inputs included in the design envelope</li>
-</ol>
-<p>That recommendation follows directly from the project’s main result: the most important difference between linear and nonlinear forcing showed up in the prevalence of extremes, not just in the average response.</p>
-<h2 id="role-in-the-broader-research-program" class="anchored">Role in the broader research program</h2>
-<p>This report sits at the intersection of ocean-wave statistics, nonlinear propagation, and WEC dynamics. It connects site characterization to model selection, then links wave-model choice directly to simulated device response.</p>
-<p>More broadly, the project argues for a shift in emphasis. If a wave-energy study is concerned only with average absorbed power, a linear model may appear sufficient. But if the study is concerned with extreme response, mooring loads, survivability, or heavy-tailed motion statistics, then the nonlinear structure of the forcing becomes much more important.</p>
-<p>That is the main contribution of this work: it shows, with a concrete simulation workflow, that preserving nonlinear wave statistics changes what kinds of events a device is likely to experience, even when the mean energy picture looks almost unchanged.</p>
 </section>
+<section id="evidence-and-scope" class="level2">
+<h2 data-anchor-id="evidence-and-scope">Evidence and scope</h2>
+<p>The study considered conditions relevant to PacWave South, an open-ocean test site off Newport, Oregon. Raw surface-elevation records were required because a spectrum alone does not preserve the phase information and non-Gaussian structure needed for a controlled propagation comparison.</p>
+<p>Available PacWave products supplied site statistics and spectra, while the selected Ekofisk North Sea archive supplied measured time histories. Those records were used as physically observed forcing examples under PacWave-like depth and bandwidth considerations; they were not presented as direct measurements from PacWave. That distinction limits site-specific claims but enables a clean comparison between linear and nonlinear evolution of the same input record.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/images/pacwave-nonlinear-wave-propagation/NorthSea_Hs_Tp_Contour.svg" class="img-fluid figure-img"></p>
+<figcaption>Sea-state coverage in the measured North Sea archive used for time-series forcing.</figcaption>
+</figure>
+</div>
+</section>
+<section id="linear-and-nonlinear-propagation" class="level2">
+<h2 data-anchor-id="linear-and-nonlinear-propagation">Linear and nonlinear propagation</h2>
+<p>The linear baseline represents the surface elevation as a superposition of sinusoidal components,</p>
+<p><span class="math display">\[
+\eta(t)=\sum_i a_i\sin(\omega_i t+\phi_i).
+\]</span></p>
+<p>This representation is useful and computationally efficient, but it tends toward Gaussian surface-elevation statistics and Rayleigh wave-height statistics. It does not retain nonlinear envelope interactions that can concentrate energy into rare events.</p>
+<p>For the deep-to-intermediate, approximately narrow-banded conditions considered here, the nonlinear comparison used the nonlinear Schrödinger equation,</p>
+<p><span class="math display">\[
+i(\psi_t+C_g\psi_x)+\mu\psi_{xx}+\nu|\psi|^2\psi=0,
+\]</span></p>
+<p>where <span class="math inline">\(\psi\)</span> is the complex wave envelope and the cubic term allows amplitude-dependent evolution.</p>
+<p>Measured records were divided into approximately 54-minute segments, propagated over a sequence of distances under both assumptions, and then supplied to WEC-Sim as forcing for a Laboratory Upgrade Point Absorber model.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/images/pacwave-nonlinear-wave-propagation/SimulationWorkflow.png" class="img-fluid figure-img"></p>
+<figcaption>From measured wave records to linear and nonlinear propagation, statistical qualification, and WEC response.</figcaption>
+</figure>
+</div>
+</section>
+<section id="what-changed" class="level2">
+<h2 data-anchor-id="what-changed">What changed</h2>
+<p>Skewness and kurtosis provided compact measures of asymmetry and tail weight. For a Gaussian process, skewness is zero and kurtosis is three. Elevated kurtosis indicates that large deviations occur more often than a Gaussian model would predict.</p>
+<p>Under linear propagation, representative cases moved quickly toward the Gaussian reference. Under nonlinear propagation, skewness still diminished, but elevated kurtosis persisted farther downstream.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/images/pacwave-nonlinear-wave-propagation/SkewnessKurtosis.svg" class="img-fluid figure-img"></p>
+<figcaption>Representative skewness–kurtosis comparison after propagation.</figcaption>
+</figure>
+</div>
+<p>The WEC response showed the same qualitative distinction. WEC-Sim introduces additional nonlinear behavior, so even linear forcing can produce mildly non-Gaussian motion. Nonlinearly propagated forcing nevertheless produced systematically heavier-tailed heave response.</p>
+<p>Average PTO power told a more restrained story: the peak-period damping scheme produced broadly similar mean capture under the two forcing models. Nonlinearity therefore mattered most in the tails, not the mean.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/images/pacwave-nonlinear-wave-propagation/PowerOutputs.png" class="img-fluid figure-img"></p>
+<figcaption>Instantaneous PTO power under linear and nonlinear forcing.</figcaption>
+</figure>
+</div>
+</section>
+<section id="interpretation" class="level2">
+<h2 data-anchor-id="interpretation">Interpretation</h2>
+<p>The result argues against using average power as the sole test of whether a wave model is adequate. A linear model may be sufficient for an energy estimate while still understating the events that drive structural demand.</p>
+<p>A practical design study can use this insight selectively: identify whether the depth and bandwidth support an envelope model, preserve measured time histories when possible, and ensure that high-kurtosis cases are included in the response envelope.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 data-anchor-id="limitations">Limitations</h2>
+<p>The forcing records came from the North Sea rather than PacWave itself, and the device response was numerical rather than a direct open-ocean validation. The study therefore establishes a mechanism and a modeling sensitivity, not a site-certified prediction of PacWave extremes. Future work should repeat the comparison with PacWave time histories and quantify uncertainty in the nonlinear coefficients and device model.</p>
+<div class="output-link">
+<p><strong>Full technical report</strong> <a href="../assets/pdfs/pacwave-task4-report.pdf">Download the complete analysis (PDF)</a></p>
+</div>
+</section>
+</section>
+</div>
 
 
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-    tabsets.forEach(function(tabset) {
-      const tabby = new Tabby('#' + tabset.id);
-    });
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -302,7 +363,7 @@ P_{\mathrm{pto}} = -F_{\mathrm{pto}} X_{\mathrm{rel}}.
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/suthyal\.github\.io\/alex-sutherland-site\/");
+        var filterRegex = new RegExp("https:\/\/suthyal\.github\.io\/AlexKnowsWaves\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -316,6 +377,11 @@ P_{\mathrm{pto}} = -F_{\mathrm{pto}} X_{\mathrm{rel}}.
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -329,7 +395,7 @@ P_{\mathrm{pto}} = -F_{\mathrm{pto}} X_{\mathrm{rel}}.
         },
         interactive: true,
         interactiveBorder: 10,
-        theme: 'light-border',
+        theme: 'quarto',
         placement: 'bottom-start',
       };
       if (contentFn) {
@@ -629,6 +695,26 @@ P_{\mathrm{pto}} = -F_{\mathrm{pto}} X_{\mathrm{rel}}.
     }
   });
   </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Alex Sutherland</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/suthyal">
+<p>GitHub</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

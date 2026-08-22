@@ -1,55 +1,14 @@
 ---
-title: ""
+title: "Mathematical Notes"
+description: "Notes on complex analysis, geometry, eigenfunctions, and water-wave theory."
 format:
   html:
     title-block: false
 ---
 
-::: {.section-page}
-
-# Mathematics
-
-This section includes expository mathematical writing, concepts, and links to longer technical work.
-
-<div class="project-list">
-
-<div class="project-item">
-<a class="project-link" href="mathematics/mathematical-bridges.qmd" aria-label="4.1 Mathematical Bridges: Complex Functions, Algebra, and Geometry">
-<div class="project-number">4.1</div>
-<div class="project-text">
-<div class="project-title">Mathematical Bridges: Complex Functions, Algebra, and Geometry</div>
-<div class="project-tags">
-<span class="project-tag">complex analysis</span>
-<span class="project-tag">Riemann sphere</span>
-<span class="project-tag">rational maps</span>
-<span class="project-tag">Möbius transformations</span>
-<span class="project-tag">expository writing</span>
-</div>
-</div>
-</a>
-</div>
-
-<div class="project-divider"></div>
-
-<div class="project-item">
-<a class="project-link" href="mathematics/eigenvectors-and-water-waves.qmd">
-<div class="project-number">4.2</div>
-<div class="project-text">
-<div class="project-title">Eigenvectors and Water Waves</div>
-<div class="project-tags">
-<span class="project-tag">linear algebra</span>
-<span class="project-tag">eigenvalues</span>
-<span class="project-tag">separation of variables</span>
-<span class="project-tag">water waves</span>
-<span class="project-tag">PDE intuition</span>
-<span class="project-tag">expository writing</span>
-</div>
-</div>
-</a>
-</div>
-
-<div class="project-divider"></div>
-
-</div>
-
+::: {.collection-page}
+```{=html}
+<header class="collection-header"><div><p class="eyebrow">Mathematical notes</p><h1>Ideas worth explaining carefully.</h1></div><p class="collection-header__dek">Expositions connecting abstract structure to geometric and physical intuition.</p></header>
+<div class="project-list"><a class="project-card" href="mathematics/mathematical-bridges.html"><span class="project-card__meta">Complex analysis</span><div><h2>Rational maps on the Riemann sphere.</h2><p>How compactification links analytic, algebraic, and geometric viewpoints.</p></div><span class="project-card__arrow">→</span></a><a class="project-card" href="mathematics/eigenvectors-and-water-waves.html"><span class="project-card__meta">Water-wave theory</span><div><h2>Why water-wave modes are eigenfunctions.</h2><p>How linear operators and boundary conditions select oscillatory and depth-dependent structure.</p></div><span class="project-card__arrow">→</span></a></div>
+```
 :::

@@ -1,0 +1,43 @@
+---
+title: "Notes"
+description: "Mathematical notes connecting analysis, geometry, and water-wave theory."
+format:
+  html:
+    title-block: false
+---
+
+::: {.collection-page}
+
+```{=html}
+<header class="collection-header">
+  <div>
+    <p class="eyebrow">Mathematical notes</p>
+    <h1>Ideas worth explaining carefully.</h1>
+  </div>
+  <p class="collection-header__dek">Short expositions on the mathematical structures that recur in applied work: eigenfunctions, complex geometry, rational maps, and wave modes.</p>
+</header>
+
+<div class="project-list">
+
+<a class="project-card" href="mathematics/mathematical-bridges.html">
+  <span class="project-card__meta">Complex analysis · Geometry</span>
+  <div>
+    <h2>Rational maps on the Riemann sphere.</h2>
+    <p>Compactification turns analytic, algebraic, and geometric descriptions into views of the same structure.</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">→</span>
+</a>
+
+<a class="project-card" href="mathematics/eigenvectors-and-water-waves.html">
+  <span class="project-card__meta">Linear algebra · Water waves</span>
+  <div>
+    <h2>Why classical water-wave modes are eigenfunctions.</h2>
+    <p>Separation of variables reveals how linear operators, boundary conditions, wavenumber, and frequency select the familiar wave forms.</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">→</span>
+</a>
+
+</div>
+```
+
+:::

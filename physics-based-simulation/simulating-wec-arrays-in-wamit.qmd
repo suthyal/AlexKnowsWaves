@@ -1,99 +1,89 @@
 ---
-title: ""
+title: "Hydrodynamic Interaction in WEC Arrays"
+description: "Frequency-domain modeling resolves scattering, radiation, shadowing, and coupled response in a two-device wave-energy array."
 format:
   html:
     title-block: false
 ---
 
-::: {.project-page}
+::: {.article-shell}
 
-# 3.1 Simulating Wave Energy Converter Arrays in WAMIT
+<p class="article-kicker">Selected research · Hydrodynamics</p>
+# Resolving how two wave-energy devices modify one another’s response.
 
-## A physics-based simulation workflow for modeling array hydrodynamics and wave-body interactions
+<p class="article-dek">A frequency-domain model connects device geometry to radiation, scattering, phase, and power across spacing and wave conditions.</p>
 
-::: {.callout-tip appearance="simple"}
-## Full report
+<div class="article-meta">
+  <div><strong>System</strong>Two-device WEC array</div>
+  <div><strong>Method</strong>Potential-flow hydrodynamics</div>
+  <div><strong>Output</strong>Array-response database</div>
+</div>
 
-This page is adapted from the full array-modeling report, available [here](../assets/pdfs/wec-array-final-solo-report.pdf).
+::: {.key-findings}
+## Research contribution
+
+- The model resolves the array as a coupled fluid–body system rather than two isolated devices.
+- Wave-field and response outputs expose scattering, shadowing, and phase differences between the floats.
+- A structured parameter study supplies the physics-based data used by the companion reduced-order model.
 :::
 
-## Overview
+## Research question
 
-This project focused on simulating a two-device wave energy converter array using a physics-based hydrodynamic workflow. The aim was not only to model the response of a single device, but to resolve how nearby devices modify one another through wave scattering, shadowing, and array interaction.
+When wave-energy converters operate near one another, each device changes the wave field experienced by the other. Performance therefore depends not only on the incident sea state and individual device response, but also on spacing, direction, radiation, and diffraction across the array.
 
-The simulation framework was built around WAMIT, a frequency-domain potential-flow solver widely used for linear wave-body interaction problems. In this study, WAMIT was used to generate the hydrodynamic response database that later supported reduced-order surrogate modeling. The result was a workflow that began with device geometry, passed through hydrodynamic coefficient generation, and ended with a structured simulation database over spacing and environmental conditions.
+The aim was to construct a model that preserved those interactions over enough environmental and geometric conditions to support both physical interpretation and later statistical reduction.
 
-![Laboratory Upgrade Point Absorber (LUPA): rendered model and experimental realization.](../assets/images/simulating-wec-arrays-in-wamit/LUPA_FIGURE.png)
+![Laboratory Upgrade Point Absorber: numerical geometry and experimental realization.](../assets/images/simulating-wec-arrays-in-wamit/LUPA_FIGURE.png)
 
-## Why WAMIT was used
+## From geometry to hydrodynamic coefficients
 
-For array studies, the main challenge is not only computing how one body responds to waves, but how bodies interact through the surrounding fluid field. That requires a framework that can capture excitation, radiation, and wave scattering consistently over many wave conditions.
+Device geometry was first reconstructed from physical dimensions and then prepared for WAMIT, a frequency-domain potential-flow solver. WAMIT computes the excitation, radiation, and diffraction quantities needed to solve the coupled linear response of multiple bodies.
 
-In the report, the simulation database was constructed from a **WAMIT-based hydrodynamic model of a two-device wave energy converter array**. The geometry was first built in Blender using device measurements, then prepared for WAMIT so the required frequency-domain hydrodynamic coefficients could be computed. Those coefficients supplied the linear interaction quantities needed to describe the coupled array response. 
+This distinction is central. A single-device model cannot reproduce how one float shadows another, how scattered waves change local forcing, or how radiation from one body alters the response of its neighbor.
 
-## Geometry and simulation setup
+## Reading the wave field
 
-The workflow began by defining the WEC geometry in Blender. The purpose of that step was to reproduce the device dimensions closely enough that the hydrodynamic model would be tied to a physically meaningful configuration rather than to an abstract shape.
+The surrounding field makes the interaction visible. Incident, diffracted, and radiated contributions combine to form regions of amplification and attenuation around the pair.
 
-Once the geometry was prepared, the model was transferred into WAMIT for frequency-domain analysis. The report describes this step as the point where the simulation begins producing the coefficients needed to characterize excitation, radiation, and the surrounding wave field. In other words, WAMIT acts as the engine that converts geometry and wave conditions into the hydrodynamic data needed for downstream interpretation and modeling. 
+![Representative WAMIT wave field for the two-device array.](../assets/images/simulating-wec-arrays-in-wamit/WAMITWaveField.svg)
 
-## What the wave field reveals
+These patterns are not decorative outputs. They explain why two nominally identical devices can experience different forcing and why array power cannot always be estimated by multiplying a single-device result.
 
-One of the clearest outputs from the WAMIT workflow is the surrounding wave field itself. That output is useful because it shows, directly and visually, how the presence of one device alters the incident environment of the other.
+## Coupled response and phase
 
-The report’s representative WAMIT wave-field figure highlights two features in particular:
+The model also resolves the relative phase of the two floats. Spacing and frequency determine whether their motions reinforce, oppose, or shift relative to one another. Reconstructed time histories make this phase structure easier to interpret than coefficients alone.
 
-- the two-device configuration itself,
-- and the resulting shadowing and scattering structure in the surrounding field.
+![Reconstructed response showing motion and phase differences between the two floats.](../assets/images/simulating-wec-arrays-in-wamit/TimeSeries.svg)
 
-This matters because the array problem is not just two isolated single-body problems placed side by side. The local wave environment of each device is modified by the other, and that interaction affects the response that is ultimately recorded in the simulation database. 
+Response-amplitude operators provide the complementary frequency-domain view. An RAO maps incident-wave amplitude to a selected motion or force response at each frequency, revealing resonant regions and differences between the two bodies.
 
-<!-- Full report Figure 3: Representative WAMIT wave-field output -->
-![Representative WAMIT wave-field output for the two-WEC array.](../assets/images/simulating-wec-arrays-in-wamit/WAMITWaveField.svg)
+![Representative response-amplitude operator for the array model.](../assets/images/simulating-wec-arrays-in-wamit/RAO.svg)
 
-## Dynamic response and phase structure
+## Building a reusable response database
 
-The hydrodynamic simulation is valuable not only because it generates coefficients, but because it helps explain how multiple bodies move relative to one another under wave forcing. In a two-device array, the relative timing of motions and forces matters: even when the devices are nominally similar, their responses can differ because each body experiences a wave environment modified by the other.
-
-That phase structure is one of the reasons array modeling is interesting. Motion histories can show that the two floats do not simply move in lockstep. Instead, the combination of spacing, frequency, and interaction effects creates phase differences and force differences across the array.
-
-![Example time-series comparison showing motion and phase structure for the two floats.](../assets/images/simulating-wec-arrays-in-wamit/TimeSeries.svg)
-
-## The frequency-domain point of view
-
-Because WAMIT is a frequency-domain solver, one of the most natural ways to interpret the results is through response amplitude operators. An RAO compresses the response information into a frequency-dependent transfer relationship, making it easier to see where the device is most responsive and how that response changes across conditions.
-
-This frequency-domain viewpoint is especially useful in early-stage modeling because it separates the wave-response structure from the later climatological and surrogate layers. Before asking where a site spends most of its time in \((H_s,T_p)\) space, or before fitting a reduced-order model, it is valuable to understand how the device responds as a hydrodynamic system.
-
-![Representative response amplitude operator used to interpret WEC response behavior.](../assets/images/simulating-wec-arrays-in-wamit/RAO.svg)
-
-## From simulation campaign to database
-
-The WAMIT results were not treated as isolated case studies. Instead, the report describes how they were used to populate a structured simulation database over the parameter space
+The parameter study varied
 
 $$
-(S, H_s, T_p, \mathrm{Dir}).
+(S,H_s,T_p,\mathrm{Dir}),
 $$
 
-By repeating the hydrodynamic modeling workflow over a selected grid in spacing and wave conditions, the study produced a lookup table of modeled array response. That database then became the foundation for later reduced-order modeling. This is an important design choice: rather than rerunning the full physics-based workflow for every new sea state, the simulation campaign is executed once to build a reusable dataset. 
+covering device spacing, significant wave height, peak period, and direction. The resulting database carries both environmental variation and the hydrodynamic coupling imposed by the geometry.
 
-## Why this matters for array modeling
+That database supports a companion study in which the simulated PTO response is compressed into a 12-term polynomial surrogate. The relationship between the two studies is deliberate: the hydrodynamic model supplies physical fidelity, while the reduced model supplies speed and interpretable sensitivity.
 
-The main contribution of the WAMIT stage is not just that it produces visually appealing wave fields. Its real value is that it encodes the physics of array interaction into a reusable response database.
+## What the model establishes
 
-That database carries several layers of information at once:
+The array should be treated as one coupled hydrodynamic system. Wave fields, RAOs, and phase-resolved motion all show that the response of each device depends on the presence and placement of the other.
 
-- device geometry,
-- hydrodynamic coupling,
-- scattering and shadowing effects,
-- and dependence on spacing and wave conditions.
+The model also creates a defensible path from geometry to performance mapping: define the bodies, compute the interaction coefficients, resolve response over a controlled parameter set, and only then reduce the data.
 
-Because of that, it can support later stages of analysis without losing the physical structure of the underlying simulation. In this project, that meant the WAMIT results could be reused to build a surrogate model for PTO power rather than forcing every downstream analysis to rerun the full hydrodynamic workflow. 
+## Limits
 
-## Closing note
+Potential-flow theory assumes inviscid, irrotational flow and linearized wave and body response. It does not directly capture viscous loss, strongly nonlinear free-surface behavior, or every control and mooring effect. Experimental comparison is therefore important before using the model outside the conditions for which those assumptions are credible.
 
-This project represents the physics-based simulation layer of the broader WEC-array workflow. It starts from device geometry, moves through WAMIT-based hydrodynamic modeling, and produces a structured database that resolves how a two-device array interacts with the surrounding wave field.
-
-In that sense, the page is about more than just one solver. It shows how a frequency-domain hydrodynamic model can serve as the backbone of a larger modeling pipeline: one that begins with first-principles wave-body interaction and later supports reduced-order prediction, performance mapping, and environmental interpretation.
+<div class="output-link">
+  <strong>Full research report</strong>
+  <a href="../assets/pdfs/wec-array-final-solo-report.pdf">Download the combined hydrodynamic and surrogate study (PDF)</a>
+</div>
 
 :::

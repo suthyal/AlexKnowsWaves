@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.35">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="A mathematical note showing how operators, boundary conditions, and separation of variables select classical water-wave modes.">
 
-<title>eigenvectors-and-water-waves – Alex Sutherland</title>
+<title>Eigenfunctions and Water-Wave Modes – Alex Sutherland</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,16 +27,50 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<link href="../assets/icons/siteLogo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/icons/siteLogo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -69,162 +104,193 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Eigenfunctions and Water-Wave Modes – Alex Sutherland">
+<meta property="og:description" content="A mathematical note showing how operators, boundary conditions, and separation of variables select classical water-wave modes.">
+<meta property="og:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/og.png">
+<meta property="og:site_name" content="Alex Sutherland">
+<meta property="og:image:alt" content="Alex Sutherland — Ocean engineering and applied mathematics">
+<meta name="twitter:title" content="Eigenfunctions and Water-Wave Modes – Alex Sutherland">
+<meta name="twitter:description" content="A mathematical note showing how operators, boundary conditions, and separation of variables select classical water-wave modes.">
+<meta name="twitter:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/og.png">
+<meta name="twitter:image:alt" content="Alex Sutherland — Ocean engineering and applied mathematics">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body>
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Alex Sutherland</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../outputs.html"> 
+<span class="menu-text">Outputs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Eigenfunctions and Water-Wave Modes</h1>
+</div>
+
+<div>
+  <div class="description">
+    A mathematical note showing how operators, boundary conditions, and separation of variables select classical water-wave modes.
+  </div>
+</div>
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
+</header>
 
-<section id="eigenvectors-and-water-waves" class="project-page">
-<h1>4.2 Eigenvectors and Water Waves</h1>
-<h2 id="a-short-expository-note-connecting-linear-algebra-eigenfunctions-and-classical-water-wave-theory" class="anchored">A short expository note connecting linear algebra, eigenfunctions, and classical water-wave theory</h2>
-<h2 id="overview" class="anchored">Overview</h2>
-<p>This note connects a familiar idea from linear algebra to one of the standard solution methods in water-wave theory. The starting point is the eigenvalue problem for a matrix, where certain vectors are preserved in direction under a linear transformation and only rescaled by a characteristic value. The same structure reappears in differential equations, where the “vectors” become functions and the linear transformation becomes a differential operator. In that setting, the natural analogues of eigenvectors are eigenfunctions.</p>
-<p>That viewpoint is useful in wave mechanics because many of the governing equations are linear, and separation of variables reduces them to simpler one-dimensional problems. The resulting factors in space and time are selected by characteristic parameters such as the wavenumber <span class="math inline">\(k\)</span> and angular frequency <span class="math inline">\(\sigma\)</span>. In that sense, the classical water-wave solution can be read as an eigenfunction-based construction.</p>
-<h2 id="from-eigenvectors-to-eigenfunctions" class="anchored">From eigenvectors to eigenfunctions</h2>
-<p>For a matrix <span class="math inline">\(A\)</span>, a nonzero vector <span class="math inline">\(v\)</span> is an eigenvector if</p>
+
+<div class="article-shell">
+<p class="article-kicker">
+Mathematical note · Water-wave theory
+</p>
+<section id="why-classical-water-wave-modes-are-eigenfunctions." class="level1">
+<h1>Why classical water-wave modes are eigenfunctions.</h1>
+<p class="article-dek">
+Separation of variables turns the governing boundary-value problem into linked eigenvalue problems whose solutions determine oscillation, depth dependence, and dispersion.
+</p>
+<div class="article-meta">
+<div>
+<strong>Subject</strong>Linear water waves
+</div>
+<div>
+<strong>Structure</strong>Eigenfunctions
+</div>
+<div>
+<strong>Selection</strong>Boundary conditions
+</div>
+</div>
+<section id="central-idea" class="level2 key-findings">
+<h2 data-anchor-id="central-idea">Central idea</h2>
+<p>The familiar sinusoidal and hyperbolic factors in linear wave theory are not arbitrary guesses. They are functional modes preserved by the governing operators and selected by the bottom and free-surface boundary conditions.</p>
+</section>
+<section id="from-vectors-to-functions" class="level2">
+<h2 data-anchor-id="from-vectors-to-functions">From vectors to functions</h2>
+<p>For a matrix <span class="math inline">\(A\)</span>, an eigenvector satisfies</p>
 <p><span class="math display">\[
-Av = \lambda v,
+Av=\lambda v.
 \]</span></p>
-<p>where <span class="math inline">\(\lambda\)</span> is the associated eigenvalue. This equation identifies directions that are left unchanged by the action of <span class="math inline">\(A\)</span>, up to scaling. The usual computational route is to rewrite the problem as</p>
+<p>The transformation changes magnitude but not direction. A differential operator has the same structure, except that its eigenvectors are functions.</p>
+<p>For example,</p>
 <p><span class="math display">\[
-(A-\lambda I)v = 0,
+\frac{d^2}{dt^2}e^{i\omega t}=-\omega^2e^{i\omega t}.
 \]</span></p>
-<p>and then require a nontrivial solution by imposing</p>
+<p>The complex exponential is an eigenfunction of the second derivative, with eigenvalue <span class="math inline">\(-\omega^2\)</span>. Its real and imaginary parts supply the sine and cosine modes familiar from vibration and wave problems.</p>
+</section>
+<section id="separation-in-the-fluid-domain" class="level2">
+<h2 data-anchor-id="separation-in-the-fluid-domain">Separation in the fluid domain</h2>
+<p>For incompressible, irrotational flow, the velocity potential satisfies Laplace’s equation,</p>
 <p><span class="math display">\[
-\det(A-\lambda I)=0.
+\nabla^2\phi=0.
 \]</span></p>
-<p>The determinant condition produces the characteristic polynomial, whose roots are the eigenvalues.</p>
-<p>The same idea extends beyond matrices. More generally, a linear transformation <span class="math inline">\(T\)</span> satisfies</p>
+<p>In two dimensions, assume a separated spatial form <span class="math inline">\(\phi=X(x)Z(z)T(t)\)</span>. Dividing the spatial equation by <span class="math inline">\(XZ\)</span> gives</p>
 <p><span class="math display">\[
-T(v+w)=T(v)+T(w), \qquad T(cv)=c\,T(v).
+\frac{X''}{X}=-\frac{Z''}{Z}=-k^2,
 \]</span></p>
-<p>A differential operator is one of the most important examples. If <span class="math inline">\(T=\dfrac{d}{dt}\)</span>, then linear differential equations can often be interpreted as eigenvalue problems for <span class="math inline">\(T\)</span> or its powers.</p>
-<p>For instance, the undamped mass-spring equation</p>
+<p>and therefore</p>
 <p><span class="math display">\[
-m\frac{d^2x}{dt^2}+kx=0
+X''+k^2X=0,\qquad Z''-k^2Z=0.
 \]</span></p>
-<p>can be rewritten as</p>
-<p><span class="math display">\[
-\frac{d^2x}{dt^2} = -\frac{k}{m}x.
-\]</span></p>
-<p>This has the same form as an eigenvalue problem:</p>
-<p><span class="math display">\[
-T^2 x = \lambda x,
-\qquad \lambda = -\frac{k}{m}.
-\]</span></p>
-<p>Here the unknown is no longer a finite-dimensional vector but a function of time. Accordingly, the natural objects are eigenfunctions rather than eigenvectors.</p>
-<h2 id="why-oscillatory-functions-appear" class="anchored">Why oscillatory functions appear</h2>
-<p>A central feature of linear wave and vibration problems is that sinusoidal functions reproduce themselves under differentiation, up to a constant factor. This is why they arise so naturally in modal analysis and wave theory.</p>
-<p>Using the complex exponential, one may write</p>
-<p><span class="math display">\[
-e^{it} = \cos t + i \sin t.
-\]</span></p>
-<p>Differentiation preserves this form:</p>
-<p><span class="math display">\[
-\frac{d}{dt}e^{i\omega t} = i\omega e^{i\omega t},
-\qquad
-\frac{d^2}{dt^2}e^{i\omega t} = -\omega^2 e^{i\omega t}.
-\]</span></p>
-<p>So <span class="math inline">\(e^{i\omega t}\)</span> is an eigenfunction of the second-derivative operator, with eigenvalue <span class="math inline">\(-\omega^2\)</span>. Its real and imaginary parts, <span class="math inline">\(\cos(\omega t)\)</span> and <span class="math inline">\(\sin(\omega t)\)</span>, therefore provide the oscillatory building blocks for many physical systems.</p>
-<p>This is the bridge to water waves: once the governing equations are written in linear form, the solution factors are selected precisely because they behave like eigenfunctions under differentiation.</p>
-<h2 id="separation-of-variables-in-the-water-wave-setting" class="anchored">Separation of variables in the water-wave setting</h2>
-<p>In the linearized two-dimensional setting, incompressibility may be written as</p>
-<p><span class="math display">\[
-\nabla \cdot \mathbf{u} = 0,
-\]</span></p>
-<p>or in components,</p>
-<p><span class="math display">\[
-\frac{\partial u}{\partial x} + \frac{\partial w}{\partial z} = 0.
-\]</span></p>
-<p>If the flow is irrotational, one introduces a velocity potential <span class="math inline">\(\phi\)</span> such that the governing equation becomes Laplace’s equation:</p>
-<p><span class="math display">\[
-\nabla^2 \phi = 0.
-\]</span></p>
-<p>A standard step is to seek a separated solution of the form</p>
-<p><span class="math display">\[
-\phi(x,z,t)=X(x)Z(z)T(t).
-\]</span></p>
-<p>Substituting this into Laplace’s equation and dividing by the product <span class="math inline">\(XZT\)</span> gives a relation in which each term depends on only one variable. The spatial part separates into equations of the form</p>
-<p><span class="math display">\[
-\frac{X''(x)}{X(x)} = -\,\frac{Z''(z)}{Z(z)} = -k^2,
-\]</span></p>
-<p>where <span class="math inline">\(k^2\)</span> is the separation constant. This produces the pair of ordinary differential equations</p>
-<p><span class="math display">\[
-X'' + k^2 X = 0,
-\qquad
-Z'' - k^2 Z = 0.
-\]</span></p>
-<p>These are exactly the kinds of one-dimensional eigenvalue problems that arise from linear operators. The sign difference matters: it determines whether the resulting eigenfunctions are oscillatory or exponential.</p>
-<p>The horizontal equation,</p>
-<p><span class="math display">\[
-X'' + k^2 X = 0,
-\]</span></p>
-<p>has oscillatory solutions</p>
+<p>The horizontal eigenfunctions oscillate,</p>
 <p><span class="math display">\[
 X(x)=A\cos(kx)+B\sin(kx),
 \]</span></p>
-<p>while the vertical equation,</p>
+<p>while the vertical solutions are exponential or hyperbolic. The opposite signs are what produce periodic behavior along the surface and decay or depth structure through the water column.</p>
+</section>
+<section id="boundary-conditions-select-the-mode" class="level2">
+<h2 data-anchor-id="boundary-conditions-select-the-mode">Boundary conditions select the mode</h2>
+<p>The separation constant <span class="math inline">\(k\)</span> is not chosen freely. For water of depth <span class="math inline">\(h\)</span>, the impermeable-bed condition is</p>
 <p><span class="math display">\[
-Z'' - k^2 Z = 0,
+\frac{\partial\phi}{\partial z}=0\qquad\text{at }z=-h.
 \]</span></p>
-<p>has exponential or hyperbolic solutions</p>
+<p>It selects a vertical factor proportional to <span class="math inline">\(\cosh k(z+h)\)</span>. Linearized kinematic and dynamic conditions at the free surface then link the vertical structure to the harmonic time dependence. Their compatibility yields the dispersion relation</p>
 <p><span class="math display">\[
-Z(z)=Ce^{kz}+De^{-kz}.
+\sigma^2=gk\tanh(kh).
 \]</span></p>
-<p>In finite depth, these are typically expressed using hyperbolic functions, which fit naturally with the bottom and free-surface boundary conditions.</p>
-<h2 id="the-role-of-k-and-sigma" class="anchored">The role of <span class="math inline">\(k\)</span> and <span class="math inline">\(\sigma\)</span></h2>
-<p>The two characteristic quantities that organize the classical water-wave solution are the wavenumber <span class="math inline">\(k\)</span> and the angular frequency <span class="math inline">\(\sigma\)</span>. They appear as the eigenvalue-like parameters selected by the separated equations and by the time dependence of the motion.</p>
-<p>A standard linear wave potential can be written as</p>
+<p>This is the decisive selection rule. Wavenumber <span class="math inline">\(k\)</span> and angular frequency <span class="math inline">\(\sigma\)</span> are related eigenvalue-like quantities fixed by the operator, domain, and boundary conditions.</p>
+</section>
+<section id="the-classical-mode" class="level2">
+<h2 data-anchor-id="the-classical-mode">The classical mode</h2>
+<p>A progressive-wave potential can be written</p>
 <p><span class="math display">\[
-\phi(x,z,t)
-=
+\phi(x,z,t)=
 \frac{H}{2}\frac{g}{\sigma}
-\frac{\cosh(k(h+z))}{\cosh(kh)}
+\frac{\cosh k(z+h)}{\cosh kh}
 \sin(kx-\sigma t).
 \]</span></p>
-<p>This formula already reveals the separated structure: - the horizontal dependence is oscillatory through <span class="math inline">\(kx\)</span>, - the vertical dependence is carried by the hyperbolic factor, - the time dependence is oscillatory through <span class="math inline">\(\sigma t\)</span>.</p>
-<p>Using the identity</p>
-<p><span class="math display">\[
-\sin(\alpha-\beta)=\sin(\alpha)\cos(\beta)-\cos(\alpha)\sin(\beta),
-\]</span></p>
-<p>the potential may be expanded as</p>
-<p><span class="math display">\[
-\phi(x,z,t)
-=
-\frac{H}{2}\frac{g}{\sigma}
-\frac{\cosh(k(h+z))}{\cosh(kh)}
-\Bigl[\sin(kx)\cos(\sigma t)-\cos(kx)\sin(\sigma t)\Bigr].
-\]</span></p>
-<p>This makes the separation especially transparent: the solution is built from products of the form</p>
-<p><span class="math display">\[
-Z(z)\,X(x)\,T(t),
-\]</span></p>
-<p>which is precisely the structure expected from separation of variables. Each factor is selected because it is compatible with the corresponding linear operator.</p>
-<h2 id="why-the-eigenvalue-viewpoint-is-useful" class="anchored">Why the eigenvalue viewpoint is useful</h2>
-<p>The advantage of this perspective is not just computational. It gives a clean conceptual interpretation of why the classical wave forms look the way they do.</p>
-<p>In linear algebra, eigenvectors are the directions naturally singled out by a transformation. In differential equations, eigenfunctions are the shapes naturally singled out by a differential operator. For water waves, the sinusoidal horizontal structure, the hyperbolic vertical structure, and the harmonic time dependence are not arbitrary guesses. They arise because the governing linear operators preserve those functional forms up to scaling by characteristic parameters.</p>
-<p>This is one of the main mathematical reasons that separation of variables is so powerful in classical wave theory: it converts a multivariable PDE into a family of simpler eigenvalue problems whose solutions already reflect the physical geometry of oscillation and decay.</p>
-<h2 id="closing-note" class="anchored">Closing note</h2>
-<p>This short page is adapted from a longer expository note. The goal here is to highlight the central idea: the passage from eigenvectors of matrices to eigenfunctions of differential operators provides a natural conceptual bridge into separation of variables and linear water-wave theory. In that framework, quantities such as <span class="math inline">\(k\)</span> and <span class="math inline">\(\sigma\)</span> are not merely constants in a formula. They are the characteristic values that organize the structure of the solution.</p>
+<p>Each factor has a distinct role:</p>
+<ul>
+<li><span class="math inline">\(\sin(kx-\sigma t)\)</span> describes horizontal and temporal phase,</li>
+<li><span class="math inline">\(\cosh k(z+h)/\cosh kh\)</span> describes variation with depth,</li>
+<li><span class="math inline">\(\sigma^2=gk\tanh(kh)\)</span> ensures that the free-surface conditions are satisfied.</li>
+</ul>
+<p>The mode is therefore a solution to an entire boundary-value problem, not merely to Laplace’s equation in isolation.</p>
 </section>
+<section id="why-the-viewpoint-matters" class="level2">
+<h2 data-anchor-id="why-the-viewpoint-matters">Why the viewpoint matters</h2>
+<p>Eigenvectors reveal the directions naturally preserved by a matrix. Eigenfunctions reveal the shapes naturally preserved by a differential operator. In water-wave theory, those shapes provide a basis for decomposing more complicated fields into modes whose behavior can be analyzed separately.</p>
+<p>This perspective also clarifies where the physics enters. The differential equation determines the allowable families of functions; the geometry and boundary conditions decide which members of those families can exist.</p>
+</section>
+<section id="limits" class="level2">
+<h2 data-anchor-id="limits">Limits</h2>
+<p>The derivation assumes small-amplitude waves, inviscid and irrotational flow, a flat impermeable bed, and linearized free-surface conditions. Nonlinearity, viscosity, variable bathymetry, and strong breaking require richer descriptions, but the eigenfunction picture remains the organizing starting point for many of them.</p>
+</section>
+</section>
+</div>
 
 
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-    tabsets.forEach(function(tabset) {
-      const tabby = new Tabby('#' + tabset.id);
-    });
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -289,7 +355,7 @@ Z(z)\,X(x)\,T(t),
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/suthyal\.github\.io\/alex-sutherland-site\/");
+        var filterRegex = new RegExp("https:\/\/suthyal\.github\.io\/AlexKnowsWaves\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -303,6 +369,11 @@ Z(z)\,X(x)\,T(t),
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -316,7 +387,7 @@ Z(z)\,X(x)\,T(t),
         },
         interactive: true,
         interactiveBorder: 10,
-        theme: 'light-border',
+        theme: 'quarto',
         placement: 'bottom-start',
       };
       if (contentFn) {
@@ -616,6 +687,26 @@ Z(z)\,X(x)\,T(t),
     }
   });
   </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Alex Sutherland</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/suthyal">
+<p>GitHub</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

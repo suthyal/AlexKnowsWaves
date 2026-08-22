@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.35">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="A mathematical note connecting meromorphic functions, rational maps, branched coverings, and Möbius transformations.">
 
-<title>mathematical-bridges – Alex Sutherland</title>
+<title>Rational Maps on the Riemann Sphere – Alex Sutherland</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,16 +27,50 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<link href="../assets/icons/siteLogo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/icons/siteLogo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -69,190 +104,197 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="Rational Maps on the Riemann Sphere – Alex Sutherland">
+<meta property="og:description" content="A mathematical note connecting meromorphic functions, rational maps, branched coverings, and Möbius transformations.">
+<meta property="og:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/mathematical-bridges/StereographicProjection.jpg">
+<meta property="og:site_name" content="Alex Sutherland">
+<meta name="twitter:title" content="Rational Maps on the Riemann Sphere – Alex Sutherland">
+<meta name="twitter:description" content="A mathematical note connecting meromorphic functions, rational maps, branched coverings, and Möbius transformations.">
+<meta name="twitter:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/mathematical-bridges/StereographicProjection.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body>
+<body class="nav-fixed fullcontent quarto-light">
 
-
-
-
-
-<section id="mathematical-bridges-complex-functions-algebra-and-geometry" class="project-page">
-<h1>4.1 Mathematical Bridges: Complex Functions, Algebra, and Geometry</h1>
-<h2 id="a-web-adaptation-of-an-expository-paper-on-the-riemann-sphere-rational-maps-and-möbius-transformations" class="anchored">A web adaptation of an expository paper on the Riemann sphere, rational maps, and Möbius transformations</h2>
-<div>
-<blockquote>
-<p><strong>Full paper</strong></p>
-<p>This page presents a condensed web version of the full expository paper.</p>
-<p><a href="../assets/pdfs/mathematical-bridges.pdf">Download the full paper</a></p>
-</blockquote>
-</div>
-<h2 id="overview" class="anchored">Overview</h2>
-<p>This exposition develops a single geometric idea and follows its algebraic consequences: once the complex plane is compactified by a point at infinity, it becomes the Riemann sphere. On that compact surface, meromorphic functions acquire a particularly rigid structure. The central result is that every meromorphic function on the sphere is rational, and the degree of that rational map controls how the sphere covers itself. In the special degree-one case, the resulting automorphisms are precisely the Möbius transformations <span class="citation" data-cites="jones1987complex saff2014fundamentals">(Jones and Singerman 1987; Saff and Snider 2014)</span>.</p>
-<p>The full paper was written as a bridge between three viewpoints that are often learned separately:</p>
-<ul>
-<li>complex functions as analytic objects</li>
-<li>rational maps as algebraic objects</li>
-<li>sphere automorphisms as geometric objects</li>
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Alex Sutherland</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../outputs.html"> 
+<span class="menu-text">Outputs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
 </ul>
-<p>What makes the subject compelling is that these are not merely analogous descriptions. On the Riemann sphere, they are different descriptions of the same mathematical structure.</p>
-<h2 id="from-the-complex-plane-to-the-sphere" class="anchored">From the complex plane to the sphere</h2>
-<p>The first key step is to adjoin a point at infinity to the complex plane,</p>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Rational Maps on the Riemann Sphere</h1>
+</div>
+
+<div>
+  <div class="description">
+    A mathematical note connecting meromorphic functions, rational maps, branched coverings, and Möbius transformations.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="article-shell">
+<p class="article-kicker">
+Mathematical note · Complex analysis
+</p>
+<section id="rational-maps-on-the-riemann-sphere." class="level1">
+<h1>Rational maps on the Riemann sphere.</h1>
+<p class="article-dek">
+Compactifying the complex plane turns analytic, algebraic, and geometric descriptions into views of the same object.
+</p>
+<div class="article-meta">
+<div>
+<strong>Subject</strong>Complex analysis
+</div>
+<div>
+<strong>Structure</strong>Rational maps and coverings
+</div>
+<div>
+<strong>Special case</strong>Möbius transformations
+</div>
+</div>
+<section id="central-idea" class="level2 key-findings">
+<h2 data-anchor-id="central-idea">Central idea</h2>
+<p>Every meromorphic function on the Riemann sphere is rational. Its degree records how the sphere covers itself, and the degree-one maps are precisely the Möbius transformations.</p>
+</section>
+<section id="from-plane-to-sphere" class="level2">
+<h2 data-anchor-id="from-plane-to-sphere">From plane to sphere</h2>
+<p>Adjoining one point compactifies the complex plane,</p>
 <p><span class="math display">\[
-\Sigma = \mathbb{C} \cup \{\infty\}.
+\Sigma=\mathbb{C}\cup\{\infty\}.
 \]</span></p>
-<p>Geometrically, this compactification is realized by stereographic projection from the unit sphere</p>
+<p>Stereographic projection realizes <span class="math inline">\(\Sigma\)</span> as the unit sphere. If <span class="math inline">\(Q=(x_1,x_2,x_3)\)</span> is a point away from the north pole, its planar coordinates are</p>
 <p><span class="math display">\[
-S^2 = \{(x_1,x_2,x_3) \in \mathbb{R}^3 : x_1^2+x_2^2+x_3^2 = 1\}.
+x=\frac{x_1}{1-x_3},\qquad y=\frac{x_2}{1-x_3}.
 \]</span></p>
-<p>If <span class="math inline">\(N=(0,0,1)\)</span> is the north pole and <span class="math inline">\(Q=(x_1,x_2,x_3) \in S^2 \setminus \{N\}\)</span> projects to the complex-plane point <span class="math inline">\(P=(x,y,0)\)</span>, then the stereographic map is</p>
-<p><span class="math display">\[
-x = \frac{x_1}{1-x_3},
-\qquad
-y = \frac{x_2}{1-x_3}.
-\]</span></p>
-<p>Its inverse is</p>
-<p><span class="math display">\[
-x_1 = \frac{2x}{x^2+y^2+1},
-\qquad
-x_2 = \frac{2y}{x^2+y^2+1},
-\qquad
-x_3 = \frac{x^2+y^2-1}{x^2+y^2+1}.
-\]</span></p>
-<p>These formulas do more than supply coordinates. They identify the extended complex plane with a compact geometric object, allowing analytic questions about complex functions to be studied on a sphere rather than on an unbounded plane.</p>
+<p>The north pole corresponds to infinity. What appeared to be unbounded behavior in the plane becomes local behavior near an ordinary point of a compact surface.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img src="../assets/images/mathematical-bridges/StereographicProjection.jpg" class="img-fluid" style="width:42.0%" alt="Stereographic projection from the Riemann sphere to the complex plane"></p>
-<figcaption>Stereographic projection from the unit sphere to the complex plane.</figcaption>
+<figure class="figure">
+<p><img src="../assets/images/mathematical-bridges/StereographicProjection.jpg" class="img-fluid figure-img" style="width:48.0%"></p>
+<figcaption>Stereographic projection between the unit sphere and the complex plane.</figcaption>
 </figure>
 </div>
-<h2 id="why-compactification-changes-the-problem" class="anchored">Why compactification changes the problem</h2>
-<p>The point at infinity is not an afterthought. It changes the global behavior of complex functions.</p>
-<p>On the ordinary complex plane, a meromorphic function may have poles at finite points and still behave badly at infinity. On the sphere, infinity is just another point, so one can ask whether a function remains meromorphic there as well. This produces a much cleaner global theory.</p>
-<p>A useful auxiliary map is inversion,</p>
+</section>
+<section id="why-infinity-matters" class="level2">
+<h2 data-anchor-id="why-infinity-matters">Why infinity matters</h2>
+<p>On the plane, a meromorphic function may have finite poles and complicated behavior as <span class="math inline">\(|z|\to\infty\)</span>. On the sphere, infinity belongs to the domain. The inversion</p>
 <p><span class="math display">\[
-J(z)=\frac{1}{z},
-\qquad
-J(0)=\infty,
-\qquad
-J(\infty)=0,
+J(z)=\frac{1}{z}
 \]</span></p>
-<p>which exchanges <span class="math inline">\(0\)</span> and <span class="math inline">\(\infty\)</span>. It allows local behavior near infinity to be studied by converting it into local behavior near the origin. In that sense, the sphere treats all points on equal footing.</p>
-<h2 id="meromorphic-on-the-sphere-means-rational" class="anchored">Meromorphic on the sphere means rational</h2>
-<p>Once the sphere is the ambient space, a remarkable rigidity theorem appears:</p>
-<div>
-<blockquote>
-<p><strong>Central result</strong></p>
-<p>Every meromorphic function on the Riemann sphere is a rational function.</p>
-</blockquote>
-</div>
-<p>This is one of the main structural results of the paper. Intuitively, compactness eliminates the possibility of infinitely many uncontrolled singularities. A meromorphic function on <span class="math inline">\(\Sigma\)</span> can only have finitely many poles, and after factoring those poles out, the remaining function is holomorphic on the sphere. A holomorphic function on a compact Riemann surface of genus zero is extremely constrained, which forces the global form to be rational <span class="citation" data-cites="jones1987complex">(Jones and Singerman 1987)</span>.</p>
-<p>So if <span class="math inline">\(f\)</span> is meromorphic on <span class="math inline">\(\Sigma\)</span>, then</p>
-<p><span class="math display">\[
-f(z) = \frac{p(z)}{q(z)},
-\]</span></p>
-<p>for polynomials <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> with no common factor.</p>
-<p>This theorem is the hinge point of the exposition. It turns the study of analytic maps on the sphere into the study of algebraic maps, and from there geometric interpretations become available.</p>
-<h2 id="degree-and-branched-covering-behavior" class="anchored">Degree and branched covering behavior</h2>
-<p>If</p>
+<p>exchanges zero and infinity, allowing behavior near infinity to be studied in a local coordinate near zero.</p>
+<p>Compactness then imposes a strong global restriction: a meromorphic function on <span class="math inline">\(\Sigma\)</span> has only finitely many poles. Removing their principal parts leaves a holomorphic function on a compact Riemann surface, and that remainder must be constant. Consequently,</p>
 <p><span class="math display">\[
 f(z)=\frac{p(z)}{q(z)}
 \]</span></p>
-<p>is written in lowest terms, its degree is</p>
+<p>for polynomials <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> with no common factor <span class="citation" data-cites="jones1987complex">(Jones and Singerman 1987)</span>.</p>
+</section>
+<section id="degree-becomes-geometry" class="level2">
+<h2 data-anchor-id="degree-becomes-geometry">Degree becomes geometry</h2>
+<p>For a reduced rational function,</p>
 <p><span class="math display">\[
-\deg(f)=\max\{\deg p,\deg q\}.
+\deg f=\max\{\deg p,\deg q\}.
 \]</span></p>
-<p>That degree has direct geometric meaning. A rational map of degree <span class="math inline">\(k\)</span> acts as a <span class="math inline">\(k\)</span>-fold branched covering of the sphere: away from finitely many branch values, a typical point has exactly <span class="math inline">\(k\)</span> preimages counted with multiplicity.</p>
-<p>The simplest nontrivial example is</p>
-<p><span class="math display">\[
-f(z)=z^2.
-\]</span></p>
-<p>Viewed as a map <span class="math inline">\(\Sigma \to \Sigma\)</span>, it is generically two-to-one. The exceptional behavior occurs at the branch points <span class="math inline">\(0\)</span> and <span class="math inline">\(\infty\)</span>, where the local multiplicity changes. This gives a concrete model for how analytic multiplicity becomes topological covering behavior.</p>
+<p>This algebraic degree is also geometric. A degree-<span class="math inline">\(k\)</span> rational map is generically a <span class="math inline">\(k\)</span>-to-one self-map of the sphere, with multiplicity changing only at branch points.</p>
+<p>The map <span class="math inline">\(f(z)=z^2\)</span> is generically two-to-one. Its exceptional points are zero and infinity, where the local multiplicity is two.</p>
 <div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img src="../assets/images/mathematical-bridges/CoveringSpace.jpg" class="img-fluid" style="width:78.0%" alt="Branched covering of the sphere induced by z squared"></p>
-<figcaption>The rational map <span class="math inline">\(z \mapsto z^2\)</span> as a branched self-covering of the sphere, with a zero of order 2 at <span class="math inline">\(0\)</span> and a pole of order 2 at <span class="math inline">\(\infty\)</span>.</figcaption>
+<figure class="figure">
+<p><img src="../assets/images/mathematical-bridges/CoveringSpace.jpg" class="img-fluid figure-img" style="width:82.0%"></p>
+<figcaption>The map <span class="math inline">\(z\mapsto z^2\)</span> viewed as a branched self-covering of the sphere.</figcaption>
 </figure>
 </div>
-<h2 id="the-degree-one-case-möbius-transformations" class="anchored">The degree-one case: Möbius transformations</h2>
-<p>The degree-one rational maps are exactly the Möbius transformations,</p>
+</section>
+<section id="degree-one-and-möbius-transformations" class="level2">
+<h2 data-anchor-id="degree-one-and-möbius-transformations">Degree one and Möbius transformations</h2>
+<p>The degree-one maps are</p>
 <p><span class="math display">\[
-T(z)=\frac{az+b}{cz+d},
-\qquad a,b,c,d \in \mathbb{C},
-\qquad ad-bc \neq 0.
+T(z)=\frac{az+b}{cz+d},\qquad ad-bc\ne0.
 \]</span></p>
-<p>These are the automorphisms of the Riemann sphere. They are precisely the meromorphic bijections <span class="math inline">\(\Sigma \to \Sigma\)</span>, so the geometry of the sphere and the algebra of <span class="math inline">\(2\times 2\)</span> complex matrices become tightly linked.</p>
-<p>Several familiar operations appear as special cases:</p>
-<ul>
-<li>rotations: <span class="math inline">\(R_\theta(z)=e^{i\theta}z\)</span></li>
-<li>dilations: <span class="math inline">\(S_r(z)=rz\)</span></li>
-<li>translations: <span class="math inline">\(T_t(z)=z+t\)</span></li>
-<li>inversion: <span class="math inline">\(J(z)=1/z\)</span></li>
-</ul>
-<p>One of the key takeaways of the paper is that these basic operations generate the full Möbius group. In other words, the entire automorphism group of the sphere can be built from a small collection of geometrically meaningful maps.</p>
-<h2 id="group-structure-and-projective-linear-algebra" class="anchored">Group structure and projective linear algebra</h2>
-<p>A Möbius transformation can be represented by the matrix</p>
+<p>They are exactly the meromorphic bijections of the sphere. Rotations, dilations, translations, and inversion are all examples, and together they generate the full Möbius group.</p>
+<p>A non-singular matrix</p>
 <p><span class="math display">\[
-M =
-\begin{pmatrix}
-a &amp; b \\
-c &amp; d
-\end{pmatrix},
+M=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}
 \]</span></p>
-<p>with nonzero determinant. Composition of transformations corresponds to matrix multiplication, up to multiplication by a nonzero scalar. This leads to the identification</p>
+<p>represents the same transformation after multiplication by any nonzero scalar. Composition corresponds to matrix multiplication, giving</p>
 <p><span class="math display">\[
-\operatorname{Aut}(\Sigma) \cong PGL(2,\mathbb{C}),
+\operatorname{Aut}(\Sigma)\cong PGL(2,\mathbb C).
 \]</span></p>
-<p>where <span class="math inline">\(PGL(2,\mathbb{C})\)</span> is the projective general linear group.</p>
-<p>This is the clearest point at which the three themes of the paper meet:</p>
-<ul>
-<li>analytically, these maps are meromorphic bijections</li>
-<li>algebraically, they are projective linear transformations</li>
-<li>geometrically, they are the symmetries of the Riemann sphere preserving generalized circles</li>
-</ul>
-<p>That last point is especially important. Möbius transformations send circles and lines in the extended plane to circles and lines again, where lines are interpreted as circles through infinity. This is one of the reasons they appear so naturally across complex analysis, geometry, and dynamical systems.</p>
-<h2 id="why-this-makes-a-good-expository-subject" class="anchored">Why this makes a good expository subject</h2>
-<p>This paper was designed to emphasize mathematical continuity rather than isolated results. A student may first encounter analytic functions in a complex analysis course, matrices in linear algebra, and projective geometry in the context of physics. The Riemann sphere shows that these ideas have deep and important connections.</p>
-<p>The overall progression is</p>
+<p>Here the three viewpoints meet: the maps are meromorphic bijections, projective linear transformations, and conformal automorphisms that send generalized circles to generalized circles.</p>
+</section>
+<section id="why-the-connection-is-useful" class="level2">
+<h2 data-anchor-id="why-the-connection-is-useful">Why the connection is useful</h2>
+<p>The sphere turns several separate-looking facts into one sequence,</p>
 <p><span class="math display">\[
-\text{compactification}
-\;\longrightarrow\;
-\text{meromorphic functions}
-\;\longrightarrow\;
-\text{rational maps}
-\;\longrightarrow\;
-\text{Möbius transformations and } PGL(2,\mathbb{C}).
+\text{compactification}\longrightarrow
+\text{rational maps}\longrightarrow
+\text{branched coverings}\longrightarrow
+PGL(2,\mathbb C).
 \]</span></p>
-<h2 id="selected-references" class="anchored">Selected references</h2>
-<p>The full paper contains a more complete bibliography. The sources that most directly shaped this exposition are Jones and Singerman (1987) for the algebraic-geometric viewpoint, Saff and Snider (2014) for background complex analysis, Needham (2023) for visual intuition, and Bottazzini (1986) for historical context.</p>
-<ul>
-<li>Bottazzini, Umberto. <em>The Higher Calculus: A History of Real and Complex Analysis from Euler to Weierstrass</em>. Springer-Verlag, 1986.</li>
-<li>Jones, Gareth A., and David Singerman. <em>Complex Functions: An Algebraic and Geometric Viewpoint</em>. Cambridge University Press, 1987.</li>
-<li>Needham, Tristan. <em>Visual Complex Analysis</em>. 25th Anniversary ed.&nbsp;Oxford University Press, 2023.</li>
-<li>Saff, Edward B., and Arthur David Snider. <em>Fundamentals of Complex Analysis with Applications to Engineering, Science, and Mathematics</em>. 3rd ed.&nbsp;Pearson, 2014.</li>
-</ul>
-<div>
-<blockquote>
-<p><strong>Website note</strong></p>
-<p>This page is intentionally shorter than the full manuscript. For the full story, including detailed proofs of all theorems please download the PDF.</p>
-</blockquote>
+<p>Analysis determines which maps are possible, algebra records them as rational functions and matrices, and geometry explains their global action.</p>
+<div class="output-link">
+<p><strong>Full expository paper</strong> <a href="../assets/pdfs/mathematical-bridges.pdf">Download the paper with proofs and references (PDF)</a></p>
 </div>
 </section>
+</section>
+</div>
 
 
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-    tabsets.forEach(function(tabset) {
-      const tabby = new Tabby('#' + tabset.id);
-    });
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -317,7 +359,7 @@ c &amp; d
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/suthyal\.github\.io\/alex-sutherland-site\/");
+        var filterRegex = new RegExp("https:\/\/suthyal\.github\.io\/AlexKnowsWaves\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -331,6 +373,11 @@ c &amp; d
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -344,7 +391,7 @@ c &amp; d
         },
         interactive: true,
         interactiveBorder: 10,
-        theme: 'light-border',
+        theme: 'quarto',
         placement: 'bottom-start',
       };
       if (contentFn) {
@@ -644,6 +691,26 @@ c &amp; d
     }
   });
   </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Alex Sutherland</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/suthyal">
+<p>GitHub</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

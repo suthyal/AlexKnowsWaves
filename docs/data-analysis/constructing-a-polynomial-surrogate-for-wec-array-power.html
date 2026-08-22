@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.35">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="A 12-term polynomial surrogate predicts two-device WEC-array power and exposes sensitivity to wave conditions.">
 
-<title>constructing-a-polynomial-surrogate-for-wec-array-power – Alex Sutherland</title>
+<title>A Reduced Model for WEC-Array Power – Alex Sutherland</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,16 +27,50 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<link href="../assets/icons/siteLogo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
-<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/icons/siteLogo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -69,294 +104,191 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../styles.css">
+<meta property="og:title" content="A Reduced Model for WEC-Array Power – Alex Sutherland">
+<meta property="og:description" content="A 12-term polynomial surrogate predicts two-device WEC-array power and exposes sensitivity to wave conditions.">
+<meta property="og:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/ModelValidationComparison.svg">
+<meta property="og:site_name" content="Alex Sutherland">
+<meta name="twitter:title" content="A Reduced Model for WEC-Array Power – Alex Sutherland">
+<meta name="twitter:description" content="A 12-term polynomial surrogate predicts two-device WEC-array power and exposes sensitivity to wave conditions.">
+<meta name="twitter:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/ModelValidationComparison.svg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body>
+<body class="nav-fixed fullcontent quarto-light">
 
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Alex Sutherland</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../outputs.html"> 
+<span class="menu-text">Outputs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
 
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">A Reduced Model for WEC-Array Power</h1>
+</div>
 
-
-
-<section id="constructing-a-polynomial-surrogate-for-wec-array-pto-power" class="project-page">
-<h1>2.2 Constructing a Polynomial Surrogate for WEC Array PTO Power</h1>
-<h2 id="a-reduced-order-modeling-workflow-for-predicting-pto-response-and-interpreting-sensitivity" class="anchored">A reduced-order modeling workflow for predicting PTO response and interpreting sensitivity</h2>
 <div>
-<blockquote>
-<p><strong>Full report</strong></p>
-<p>This page is adapted from the full surrogate-modeling report, available <a href="../assets/pdfs/wec-array-final-solo-report.pdf">here</a>.</p>
-</blockquote>
+  <div class="description">
+    A 12-term polynomial surrogate predicts two-device WEC-array power and exposes sensitivity to wave conditions.
+  </div>
 </div>
-<h2 id="overview" class="anchored">Overview</h2>
-<p>This project focused on replacing a large physics-based simulation database with a reduced-order surrogate model for PTO total power in a two-device wave energy converter array. The goal was not only to predict power output efficiently, but also to understand how that response changes with wave height, peak period, spacing, and direction.</p>
-<p>The report approached that problem in two stages. First, a structured simulation database was built from a WAMIT-based hydrodynamic workflow. Second, that database was used to fit and reduce a polynomial surrogate for PTO total power. The final result was a compact model that preserved the main predictive structure of the simulation-derived response surface while remaining much cheaper to evaluate than the full hydrodynamic workflow. In the full report, that surrogate was then used to interpret PTO total power, array-level capture width, contribution fraction, and derivative-based sensitivity structure over the <span class="math inline">\((H_s,T_p)\)</span> domain.</p>
-<h2 id="why-a-surrogate-was-needed" class="anchored">Why a surrogate was needed</h2>
-<p>A full simulation campaign can map the response of the array over spacing and wave conditions, but it is too expensive to rerun every time a new sea state or interpretation question arises. That is the main motivation for the surrogate: execute the expensive physics-based workflow once, then fit a model that can be evaluated rapidly afterward.</p>
-<p>The report states this directly. Rather than rerunning the hydrodynamic pipeline for each new sea state, a representative database was generated first and then used to construct a reduced-order predictive model. In that sense, the surrogate is not separate from the simulation work; it is a computational layer built on top of it.</p>
-<h2 id="inputs-and-target-quantity" class="anchored">Inputs and target quantity</h2>
-<p>The surrogate was built to predict mean PTO absorbed power as a function of spacing and environmental variables. In the report, the predictor map is written as</p>
-<p><span class="math display">\[
-P_{\mathrm{PTO}} = f(S, H_s, T_p, \mathrm{Dir}),
-\]</span></p>
-<p>where:</p>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="article-shell">
+<p class="article-kicker">
+Selected research · Reduced-order modeling
+</p>
+<section id="twelve-polynomial-terms-capture-the-dominant-wec-array-power-response." class="level1">
+<h1>Twelve polynomial terms capture the dominant WEC-array power response.</h1>
+<p class="article-dek">
+A reduced surrogate preserves strong validation performance while making the dependence on wave height, period, direction, and device spacing explicit.
+</p>
+<div class="article-meta">
+<div>
+<strong>System</strong>Two-device WEC array
+</div>
+<div>
+<strong>Data</strong>444,780 sampled rows
+</div>
+<div>
+<strong>Model</strong>12 retained polynomial terms
+</div>
+</div>
+<section id="key-findings" class="level2 key-findings">
+<h2 data-anchor-id="key-findings">Key findings</h2>
 <ul>
-<li><span class="math inline">\(S\)</span> is device spacing,</li>
-<li><span class="math inline">\(H_s\)</span> is significant wave height,</li>
-<li><span class="math inline">\(T_p\)</span> is peak wave period,</li>
-<li>and <span class="math inline">\(\mathrm{Dir}\)</span> is mean wave direction.</li>
+<li>Backward reduction retained 12 of 56 third-order polynomial terms.</li>
+<li>The reduced model achieved validation <span class="math inline">\(R^2=0.927\)</span>.</li>
+<li>Height-driven terms, especially <span class="math inline">\(H_s\)</span>, <span class="math inline">\(H_s^2\)</span>, and <span class="math inline">\(H_s^2T_p\)</span>, carried most of the derivative-based influence.</li>
 </ul>
-<p>The target quantity itself was defined through the PTO damping model. For a linear PTO representation, the report gives the absorbed-power relation as</p>
-<p><span class="math display">\[
-P_{\mathrm{PTO}} = \frac{1}{2} B_{\mathrm{PTO}} \lvert \dot{x} \rvert^2,
-\]</span></p>
-<p>where <span class="math inline">\(B_{\mathrm{PTO}}\)</span> is the PTO damping coefficient and <span class="math inline">\(\dot{x}\)</span> is the device velocity response. That response is not inserted by hand; it comes from the frequency-domain equation of motion used in the upstream hydrodynamic workflow. This matters because it means the surrogate is trained directly on simulation-derived PTO power values rather than on an abstract proxy.</p>
-<h2 id="standardization-and-feature-construction" class="anchored">Standardization and feature construction</h2>
-<p>Before fitting the regression model, the inputs were standardized. The report writes the standardization in the usual form</p>
-<p><span class="math display">\[
-z = \frac{x-\mu}{\sigma},
-\]</span></p>
-<p>where <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are the mean and standard deviation of each predictor computed from the training data.</p>
-<p>Direction was handled with a trigonometric encoding rather than as a raw angle. The input vector used for feature construction was</p>
-<p><span class="math display">\[
-x =
-\begin{bmatrix}
-S &amp; H_s &amp; T_p &amp; \cos(\mathrm{Dir}) &amp; \sin(\mathrm{Dir})
-\end{bmatrix},
-\]</span></p>
-<p>which preserves angular periodicity. A third-order polynomial library was then built from the standardized variables, including all monomials up to total degree three and the associated interaction terms. In the report, the surrogate is written as</p>
-<p><span class="math display">\[
-P_{\mathrm{PTO}} = \sum_{i=1}^{N_{\mathrm{terms}}} \beta_i \Phi_i(z),
-\]</span></p>
-<p>where <span class="math inline">\(\Phi_i(z)\)</span> are the polynomial basis functions and <span class="math inline">\(\beta_i\)</span> are the fitted coefficients.</p>
-<h2 id="regularization-and-model-reduction" class="anchored">Regularization and model reduction</h2>
-<p>Because the full third-order polynomial library contains many overlapping and correlated terms, the report fit the model using ridge regression. The optimization problem was written as</p>
-<p><span class="math display">\[
-\hat{\beta}
-=
-\arg\min_{\beta}
-\left(
-\lVert y-\Phi\beta\rVert^2 + \lambda \lVert \beta \rVert^2
-\right),
-\]</span></p>
-<p>where <span class="math inline">\(y\)</span> is the vector of PTO power values and <span class="math inline">\(\Phi\)</span> is the feature matrix. The purpose of the regularization term was to control coefficient magnitude, reduce variance, and stabilize the fit in the presence of multicollinearity.</p>
-<p>After fitting the full third-order model, a backward-elimination procedure was used to reduce the library. This is one of the strongest parts of the workflow: the report does not stop at fitting a large polynomial basis, but deliberately trims the model down to retain only the terms that materially affect predictive performance. The final reduced surrogate retained <strong>12 terms</strong> from the original <strong>56-term</strong> third-order polynomial library, with selected ridge parameter <span class="math inline">\(\lambda = 10\)</span>.</p>
-<h2 id="validation-and-acceptance-of-the-reduced-model" class="anchored">Validation and acceptance of the reduced model</h2>
-<p>The reduced model was evaluated against an independent validation dataset and compared directly with the full polynomial model. The report describes Figure 4 as a parity-style comparison between true simulated PTO power and model-predicted PTO power for both the full and reduced models. The main point of that figure is that the reduced model preserves the predictive behavior of the full model even after most of the terms are removed.</p>
-<!-- Full report Figure 4: Comparison between the full polynomial model and the reduced surrogate model -->
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img src="../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/ModelValidationComparison.svg" class="img-fluid"></p>
-<figcaption>Validation comparison between the full polynomial model and the reduced surrogate model.</figcaption>
-</figure>
-</div>
-<p>The final reduced surrogate was fit on a stratified sampled table containing <strong>444,780 rows</strong> drawn from the North Sea, PWS, and Deep Water NDBC datasets. On the validation set, it achieved</p>
-<p><span class="math display">\[
-\mathrm{RMSE}_{\mathrm{val}} = 4.01,
-\qquad
-R^2_{\mathrm{val}} = 0.927.
-\]</span></p>
-<p>Those values are strong evidence that the reduced model still captures the dominant structure of the simulation-derived PTO response surface.</p>
-<h2 id="the-final-reduced-model" class="anchored">The final reduced model</h2>
-<p>For reproducibility, the report presents the final surrogate in standardized-input form. The retained basis contains 12 terms and is expressed in the standardized variables associated with</p>
-<p><span class="math display">\[
-x =
-\begin{bmatrix}
-H_{s,\mathrm{model}} &amp;
-T_{p,\mathrm{model}} &amp;
-S &amp;
-\sin\beta &amp;
-\cos\beta
-\end{bmatrix}^{T}.
-\]</span></p>
-<p>The retained polynomial structure includes linear, quadratic, and mixed terms, with especially strong dependence on <span class="math inline">\(H_s\)</span>, <span class="math inline">\(T_p\)</span>, and their interactions. The report emphasizes that the standardized-input representation is the canonical computational form used in fitting and evaluation, while a dimensional-input version can be derived for interpretation and reporting.</p>
-<h2 id="what-the-surrogate-reveals-about-pto-power" class="anchored">What the surrogate reveals about PTO power</h2>
-<p>The reduced model was not used only as a fast predictor. It was also used as an interpretation tool over the <span class="math inline">\((H_s,T_p)\)</span> domain. In the results section, the report shows surrogate-predicted response surfaces for PTO capture width, PTO total power, and contribution fraction under both the NDBC and North Sea datasets.</p>
-<p>The response surfaces in the full report include both PTO total power and PTO capture width for the <strong>two-device array</strong>. That distinction matters for interpretation: the reported capture-width quantity is an array-level measure for both WECs together, not a per-device capture width. For a rough single-WEC interpretation at this spacing, the plotted array-level capture width would therefore be divided by two.</p>
-<p>A particularly useful figure for the website is the total-power surface. It shows that absolute PTO power grows strongly with wave height and has structured dependence on peak period, including a high-response band around the preferred response region. The report emphasizes that the conditions of highest normalized performance are not identical to those of highest absolute PTO power, which is exactly the kind of distinction the surrogate makes easy to visualize.</p>
-<!-- Full report Figure 6: Surrogate-predicted PTO total power over the NDBC domain -->
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img src="../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/PTOPowerSurface.svg" class="img-fluid"></p>
-<figcaption>Surrogate-predicted PTO total power over the deep-water design domain.</figcaption>
-</figure>
-</div>
-<h2 id="sensitivity-as-an-interpretation-tool" class="anchored">Sensitivity as an interpretation tool</h2>
-<p>One of the strongest aspects of this work is that the surrogate was analyzed with exact derivatives rather than being treated as a black-box regression model. The report defines a span-scaled total sensitivity measure as</p>
-<p><span class="math display">\[
-S_{\mathrm{tot}} =
-\sqrt{
-\left(
-\left|
-\frac{\partial P_{\mathrm{PTO}}}{\partial H_s}
-\right|
-\Delta H_s
-\right)^2
-+
-\left(
-\left|
-\frac{\partial P_{\mathrm{PTO}}}{\partial T_p}
-\right|
-\Delta T_p
-\right)^2
-+
-\left(
-\left|
-\frac{\partial P_{\mathrm{PTO}}}{\partial S}
-\right|
-\Delta S
-\right)^2
-+
-\left(
-\left|
-\frac{\partial P_{\mathrm{PTO}}}{\partial \beta}
-\right|
-\Delta \beta
-\right)^2
-}.
-\]</span></p>
-<p>This puts derivative contributions with different physical units on a comparable footing before combining them into one total sensitivity magnitude.</p>
-<p>The resulting sensitivity maps show that the response surface is most sensitive in the <strong>high-<span class="math inline">\(H_s\)</span>, low-<span class="math inline">\(T_p\)</span></strong> portion of the domain. The report also shows that the variable-level balance changes across the domain: some regions are more strongly controlled by wave height, while others are more strongly controlled by peak period.</p>
-<!-- Full report Figure 11: Normalized total sensitivity magnitude -->
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img src="../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/TotalSensitivity.svg" class="img-fluid"></p>
-<figcaption>Normalized total sensitivity magnitude of the final reduced PTO power surrogate.</figcaption>
-</figure>
-</div>
-<h2 id="which-terms-actually-matter" class="anchored">Which terms actually matter</h2>
-<p>The report goes one step further and summarizes sensitivity at the level of individual retained polynomial terms. This is valuable because coefficient magnitude alone does not tell the whole story: some terms can have large coefficients but low derivative-based influence, while others contribute strongly to the response variation over the plotted domain.</p>
-<p>The full term-level summary reported in the study is reproduced below. It shows that the dominant contributions come from the <strong><span class="math inline">\(H_s\)</span>-driven terms</strong>, especially the linear <span class="math inline">\(H_s\)</span> term, the quadratic <span class="math inline">\(H_s^2\)</span> term, and the mixed term <span class="math inline">\(H_s^2 T_p\)</span>.</p>
-<table class="caption-top">
-<colgroup>
-<col style="width: 21%">
-<col style="width: 15%">
-<col style="width: 21%">
-<col style="width: 21%">
-<col style="width: 21%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: right;">Term</th>
-<th>Term label</th>
-<th style="text-align: right;">|β|</th>
-<th style="text-align: right;">Mean term total sensitivity</th>
-<th style="text-align: right;">Normalized term sensitivity</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">1</td>
-<td><span class="math inline">\(1\)</span></td>
-<td style="text-align: right;">11.170</td>
-<td style="text-align: right;">0.000</td>
-<td style="text-align: right;">0.000</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">2</td>
-<td><span class="math inline">\(T_p\)</span></td>
-<td style="text-align: right;">4.974</td>
-<td style="text-align: right;">14.654</td>
-<td style="text-align: right;">0.054</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">3</td>
-<td><span class="math inline">\(H_s\)</span></td>
-<td style="text-align: right;">12.668</td>
-<td style="text-align: right;">67.914</td>
-<td style="text-align: right;">0.248</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">4</td>
-<td><span class="math inline">\(T_p \cos\beta\)</span></td>
-<td style="text-align: right;">2.066</td>
-<td style="text-align: right;">15.698</td>
-<td style="text-align: right;">0.057</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">5</td>
-<td><span class="math inline">\(T_p \sin\beta\)</span></td>
-<td style="text-align: right;">2.036</td>
-<td style="text-align: right;">6.851</td>
-<td style="text-align: right;">0.025</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">6</td>
-<td><span class="math inline">\(T_p^2\)</span></td>
-<td style="text-align: right;">2.061</td>
-<td style="text-align: right;">9.964</td>
-<td style="text-align: right;">0.036</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">7</td>
-<td><span class="math inline">\(H_s T_p\)</span></td>
-<td style="text-align: right;">3.449</td>
-<td style="text-align: right;">24.829</td>
-<td style="text-align: right;">0.091</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">8</td>
-<td><span class="math inline">\(H_s^2\)</span></td>
-<td style="text-align: right;">3.801</td>
-<td style="text-align: right;">66.992</td>
-<td style="text-align: right;">0.245</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">9</td>
-<td><span class="math inline">\(T_p \sin\beta \cos\beta\)</span></td>
-<td style="text-align: right;">1.107</td>
-<td style="text-align: right;">9.609</td>
-<td style="text-align: right;">0.035</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">10</td>
-<td><span class="math inline">\(T_p^3\)</span></td>
-<td style="text-align: right;">0.857</td>
-<td style="text-align: right;">7.324</td>
-<td style="text-align: right;">0.027</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">11</td>
-<td><span class="math inline">\(H_s T_p^2\)</span></td>
-<td style="text-align: right;">1.367</td>
-<td style="text-align: right;">13.909</td>
-<td style="text-align: right;">0.051</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">12</td>
-<td><span class="math inline">\(H_s^2 T_p\)</span></td>
-<td style="text-align: right;">1.795</td>
-<td style="text-align: right;">36.008</td>
-<td style="text-align: right;">0.131</td>
-</tr>
-</tbody>
-</table>
-<p>This table makes the structure of the surrogate much easier to interpret. The derivative-based influence is concentrated primarily in the height-driven terms, which is consistent with the sensitivity maps showing the strongest response in the high-<span class="math inline">\(H_s\)</span>, low-<span class="math inline">\(T_p\)</span> region of the domain.</p>
-<h2 id="why-this-matters" class="anchored">Why this matters</h2>
-<p>The main value of this surrogate is not only speed. It is that it preserves a useful connection between high-fidelity simulation and interpretable reduced-order structure.</p>
-<p>The workflow starts with a large hydrodynamic simulation database, compresses that database into a reduced 12-term polynomial model, validates that reduction against held-out data, and then extracts derivative-based sensitivity information from the final fit. That makes the model useful in two ways at once:</p>
-<ul>
-<li>as a fast predictor of PTO response,</li>
-<li>and as a compact analytical description of how that response varies across the sea-state domain.</li>
-</ul>
-<p>In that sense, the surrogate is not just a machine-learning shortcut. It is a structured mathematical model built from simulation data and then used to interpret the response surface itself.</p>
-<h2 id="closing-note" class="anchored">Closing note</h2>
-<p>This project represents the data-analysis layer of the broader WEC-array workflow. The upstream hydrodynamic simulations provide the response database, and the surrogate turns that database into a reduced-order predictive and interpretive model.</p>
-<p>For the website, that makes it a particularly strong example of scientific computing: it combines simulation, regression, model reduction, validation, and sensitivity analysis in one coherent pipeline. The result is a model that is both computationally efficient and physically interpretable.</p>
 </section>
+<section id="research-question" class="level2">
+<h2 data-anchor-id="research-question">Research question</h2>
+<p>A hydrodynamic simulation campaign can resolve array response over many spacings and sea states, but repeated evaluation is expensive. The aim was to replace that database with a compact analytical model that remained accurate enough for prediction and simple enough to interpret.</p>
+<p>The target was mean PTO power,</p>
+<p><span class="math display">\[
+P_{\mathrm{PTO}}=f(S,H_s,T_p,\mathrm{Dir}),
+\]</span></p>
+<p>where <span class="math inline">\(S\)</span> is device spacing, <span class="math inline">\(H_s\)</span> is significant wave height, <span class="math inline">\(T_p\)</span> is peak period, and <span class="math inline">\(\mathrm{Dir}\)</span> is wave direction.</p>
+</section>
+<section id="building-the-candidate-model" class="level2">
+<h2 data-anchor-id="building-the-candidate-model">Building the candidate model</h2>
+<p>Each input was standardized as <span class="math inline">\(z=(x-\mu)/\sigma\)</span>. Direction was encoded as sine and cosine rather than as a raw angle so that the representation remained continuous through <span class="math inline">\(0^\circ\)</span> and <span class="math inline">\(360^\circ\)</span>.</p>
+<p>A complete third-order polynomial basis produced 56 candidate terms. Ridge regression controlled the instability created by correlated polynomial features,</p>
+<p><span class="math display">\[
+\hat\beta=\arg\min_\beta\left(\lVert y-\Phi\beta\rVert^2+\lambda\lVert\beta\rVert^2\right).
+\]</span></p>
+<p>Backward elimination then removed terms that did not materially improve validation performance. With <span class="math inline">\(\lambda=10\)</span>, the final model retained 12 terms.</p>
+</section>
+<section id="validation" class="level2">
+<h2 data-anchor-id="validation">Validation</h2>
+<p>The sampled table contained 444,780 rows drawn from North Sea, PacWave South, and deep-water NDBC environmental datasets. On the held-out validation set, the reduced surrogate achieved <span class="math inline">\(R^2=0.927\)</span> and closely tracked the full polynomial model despite discarding most of its terms.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/ModelValidationComparison.svg" class="img-fluid figure-img"></p>
+<figcaption>Validation comparison between the full polynomial model and the 12-term surrogate.</figcaption>
+</figure>
+</div>
+<p>The result demonstrates useful compression: the dominant response structure survives in a much smaller expression. For publication, the validation record should also state the power units associated with the reported RMSE and document how environmental cases were separated between training and validation.</p>
+</section>
+<section id="what-the-response-surface-shows" class="level2">
+<h2 data-anchor-id="what-the-response-surface-shows">What the response surface shows</h2>
+<p>The reduced expression was evaluated across the <span class="math inline">\((H_s,T_p)\)</span> domain. Absolute array power rises strongly with wave height and forms a structured band across peak period. The conditions that maximize absolute power are not necessarily those that maximize normalized performance, so capture width and total power must be interpreted separately.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/PTOPowerSurface.svg" class="img-fluid figure-img"></p>
+<figcaption>Predicted total PTO power for the two-device array over the deep-water design domain.</figcaption>
+</figure>
+</div>
+</section>
+<section id="exact-sensitivity-from-an-interpretable-model" class="level2">
+<h2 data-anchor-id="exact-sensitivity-from-an-interpretable-model">Exact sensitivity from an interpretable model</h2>
+<p>Because the surrogate is a polynomial, its derivatives are analytical. A span-scaled sensitivity measure placed derivatives with different physical units on comparable footing before combining them,</p>
+<p><span class="math display">\[
+S_{\mathrm{tot}}=
+\sqrt{\sum_{x\in\{H_s,T_p,S,\beta\}}
+\left(\left|\frac{\partial P_{\mathrm{PTO}}}{\partial x}\right|\Delta x\right)^2}.
+\]</span></p>
+<p>The highest total sensitivity appeared in the high-<span class="math inline">\(H_s\)</span>, low-<span class="math inline">\(T_p\)</span> region. Term-level analysis showed that the linear and quadratic wave-height terms and the mixed <span class="math inline">\(H_s^2T_p\)</span> term accounted for most of the influence.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/TotalSensitivity.svg" class="img-fluid figure-img"></p>
+<figcaption>Normalized total sensitivity of the reduced PTO-power model.</figcaption>
+</figure>
+</div>
+</section>
+<section id="interpretation" class="level2">
+<h2 data-anchor-id="interpretation">Interpretation</h2>
+<p>The value of the reduced model is not simply speed. It creates a direct bridge between a physics-derived database and a small mathematical expression whose slopes and interactions can be inspected exactly.</p>
+<p>That makes it useful both for rapid prediction and for deciding where additional simulations would be most informative. Regions of high derivative magnitude are natural candidates for denser sampling, uncertainty analysis, or targeted physical investigation.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 data-anchor-id="limitations">Limitations</h2>
+<p>Polynomial extrapolation outside the sampled domain is unsafe, and a single global <span class="math inline">\(R^2\)</span> does not show where errors are concentrated. A stronger uncertainty assessment would report residual structure by sea-state region, confirm group-wise separation between training and validation, and compare the polynomial against simpler and more flexible alternatives.</p>
+<div class="output-link">
+<p><strong>Full research report</strong> <a href="../assets/pdfs/wec-array-final-solo-report.pdf">Download the complete analysis (PDF)</a></p>
+</div>
+</section>
+</section>
+</div>
 
 
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-    tabsets.forEach(function(tabset) {
-      const tabby = new Tabby('#' + tabset.id);
-    });
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -421,7 +353,7 @@ S_{\mathrm{tot}} =
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/suthyal\.github\.io\/alex-sutherland-site\/");
+        var filterRegex = new RegExp("https:\/\/suthyal\.github\.io\/AlexKnowsWaves\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -435,6 +367,11 @@ S_{\mathrm{tot}} =
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -448,7 +385,7 @@ S_{\mathrm{tot}} =
         },
         interactive: true,
         interactiveBorder: 10,
-        theme: 'light-border',
+        theme: 'quarto',
         placement: 'bottom-start',
       };
       if (contentFn) {
@@ -748,6 +685,26 @@ S_{\mathrm{tot}} =
     }
   });
   </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Alex Sutherland</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/suthyal">
+<p>GitHub</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

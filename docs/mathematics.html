@@ -2,12 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.35">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Notes on complex analysis, geometry, eigenfunctions, and water-wave theory.">
 
-<title>mathematics – Alex Sutherland</title>
+<title>Mathematical Notes – Alex Sutherland</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,85 +27,148 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<link href="./assets/icons/siteLogo.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/icons/siteLogo.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-html-640605f58ae58ee79329c070719e555b.min.css" rel="stylesheet" append-hash="true" data-mode="light">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
 
 <link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Mathematical Notes – Alex Sutherland">
+<meta property="og:description" content="Notes on complex analysis, geometry, eigenfunctions, and water-wave theory.">
+<meta property="og:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/og.png">
+<meta property="og:site_name" content="Alex Sutherland">
+<meta property="og:image:alt" content="Alex Sutherland — Ocean engineering and applied mathematics">
+<meta name="twitter:title" content="Mathematical Notes – Alex Sutherland">
+<meta name="twitter:description" content="Notes on complex analysis, geometry, eigenfunctions, and water-wave theory.">
+<meta name="twitter:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/og.png">
+<meta name="twitter:image:alt" content="Alex Sutherland — Ocean engineering and applied mathematics">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body>
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Alex Sutherland</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./outputs.html"> 
+<span class="menu-text">Outputs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./notes.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Mathematical Notes</h1>
+</div>
+
+<div>
+  <div class="description">
+    Notes on complex analysis, geometry, eigenfunctions, and water-wave theory.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="collection-page">
+<header class="collection-header"><div><p class="eyebrow">Mathematical notes</p><h1>Ideas worth explaining carefully.</h1></div><p class="collection-header__dek">Expositions connecting abstract structure to geometric and physical intuition.</p></header>
+<div class="project-list"><a class="project-card" href="mathematics/mathematical-bridges.html"><span class="project-card__meta">Complex analysis</span><div><h2>Rational maps on the Riemann sphere.</h2><p>How compactification links analytic, algebraic, and geometric viewpoints.</p></div><span class="project-card__arrow">→</span></a><a class="project-card" href="mathematics/eigenvectors-and-water-waves.html"><span class="project-card__meta">Water-wave theory</span><div><h2>Why water-wave modes are eigenfunctions.</h2><p>How linear operators and boundary conditions select oscillatory and depth-dependent structure.</p></div><span class="project-card__arrow">→</span></a></div>
+</div>
 
 
 
-
-
-<section id="mathematics" class="section-page">
-<h1>Mathematics</h1>
-<p>This section includes expository mathematical writing, concepts, and links to longer technical work.</p>
-<div class="project-list">
-<div class="project-item">
-<a class="project-link" href="./mathematics/mathematical-bridges.html" aria-label="4.1 Mathematical Bridges: Complex Functions, Algebra, and Geometry">
-<div class="project-number">
-4.1
-</div>
-<div class="project-text">
-<div class="project-title">
-Mathematical Bridges: Complex Functions, Algebra, and Geometry
-</div>
-<div class="project-tags">
-<p><span class="project-tag">complex analysis</span> <span class="project-tag">Riemann sphere</span> <span class="project-tag">rational maps</span> <span class="project-tag">Möbius transformations</span> <span class="project-tag">expository writing</span></p>
-</div>
-</div>
-</a><p><a class="project-link" href="./mathematics/mathematical-bridges.html" aria-label="4.1 Mathematical Bridges: Complex Functions, Algebra, and Geometry"></a></p>
-</div>
-<div class="project-divider">
-
-</div>
-<div class="project-item">
-<a class="project-link" href="./mathematics/eigenvectors-and-water-waves.html">
-<div class="project-number">
-4.2
-</div>
-<div class="project-text">
-<div class="project-title">
-Eigenvectors and Water Waves
-</div>
-<div class="project-tags">
-<p><span class="project-tag">linear algebra</span> <span class="project-tag">eigenvalues</span> <span class="project-tag">separation of variables</span> <span class="project-tag">water waves</span> <span class="project-tag">PDE intuition</span> <span class="project-tag">expository writing</span></p>
-</div>
-</div>
-</a><p><a class="project-link" href="./mathematics/eigenvectors-and-water-waves.html"></a></p>
-</div>
-<div class="project-divider">
-
-</div>
-</div>
-</section>
-
-
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-    tabsets.forEach(function(tabset) {
-      const tabby = new Tabby('#' + tabset.id);
-    });
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -169,7 +233,7 @@ Eigenvectors and Water Waves
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/suthyal\.github\.io\/alex-sutherland-site\/");
+        var filterRegex = new RegExp("https:\/\/suthyal\.github\.io\/AlexKnowsWaves\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -183,6 +247,11 @@ Eigenvectors and Water Waves
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
@@ -196,7 +265,7 @@ Eigenvectors and Water Waves
         },
         interactive: true,
         interactiveBorder: 10,
-        theme: 'light-border',
+        theme: 'quarto',
         placement: 'bottom-start',
       };
       if (contentFn) {
@@ -496,6 +565,26 @@ Eigenvectors and Water Waves
     }
   });
   </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Alex Sutherland</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/suthyal">
+<p>GitHub</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
 
 
 

@@ -1,0 +1,457 @@
+[
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "Selected research\n    Questions grounded in physical systems.\n  \n  I study marine-energy systems by moving between first-principles models, controlled experiments, environmental records, and interpretable statistical models.\n\n\n\n\n\n  Nonlinear waves · Extreme response\n  \n    Nonlinear forcing preserves the heavy tails that matter for WEC response.\n    Measured time series, nonlinear propagation, and device simulation show why mean power alone can miss design-relevant extremes.\n  \n  →\n\n\n\n  Mooring dynamics · Long-term loads\n  \n    A few sea states dominate simulated mooring fatigue demand.\n    Coupled time-domain simulations identify the governing leg for extremes and a compact set of conditions for fatigue screening.\n  \n  →\n\n\n\n  Wave-basin experiments · Measurement\n  \n    Geometry turns inconsistent motion-capture records into an analysis-ready archive.\n    A classifier identifies beam, calibration, and field markers without relying on unstable labels across the experimental campaign.\n  \n  →\n\n\n\n  Hydrodynamics · Array interaction\n  \n    Resolving how two wave-energy devices modify one another’s wave field.\n    Frequency-domain hydrodynamics links device geometry, scattering, radiation, spacing, and directional response.\n  \n  →\n\n\n\n  Reduced-order modeling · Interpretation\n  \n    Twelve polynomial terms capture the dominant WEC-array power response.\n    A reduced model reproduces the main response surface and makes sensitivity to wave height and period explicit.\n  \n  →"
+  },
+  {
+    "objectID": "research/pacwave-mooring-load-prediction.html",
+    "href": "research/pacwave-mooring-load-prediction.html",
+    "title": "PacWave Mooring Loads and Fatigue",
+    "section": "",
+    "text": "Selected research · Mooring dynamics\n\n\n\n\nCoupled WEC and mooring simulations reduced a large sea-state set to the conditions that governed long-term extremes and fatigue screening.\n\n\n\nSystemFive-leg PacWave mooring\n\n\nEvidenceCoupled time-domain simulation\n\n\nOutputsReturn levels and fatigue ranking\n\n\n\n\n\nThe East leg governed the internally consistent extreme-load estimates.\nOne sea state, \\((H_s,T_p)=(2.10\\ \\mathrm{m},7.52\\ \\mathrm{s})\\), contributed roughly 63–78% of the annualized fatigue proxy, depending on leg.\nOnly two to three unique sea states were needed to reach 80% cumulative contribution for every leg.\n\n\n\n\nA mooring system experiences both rare high-tension events and millions of smaller load cycles. Design decisions require both views: return levels for survivability and accumulated cycling for fatigue.\nThe central problem was therefore one of reduction. Given many irregular sea states and five coupled mooring legs, which tensions and environmental conditions carry the long-term design signal?\n\n\n\nProposed Ocean Sentinel mooring arrangement used in the PacWave South study.\n\n\n\n\n\nWEC-Sim supplied the floating-body response and MoorDyn resolved the mooring lines with a lumped-mass representation. For each internal node,\n\\[\nm_i\\ddot r_i=T_{i+1}-T_i+F_{\\mathrm{ext},i}.\n\\]\nThis form retains nonlinear line geometry, transient motion, and elastic-damped segment behavior without requiring a continuous cable solution at every time step.\nThe five modeled legs were North, East, Southeast, Southwest, and West. A 180-second start-up interval was removed before analysis. At each time, the leg-level screening signal was defined conservatively as the larger of fairlead and anchor tension,\n\\[\nT(t)=\\max\\!\\left(T_{\\mathrm{fair}}(t),T_{\\mathrm{anch}}(t)\\right).\n\\]\nThe broader simulation environment was checked against the experimentally tested Laboratory Upgrade Point Absorber. The RAO comparison supplied physical context for the WEC model, although it was not a direct validation of the final PacWave mooring configuration.\n\n\n\nRepresentative response-amplitude comparison from the LUPA model check.\n\n\n\n\n\nHigh peaks in each sea state were represented with a peaks-over-threshold model. Long-term occurrence weights then combined the sea-state-specific tails into an annual exceedance rate,\n\\[\n\\Lambda(T)=\\sum_i \\lambda_i\\Pr(Y_i&gt;T-u_i\\mid Y_i&gt;0).\n\\]\nReturn tension \\(T_R\\) is the value satisfying \\(\\Lambda(T_R)=1/R\\). Among legs with internally consistent scaling, the East leg governed, with reported estimates of 4.84 MN, 10.17 MN, and 17.06 MN for 1-, 10-, and 50-year return periods.\n\n\n\nWeighted annual exceedance-rate curve for the East mooring leg.\n\n\nThe West-leg output was excluded from interpretation because its return values were identical across periods and orders of magnitude larger than the other legs. That behavior indicates a scaling or post-processing fault, not a credible physical result.\n\n\n\nRainflow counting converted each tension record into load ranges and cycle counts. For a chosen fatigue exponent \\(m\\), the range moment was\n\\[\nM_i(m)=\\sum_j n_j(\\Delta T_j)^m,\n\\]\nand long-term weights converted it to an annualized contribution. Ranking those contributions revealed strong concentration rather than a diffuse fatigue climate.\n\n\n\nAnnualized fatigue-proxy contribution across representative sea states for the Southeast leg.\n\n\nThe same dominant sea state appeared for every leg and for both \\(m=3\\) and \\(m=5\\). This stability matters: it suggests that a smaller follow-on test or simulation campaign can retain the main fatigue signal if it always includes the dominant condition and adds the few cases needed to reach a chosen coverage threshold.\n\n\n\nThe study converts a large environmental set into a compact design picture. The East leg deserves the closest attention in the extreme-load assessment, while fatigue evaluation can concentrate on a small cluster of sea states rather than treating every condition as equally informative.\n\n\n\nThe results remain simulation-based. The unresolved West-leg scaling anomaly should be corrected before the full mooring set is used for design, and the return levels require uncertainty bounds and sensitivity to threshold choice. The LUPA comparison supports the body model but does not validate the PacWave mooring lines themselves.\n\nFull technical report Download the complete analysis (PDF)"
+  },
+  {
+    "objectID": "research/pacwave-mooring-load-prediction.html#key-findings",
+    "href": "research/pacwave-mooring-load-prediction.html#key-findings",
+    "title": "PacWave Mooring Loads and Fatigue",
+    "section": "",
+    "text": "The East leg governed the internally consistent extreme-load estimates.\nOne sea state, \\((H_s,T_p)=(2.10\\ \\mathrm{m},7.52\\ \\mathrm{s})\\), contributed roughly 63–78% of the annualized fatigue proxy, depending on leg.\nOnly two to three unique sea states were needed to reach 80% cumulative contribution for every leg."
+  },
+  {
+    "objectID": "research/pacwave-mooring-load-prediction.html#research-question",
+    "href": "research/pacwave-mooring-load-prediction.html#research-question",
+    "title": "PacWave Mooring Loads and Fatigue",
+    "section": "",
+    "text": "A mooring system experiences both rare high-tension events and millions of smaller load cycles. Design decisions require both views: return levels for survivability and accumulated cycling for fatigue.\nThe central problem was therefore one of reduction. Given many irregular sea states and five coupled mooring legs, which tensions and environmental conditions carry the long-term design signal?\n\n\n\nProposed Ocean Sentinel mooring arrangement used in the PacWave South study."
+  },
+  {
+    "objectID": "research/pacwave-mooring-load-prediction.html#coupled-dynamics",
+    "href": "research/pacwave-mooring-load-prediction.html#coupled-dynamics",
+    "title": "PacWave Mooring Loads and Fatigue",
+    "section": "",
+    "text": "WEC-Sim supplied the floating-body response and MoorDyn resolved the mooring lines with a lumped-mass representation. For each internal node,\n\\[\nm_i\\ddot r_i=T_{i+1}-T_i+F_{\\mathrm{ext},i}.\n\\]\nThis form retains nonlinear line geometry, transient motion, and elastic-damped segment behavior without requiring a continuous cable solution at every time step.\nThe five modeled legs were North, East, Southeast, Southwest, and West. A 180-second start-up interval was removed before analysis. At each time, the leg-level screening signal was defined conservatively as the larger of fairlead and anchor tension,\n\\[\nT(t)=\\max\\!\\left(T_{\\mathrm{fair}}(t),T_{\\mathrm{anch}}(t)\\right).\n\\]\nThe broader simulation environment was checked against the experimentally tested Laboratory Upgrade Point Absorber. The RAO comparison supplied physical context for the WEC model, although it was not a direct validation of the final PacWave mooring configuration.\n\n\n\nRepresentative response-amplitude comparison from the LUPA model check."
+  },
+  {
+    "objectID": "research/pacwave-mooring-load-prediction.html#extreme-tensions",
+    "href": "research/pacwave-mooring-load-prediction.html#extreme-tensions",
+    "title": "PacWave Mooring Loads and Fatigue",
+    "section": "",
+    "text": "High peaks in each sea state were represented with a peaks-over-threshold model. Long-term occurrence weights then combined the sea-state-specific tails into an annual exceedance rate,\n\\[\n\\Lambda(T)=\\sum_i \\lambda_i\\Pr(Y_i&gt;T-u_i\\mid Y_i&gt;0).\n\\]\nReturn tension \\(T_R\\) is the value satisfying \\(\\Lambda(T_R)=1/R\\). Among legs with internally consistent scaling, the East leg governed, with reported estimates of 4.84 MN, 10.17 MN, and 17.06 MN for 1-, 10-, and 50-year return periods.\n\n\n\nWeighted annual exceedance-rate curve for the East mooring leg.\n\n\nThe West-leg output was excluded from interpretation because its return values were identical across periods and orders of magnitude larger than the other legs. That behavior indicates a scaling or post-processing fault, not a credible physical result."
+  },
+  {
+    "objectID": "research/pacwave-mooring-load-prediction.html#fatigue-concentration",
+    "href": "research/pacwave-mooring-load-prediction.html#fatigue-concentration",
+    "title": "PacWave Mooring Loads and Fatigue",
+    "section": "",
+    "text": "Rainflow counting converted each tension record into load ranges and cycle counts. For a chosen fatigue exponent \\(m\\), the range moment was\n\\[\nM_i(m)=\\sum_j n_j(\\Delta T_j)^m,\n\\]\nand long-term weights converted it to an annualized contribution. Ranking those contributions revealed strong concentration rather than a diffuse fatigue climate.\n\n\n\nAnnualized fatigue-proxy contribution across representative sea states for the Southeast leg.\n\n\nThe same dominant sea state appeared for every leg and for both \\(m=3\\) and \\(m=5\\). This stability matters: it suggests that a smaller follow-on test or simulation campaign can retain the main fatigue signal if it always includes the dominant condition and adds the few cases needed to reach a chosen coverage threshold."
+  },
+  {
+    "objectID": "research/pacwave-mooring-load-prediction.html#design-implication",
+    "href": "research/pacwave-mooring-load-prediction.html#design-implication",
+    "title": "PacWave Mooring Loads and Fatigue",
+    "section": "",
+    "text": "The study converts a large environmental set into a compact design picture. The East leg deserves the closest attention in the extreme-load assessment, while fatigue evaluation can concentrate on a small cluster of sea states rather than treating every condition as equally informative."
+  },
+  {
+    "objectID": "research/pacwave-mooring-load-prediction.html#limitations",
+    "href": "research/pacwave-mooring-load-prediction.html#limitations",
+    "title": "PacWave Mooring Loads and Fatigue",
+    "section": "",
+    "text": "The results remain simulation-based. The unresolved West-leg scaling anomaly should be corrected before the full mooring set is used for design, and the return levels require uncertainty bounds and sensitivity to threshold choice. The LUPA comparison supports the body model but does not validate the PacWave mooring lines themselves.\n\nFull technical report Download the complete analysis (PDF)"
+  },
+  {
+    "objectID": "physics-based-simulation/simulating-wec-arrays-in-wamit.html",
+    "href": "physics-based-simulation/simulating-wec-arrays-in-wamit.html",
+    "title": "Hydrodynamic Interaction in WEC Arrays",
+    "section": "",
+    "text": "Selected research · Hydrodynamics\n\n\n\n\nA frequency-domain model connects device geometry to radiation, scattering, phase, and power across spacing and wave conditions.\n\n\n\nSystemTwo-device WEC array\n\n\nMethodPotential-flow hydrodynamics\n\n\nOutputArray-response database\n\n\n\n\n\nThe model resolves the array as a coupled fluid–body system rather than two isolated devices.\nWave-field and response outputs expose scattering, shadowing, and phase differences between the floats.\nA structured parameter study supplies the physics-based data used by the companion reduced-order model.\n\n\n\n\nWhen wave-energy converters operate near one another, each device changes the wave field experienced by the other. Performance therefore depends not only on the incident sea state and individual device response, but also on spacing, direction, radiation, and diffraction across the array.\nThe aim was to construct a model that preserved those interactions over enough environmental and geometric conditions to support both physical interpretation and later statistical reduction.\n\n\n\nLaboratory Upgrade Point Absorber: numerical geometry and experimental realization.\n\n\n\n\n\nDevice geometry was first reconstructed from physical dimensions and then prepared for WAMIT, a frequency-domain potential-flow solver. WAMIT computes the excitation, radiation, and diffraction quantities needed to solve the coupled linear response of multiple bodies.\nThis distinction is central. A single-device model cannot reproduce how one float shadows another, how scattered waves change local forcing, or how radiation from one body alters the response of its neighbor.\n\n\n\nThe surrounding field makes the interaction visible. Incident, diffracted, and radiated contributions combine to form regions of amplification and attenuation around the pair.\n\n\n\nRepresentative WAMIT wave field for the two-device array.\n\n\nThese patterns are not decorative outputs. They explain why two nominally identical devices can experience different forcing and why array power cannot always be estimated by multiplying a single-device result.\n\n\n\nThe model also resolves the relative phase of the two floats. Spacing and frequency determine whether their motions reinforce, oppose, or shift relative to one another. Reconstructed time histories make this phase structure easier to interpret than coefficients alone.\n\n\n\nReconstructed response showing motion and phase differences between the two floats.\n\n\nResponse-amplitude operators provide the complementary frequency-domain view. An RAO maps incident-wave amplitude to a selected motion or force response at each frequency, revealing resonant regions and differences between the two bodies.\n\n\n\nRepresentative response-amplitude operator for the array model.\n\n\n\n\n\nThe parameter study varied\n\\[\n(S,H_s,T_p,\\mathrm{Dir}),\n\\]\ncovering device spacing, significant wave height, peak period, and direction. The resulting database carries both environmental variation and the hydrodynamic coupling imposed by the geometry.\nThat database supports a companion study in which the simulated PTO response is compressed into a 12-term polynomial surrogate. The relationship between the two studies is deliberate: the hydrodynamic model supplies physical fidelity, while the reduced model supplies speed and interpretable sensitivity.\n\n\n\nThe array should be treated as one coupled hydrodynamic system. Wave fields, RAOs, and phase-resolved motion all show that the response of each device depends on the presence and placement of the other.\nThe model also creates a defensible path from geometry to performance mapping: define the bodies, compute the interaction coefficients, resolve response over a controlled parameter set, and only then reduce the data.\n\n\n\nPotential-flow theory assumes inviscid, irrotational flow and linearized wave and body response. It does not directly capture viscous loss, strongly nonlinear free-surface behavior, or every control and mooring effect. Experimental comparison is therefore important before using the model outside the conditions for which those assumptions are credible.\n\nFull research report Download the combined hydrodynamic and surrogate study (PDF)"
+  },
+  {
+    "objectID": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#research-contribution",
+    "href": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#research-contribution",
+    "title": "Hydrodynamic Interaction in WEC Arrays",
+    "section": "",
+    "text": "The model resolves the array as a coupled fluid–body system rather than two isolated devices.\nWave-field and response outputs expose scattering, shadowing, and phase differences between the floats.\nA structured parameter study supplies the physics-based data used by the companion reduced-order model."
+  },
+  {
+    "objectID": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#research-question",
+    "href": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#research-question",
+    "title": "Hydrodynamic Interaction in WEC Arrays",
+    "section": "",
+    "text": "When wave-energy converters operate near one another, each device changes the wave field experienced by the other. Performance therefore depends not only on the incident sea state and individual device response, but also on spacing, direction, radiation, and diffraction across the array.\nThe aim was to construct a model that preserved those interactions over enough environmental and geometric conditions to support both physical interpretation and later statistical reduction.\n\n\n\nLaboratory Upgrade Point Absorber: numerical geometry and experimental realization."
+  },
+  {
+    "objectID": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#from-geometry-to-hydrodynamic-coefficients",
+    "href": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#from-geometry-to-hydrodynamic-coefficients",
+    "title": "Hydrodynamic Interaction in WEC Arrays",
+    "section": "",
+    "text": "Device geometry was first reconstructed from physical dimensions and then prepared for WAMIT, a frequency-domain potential-flow solver. WAMIT computes the excitation, radiation, and diffraction quantities needed to solve the coupled linear response of multiple bodies.\nThis distinction is central. A single-device model cannot reproduce how one float shadows another, how scattered waves change local forcing, or how radiation from one body alters the response of its neighbor."
+  },
+  {
+    "objectID": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#reading-the-wave-field",
+    "href": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#reading-the-wave-field",
+    "title": "Hydrodynamic Interaction in WEC Arrays",
+    "section": "",
+    "text": "The surrounding field makes the interaction visible. Incident, diffracted, and radiated contributions combine to form regions of amplification and attenuation around the pair.\n\n\n\nRepresentative WAMIT wave field for the two-device array.\n\n\nThese patterns are not decorative outputs. They explain why two nominally identical devices can experience different forcing and why array power cannot always be estimated by multiplying a single-device result."
+  },
+  {
+    "objectID": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#coupled-response-and-phase",
+    "href": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#coupled-response-and-phase",
+    "title": "Hydrodynamic Interaction in WEC Arrays",
+    "section": "",
+    "text": "The model also resolves the relative phase of the two floats. Spacing and frequency determine whether their motions reinforce, oppose, or shift relative to one another. Reconstructed time histories make this phase structure easier to interpret than coefficients alone.\n\n\n\nReconstructed response showing motion and phase differences between the two floats.\n\n\nResponse-amplitude operators provide the complementary frequency-domain view. An RAO maps incident-wave amplitude to a selected motion or force response at each frequency, revealing resonant regions and differences between the two bodies.\n\n\n\nRepresentative response-amplitude operator for the array model."
+  },
+  {
+    "objectID": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#building-a-reusable-response-database",
+    "href": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#building-a-reusable-response-database",
+    "title": "Hydrodynamic Interaction in WEC Arrays",
+    "section": "",
+    "text": "The parameter study varied\n\\[\n(S,H_s,T_p,\\mathrm{Dir}),\n\\]\ncovering device spacing, significant wave height, peak period, and direction. The resulting database carries both environmental variation and the hydrodynamic coupling imposed by the geometry.\nThat database supports a companion study in which the simulated PTO response is compressed into a 12-term polynomial surrogate. The relationship between the two studies is deliberate: the hydrodynamic model supplies physical fidelity, while the reduced model supplies speed and interpretable sensitivity."
+  },
+  {
+    "objectID": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#what-the-model-establishes",
+    "href": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#what-the-model-establishes",
+    "title": "Hydrodynamic Interaction in WEC Arrays",
+    "section": "",
+    "text": "The array should be treated as one coupled hydrodynamic system. Wave fields, RAOs, and phase-resolved motion all show that the response of each device depends on the presence and placement of the other.\nThe model also creates a defensible path from geometry to performance mapping: define the bodies, compute the interaction coefficients, resolve response over a controlled parameter set, and only then reduce the data."
+  },
+  {
+    "objectID": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#limits",
+    "href": "physics-based-simulation/simulating-wec-arrays-in-wamit.html#limits",
+    "title": "Hydrodynamic Interaction in WEC Arrays",
+    "section": "",
+    "text": "Potential-flow theory assumes inviscid, irrotational flow and linearized wave and body response. It does not directly capture viscous loss, strongly nonlinear free-surface behavior, or every control and mooring effect. Experimental comparison is therefore important before using the model outside the conditions for which those assumptions are credible.\n\nFull research report Download the combined hydrodynamic and surrogate study (PDF)"
+  },
+  {
+    "objectID": "notes.html",
+    "href": "notes.html",
+    "title": "Notes",
+    "section": "",
+    "text": "Mathematical notes\n    Ideas worth explaining carefully.\n  \n  Short expositions on the mathematical structures that recur in applied work: eigenfunctions, complex geometry, rational maps, and wave modes.\n\n\n\n\n\n  Complex analysis · Geometry\n  \n    Rational maps on the Riemann sphere.\n    Compactification turns analytic, algebraic, and geometric descriptions into views of the same structure.\n  \n  →\n\n\n\n  Linear algebra · Water waves\n  \n    Why classical water-wave modes are eigenfunctions.\n    Separation of variables reveals how linear operators, boundary conditions, wavenumber, and frequency select the familiar wave forms.\n  \n  →"
+  },
+  {
+    "objectID": "mathematics/mathematical-bridges.html",
+    "href": "mathematics/mathematical-bridges.html",
+    "title": "Rational Maps on the Riemann Sphere",
+    "section": "",
+    "text": "Mathematical note · Complex analysis\n\n\n\n\nCompactifying the complex plane turns analytic, algebraic, and geometric descriptions into views of the same object.\n\n\n\nSubjectComplex analysis\n\n\nStructureRational maps and coverings\n\n\nSpecial caseMöbius transformations\n\n\n\n\nEvery meromorphic function on the Riemann sphere is rational. Its degree records how the sphere covers itself, and the degree-one maps are precisely the Möbius transformations.\n\n\n\nAdjoining one point compactifies the complex plane,\n\\[\n\\Sigma=\\mathbb{C}\\cup\\{\\infty\\}.\n\\]\nStereographic projection realizes \\(\\Sigma\\) as the unit sphere. If \\(Q=(x_1,x_2,x_3)\\) is a point away from the north pole, its planar coordinates are\n\\[\nx=\\frac{x_1}{1-x_3},\\qquad y=\\frac{x_2}{1-x_3}.\n\\]\nThe north pole corresponds to infinity. What appeared to be unbounded behavior in the plane becomes local behavior near an ordinary point of a compact surface.\n\n\n\nStereographic projection between the unit sphere and the complex plane.\n\n\n\n\n\nOn the plane, a meromorphic function may have finite poles and complicated behavior as \\(|z|\\to\\infty\\). On the sphere, infinity belongs to the domain. The inversion\n\\[\nJ(z)=\\frac{1}{z}\n\\]\nexchanges zero and infinity, allowing behavior near infinity to be studied in a local coordinate near zero.\nCompactness then imposes a strong global restriction: a meromorphic function on \\(\\Sigma\\) has only finitely many poles. Removing their principal parts leaves a holomorphic function on a compact Riemann surface, and that remainder must be constant. Consequently,\n\\[\nf(z)=\\frac{p(z)}{q(z)}\n\\]\nfor polynomials \\(p\\) and \\(q\\) with no common factor (Jones and Singerman 1987).\n\n\n\nFor a reduced rational function,\n\\[\n\\deg f=\\max\\{\\deg p,\\deg q\\}.\n\\]\nThis algebraic degree is also geometric. A degree-\\(k\\) rational map is generically a \\(k\\)-to-one self-map of the sphere, with multiplicity changing only at branch points.\nThe map \\(f(z)=z^2\\) is generically two-to-one. Its exceptional points are zero and infinity, where the local multiplicity is two.\n\n\n\nThe map \\(z\\mapsto z^2\\) viewed as a branched self-covering of the sphere.\n\n\n\n\n\nThe degree-one maps are\n\\[\nT(z)=\\frac{az+b}{cz+d},\\qquad ad-bc\\ne0.\n\\]\nThey are exactly the meromorphic bijections of the sphere. Rotations, dilations, translations, and inversion are all examples, and together they generate the full Möbius group.\nA non-singular matrix\n\\[\nM=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\n\\]\nrepresents the same transformation after multiplication by any nonzero scalar. Composition corresponds to matrix multiplication, giving\n\\[\n\\operatorname{Aut}(\\Sigma)\\cong PGL(2,\\mathbb C).\n\\]\nHere the three viewpoints meet: the maps are meromorphic bijections, projective linear transformations, and conformal automorphisms that send generalized circles to generalized circles.\n\n\n\nThe sphere turns several separate-looking facts into one sequence,\n\\[\n\\text{compactification}\\longrightarrow\n\\text{rational maps}\\longrightarrow\n\\text{branched coverings}\\longrightarrow\nPGL(2,\\mathbb C).\n\\]\nAnalysis determines which maps are possible, algebra records them as rational functions and matrices, and geometry explains their global action.\n\nFull expository paper Download the paper with proofs and references (PDF)"
+  },
+  {
+    "objectID": "mathematics/mathematical-bridges.html#central-idea",
+    "href": "mathematics/mathematical-bridges.html#central-idea",
+    "title": "Rational Maps on the Riemann Sphere",
+    "section": "",
+    "text": "Every meromorphic function on the Riemann sphere is rational. Its degree records how the sphere covers itself, and the degree-one maps are precisely the Möbius transformations."
+  },
+  {
+    "objectID": "mathematics/mathematical-bridges.html#from-plane-to-sphere",
+    "href": "mathematics/mathematical-bridges.html#from-plane-to-sphere",
+    "title": "Rational Maps on the Riemann Sphere",
+    "section": "",
+    "text": "Adjoining one point compactifies the complex plane,\n\\[\n\\Sigma=\\mathbb{C}\\cup\\{\\infty\\}.\n\\]\nStereographic projection realizes \\(\\Sigma\\) as the unit sphere. If \\(Q=(x_1,x_2,x_3)\\) is a point away from the north pole, its planar coordinates are\n\\[\nx=\\frac{x_1}{1-x_3},\\qquad y=\\frac{x_2}{1-x_3}.\n\\]\nThe north pole corresponds to infinity. What appeared to be unbounded behavior in the plane becomes local behavior near an ordinary point of a compact surface.\n\n\n\nStereographic projection between the unit sphere and the complex plane."
+  },
+  {
+    "objectID": "mathematics/mathematical-bridges.html#why-infinity-matters",
+    "href": "mathematics/mathematical-bridges.html#why-infinity-matters",
+    "title": "Rational Maps on the Riemann Sphere",
+    "section": "",
+    "text": "On the plane, a meromorphic function may have finite poles and complicated behavior as \\(|z|\\to\\infty\\). On the sphere, infinity belongs to the domain. The inversion\n\\[\nJ(z)=\\frac{1}{z}\n\\]\nexchanges zero and infinity, allowing behavior near infinity to be studied in a local coordinate near zero.\nCompactness then imposes a strong global restriction: a meromorphic function on \\(\\Sigma\\) has only finitely many poles. Removing their principal parts leaves a holomorphic function on a compact Riemann surface, and that remainder must be constant. Consequently,\n\\[\nf(z)=\\frac{p(z)}{q(z)}\n\\]\nfor polynomials \\(p\\) and \\(q\\) with no common factor (Jones and Singerman 1987)."
+  },
+  {
+    "objectID": "mathematics/mathematical-bridges.html#degree-becomes-geometry",
+    "href": "mathematics/mathematical-bridges.html#degree-becomes-geometry",
+    "title": "Rational Maps on the Riemann Sphere",
+    "section": "",
+    "text": "For a reduced rational function,\n\\[\n\\deg f=\\max\\{\\deg p,\\deg q\\}.\n\\]\nThis algebraic degree is also geometric. A degree-\\(k\\) rational map is generically a \\(k\\)-to-one self-map of the sphere, with multiplicity changing only at branch points.\nThe map \\(f(z)=z^2\\) is generically two-to-one. Its exceptional points are zero and infinity, where the local multiplicity is two.\n\n\n\nThe map \\(z\\mapsto z^2\\) viewed as a branched self-covering of the sphere."
+  },
+  {
+    "objectID": "mathematics/mathematical-bridges.html#degree-one-and-möbius-transformations",
+    "href": "mathematics/mathematical-bridges.html#degree-one-and-möbius-transformations",
+    "title": "Rational Maps on the Riemann Sphere",
+    "section": "",
+    "text": "The degree-one maps are\n\\[\nT(z)=\\frac{az+b}{cz+d},\\qquad ad-bc\\ne0.\n\\]\nThey are exactly the meromorphic bijections of the sphere. Rotations, dilations, translations, and inversion are all examples, and together they generate the full Möbius group.\nA non-singular matrix\n\\[\nM=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\n\\]\nrepresents the same transformation after multiplication by any nonzero scalar. Composition corresponds to matrix multiplication, giving\n\\[\n\\operatorname{Aut}(\\Sigma)\\cong PGL(2,\\mathbb C).\n\\]\nHere the three viewpoints meet: the maps are meromorphic bijections, projective linear transformations, and conformal automorphisms that send generalized circles to generalized circles."
+  },
+  {
+    "objectID": "mathematics/mathematical-bridges.html#why-the-connection-is-useful",
+    "href": "mathematics/mathematical-bridges.html#why-the-connection-is-useful",
+    "title": "Rational Maps on the Riemann Sphere",
+    "section": "",
+    "text": "The sphere turns several separate-looking facts into one sequence,\n\\[\n\\text{compactification}\\longrightarrow\n\\text{rational maps}\\longrightarrow\n\\text{branched coverings}\\longrightarrow\nPGL(2,\\mathbb C).\n\\]\nAnalysis determines which maps are possible, algebra records them as rational functions and matrices, and geometry explains their global action.\n\nFull expository paper Download the paper with proofs and references (PDF)"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Ocean engineering research",
+    "section": "",
+    "text": "Ocean engineering · Applied mathematics\n    I study how ocean waves, floating structures, and uncertainty shape marine energy systems.\n    I am a PhD researcher at Oregon State University, combining hydrodynamic modeling, wave-basin experiments, and statistical analysis to make complex physical behavior easier to predict and design around.\n    \n      View selected research\n      About my work\n    \n  \n  \n    \n    O.H. Hinsdale Large Wave Basin, Oregon State University\n  \n\n\n\n  \n    Research program\n    Physics first. Evidence throughout.\n    My work connects three forms of evidence: numerical models, controlled experiments, and long-duration environmental data.\n  \n  \n    \n      01\n      Wave–structure interaction\n      How nonlinear waves, hydrodynamic coupling, and mooring dynamics affect floating systems.\n    \n    \n      02\n      Experiment and validation\n      How wave-basin measurements can test models and reveal structural response that simulations miss.\n    \n    \n      03\n      Reduced models and uncertainty\n      How large simulation datasets can be distilled into interpretable models for prediction and design.\n    \n  \n\n\n\n  \n    \n      Selected research\n      Recent questions and results\n    \n    All research →\n  \n  \n    \n      Nonlinear waves · Device response\n      Nonlinear forcing preserves the heavy tails that matter for extreme response.\n      Mean absorbed power changed little, but large wave and heave events became more prevalent.\n      Read the study →\n    \n    \n      Mooring dynamics · Long-term loads\n      A small set of sea states dominated simulated fatigue demand.\n      Two to three conditions captured most of the annualized fatigue signal across the mooring system.\n      Read the study →\n    \n    \n      Reduced-order modeling · Wave energy\n      Twelve polynomial terms reproduced the dominant array-power response.\n      A compact surrogate retained strong validation performance while exposing the variables that drive power.\n      Read the study →\n    \n  \n\n\n\n  Current focus\n  Research that moves between theory, simulation, and the laboratory.\n  My current work centers on wave energy, fluid–structure interaction, structural response, and practical methods for interpreting complex simulation and experimental datasets.\n  \n    Reports and outputs\n    Mathematical notes"
+  },
+  {
+    "objectID": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html",
+    "href": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html",
+    "title": "A Reduced Model for WEC-Array Power",
+    "section": "",
+    "text": "Selected research · Reduced-order modeling\n\n\n\n\nA reduced surrogate preserves strong validation performance while making the dependence on wave height, period, direction, and device spacing explicit.\n\n\n\nSystemTwo-device WEC array\n\n\nData444,780 sampled rows\n\n\nModel12 retained polynomial terms\n\n\n\n\n\nBackward reduction retained 12 of 56 third-order polynomial terms.\nThe reduced model achieved validation \\(R^2=0.927\\).\nHeight-driven terms, especially \\(H_s\\), \\(H_s^2\\), and \\(H_s^2T_p\\), carried most of the derivative-based influence.\n\n\n\n\nA hydrodynamic simulation campaign can resolve array response over many spacings and sea states, but repeated evaluation is expensive. The aim was to replace that database with a compact analytical model that remained accurate enough for prediction and simple enough to interpret.\nThe target was mean PTO power,\n\\[\nP_{\\mathrm{PTO}}=f(S,H_s,T_p,\\mathrm{Dir}),\n\\]\nwhere \\(S\\) is device spacing, \\(H_s\\) is significant wave height, \\(T_p\\) is peak period, and \\(\\mathrm{Dir}\\) is wave direction.\n\n\n\nEach input was standardized as \\(z=(x-\\mu)/\\sigma\\). Direction was encoded as sine and cosine rather than as a raw angle so that the representation remained continuous through \\(0^\\circ\\) and \\(360^\\circ\\).\nA complete third-order polynomial basis produced 56 candidate terms. Ridge regression controlled the instability created by correlated polynomial features,\n\\[\n\\hat\\beta=\\arg\\min_\\beta\\left(\\lVert y-\\Phi\\beta\\rVert^2+\\lambda\\lVert\\beta\\rVert^2\\right).\n\\]\nBackward elimination then removed terms that did not materially improve validation performance. With \\(\\lambda=10\\), the final model retained 12 terms.\n\n\n\nThe sampled table contained 444,780 rows drawn from North Sea, PacWave South, and deep-water NDBC environmental datasets. On the held-out validation set, the reduced surrogate achieved \\(R^2=0.927\\) and closely tracked the full polynomial model despite discarding most of its terms.\n\n\n\nValidation comparison between the full polynomial model and the 12-term surrogate.\n\n\nThe result demonstrates useful compression: the dominant response structure survives in a much smaller expression. For publication, the validation record should also state the power units associated with the reported RMSE and document how environmental cases were separated between training and validation.\n\n\n\nThe reduced expression was evaluated across the \\((H_s,T_p)\\) domain. Absolute array power rises strongly with wave height and forms a structured band across peak period. The conditions that maximize absolute power are not necessarily those that maximize normalized performance, so capture width and total power must be interpreted separately.\n\n\n\nPredicted total PTO power for the two-device array over the deep-water design domain.\n\n\n\n\n\nBecause the surrogate is a polynomial, its derivatives are analytical. A span-scaled sensitivity measure placed derivatives with different physical units on comparable footing before combining them,\n\\[\nS_{\\mathrm{tot}}=\n\\sqrt{\\sum_{x\\in\\{H_s,T_p,S,\\beta\\}}\n\\left(\\left|\\frac{\\partial P_{\\mathrm{PTO}}}{\\partial x}\\right|\\Delta x\\right)^2}.\n\\]\nThe highest total sensitivity appeared in the high-\\(H_s\\), low-\\(T_p\\) region. Term-level analysis showed that the linear and quadratic wave-height terms and the mixed \\(H_s^2T_p\\) term accounted for most of the influence.\n\n\n\nNormalized total sensitivity of the reduced PTO-power model.\n\n\n\n\n\nThe value of the reduced model is not simply speed. It creates a direct bridge between a physics-derived database and a small mathematical expression whose slopes and interactions can be inspected exactly.\nThat makes it useful both for rapid prediction and for deciding where additional simulations would be most informative. Regions of high derivative magnitude are natural candidates for denser sampling, uncertainty analysis, or targeted physical investigation.\n\n\n\nPolynomial extrapolation outside the sampled domain is unsafe, and a single global \\(R^2\\) does not show where errors are concentrated. A stronger uncertainty assessment would report residual structure by sea-state region, confirm group-wise separation between training and validation, and compare the polynomial against simpler and more flexible alternatives.\n\nFull research report Download the complete analysis (PDF)"
+  },
+  {
+    "objectID": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#key-findings",
+    "href": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#key-findings",
+    "title": "A Reduced Model for WEC-Array Power",
+    "section": "",
+    "text": "Backward reduction retained 12 of 56 third-order polynomial terms.\nThe reduced model achieved validation \\(R^2=0.927\\).\nHeight-driven terms, especially \\(H_s\\), \\(H_s^2\\), and \\(H_s^2T_p\\), carried most of the derivative-based influence."
+  },
+  {
+    "objectID": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#research-question",
+    "href": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#research-question",
+    "title": "A Reduced Model for WEC-Array Power",
+    "section": "",
+    "text": "A hydrodynamic simulation campaign can resolve array response over many spacings and sea states, but repeated evaluation is expensive. The aim was to replace that database with a compact analytical model that remained accurate enough for prediction and simple enough to interpret.\nThe target was mean PTO power,\n\\[\nP_{\\mathrm{PTO}}=f(S,H_s,T_p,\\mathrm{Dir}),\n\\]\nwhere \\(S\\) is device spacing, \\(H_s\\) is significant wave height, \\(T_p\\) is peak period, and \\(\\mathrm{Dir}\\) is wave direction."
+  },
+  {
+    "objectID": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#building-the-candidate-model",
+    "href": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#building-the-candidate-model",
+    "title": "A Reduced Model for WEC-Array Power",
+    "section": "",
+    "text": "Each input was standardized as \\(z=(x-\\mu)/\\sigma\\). Direction was encoded as sine and cosine rather than as a raw angle so that the representation remained continuous through \\(0^\\circ\\) and \\(360^\\circ\\).\nA complete third-order polynomial basis produced 56 candidate terms. Ridge regression controlled the instability created by correlated polynomial features,\n\\[\n\\hat\\beta=\\arg\\min_\\beta\\left(\\lVert y-\\Phi\\beta\\rVert^2+\\lambda\\lVert\\beta\\rVert^2\\right).\n\\]\nBackward elimination then removed terms that did not materially improve validation performance. With \\(\\lambda=10\\), the final model retained 12 terms."
+  },
+  {
+    "objectID": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#validation",
+    "href": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#validation",
+    "title": "A Reduced Model for WEC-Array Power",
+    "section": "",
+    "text": "The sampled table contained 444,780 rows drawn from North Sea, PacWave South, and deep-water NDBC environmental datasets. On the held-out validation set, the reduced surrogate achieved \\(R^2=0.927\\) and closely tracked the full polynomial model despite discarding most of its terms.\n\n\n\nValidation comparison between the full polynomial model and the 12-term surrogate.\n\n\nThe result demonstrates useful compression: the dominant response structure survives in a much smaller expression. For publication, the validation record should also state the power units associated with the reported RMSE and document how environmental cases were separated between training and validation."
+  },
+  {
+    "objectID": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#what-the-response-surface-shows",
+    "href": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#what-the-response-surface-shows",
+    "title": "A Reduced Model for WEC-Array Power",
+    "section": "",
+    "text": "The reduced expression was evaluated across the \\((H_s,T_p)\\) domain. Absolute array power rises strongly with wave height and forms a structured band across peak period. The conditions that maximize absolute power are not necessarily those that maximize normalized performance, so capture width and total power must be interpreted separately.\n\n\n\nPredicted total PTO power for the two-device array over the deep-water design domain."
+  },
+  {
+    "objectID": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#exact-sensitivity-from-an-interpretable-model",
+    "href": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#exact-sensitivity-from-an-interpretable-model",
+    "title": "A Reduced Model for WEC-Array Power",
+    "section": "",
+    "text": "Because the surrogate is a polynomial, its derivatives are analytical. A span-scaled sensitivity measure placed derivatives with different physical units on comparable footing before combining them,\n\\[\nS_{\\mathrm{tot}}=\n\\sqrt{\\sum_{x\\in\\{H_s,T_p,S,\\beta\\}}\n\\left(\\left|\\frac{\\partial P_{\\mathrm{PTO}}}{\\partial x}\\right|\\Delta x\\right)^2}.\n\\]\nThe highest total sensitivity appeared in the high-\\(H_s\\), low-\\(T_p\\) region. Term-level analysis showed that the linear and quadratic wave-height terms and the mixed \\(H_s^2T_p\\) term accounted for most of the influence.\n\n\n\nNormalized total sensitivity of the reduced PTO-power model."
+  },
+  {
+    "objectID": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#interpretation",
+    "href": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#interpretation",
+    "title": "A Reduced Model for WEC-Array Power",
+    "section": "",
+    "text": "The value of the reduced model is not simply speed. It creates a direct bridge between a physics-derived database and a small mathematical expression whose slopes and interactions can be inspected exactly.\nThat makes it useful both for rapid prediction and for deciding where additional simulations would be most informative. Regions of high derivative magnitude are natural candidates for denser sampling, uncertainty analysis, or targeted physical investigation."
+  },
+  {
+    "objectID": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#limitations",
+    "href": "data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html#limitations",
+    "title": "A Reduced Model for WEC-Array Power",
+    "section": "",
+    "text": "Polynomial extrapolation outside the sampled domain is unsafe, and a single global \\(R^2\\) does not show where errors are concentrated. A stronger uncertainty assessment would report residual structure by sea-state region, confirm group-wise separation between training and validation, and compare the polynomial against simpler and more flexible alternatives.\n\nFull research report Download the complete analysis (PDF)"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About\nResearch across mathematics, computation, and experiment.\n\n\n  \n    \n    Preparing an experiment in the O.H. Hinsdale Large Wave Basin.\n  \n  \n    I am an applied mathematician and ocean engineer interested in how waves, floating structures, and uncertainty interact in marine-energy systems.\n\n    I am pursuing a PhD in Ocean & Coastal Engineering at Oregon State University, where I previously completed an MSc in Mathematics. My research combines hydrodynamic simulation, physical experiments, time-series analysis, and reduced-order modeling. I am especially drawn to problems where a model must do more than predict: it should expose the physical structure responsible for the result.\n\n    Recent work has examined nonlinear wave statistics and extreme WEC response, long-term mooring loads, hydrodynamic interaction in WEC arrays, and measurement extraction from wave-basin experiments. I have also contributed to structural-dynamics research at Sandia National Laboratories.\n\n    I currently support DOE-funded wave-energy research as a Graduate Research Assistant at Oregon State. Across projects, my aim is consistent: connect mathematical clarity with physically credible evidence.\n\n    \n      Selected research\n      Reports and outputs\n      GitHub"
+  },
+  {
+    "objectID": "data-analysis/beam-point-identification.html",
+    "href": "data-analysis/beam-point-identification.html",
+    "title": "Motion-Capture Classification for Wave-Basin Experiments",
+    "section": "",
+    "text": "Selected research · Wave-basin measurement\n\n\n\n\nA representative-frame classifier identifies structural markers by shape and spacing, then extracts their complete trajectories for bending analysis and model comparison.\n\n\n\nFacilityO.H. Hinsdale Large Wave Basin\n\n\nMeasurementQualisys motion capture\n\n\nResultStructured trajectory archive\n\n\n\n\n\nGeometry was more reliable than labels, which changed across the campaign.\nA single high-visibility frame was sufficient to identify markers whose full trajectories could then be extracted.\nConfiguration-specific templates and pair-level constraints resolved cases that defeated one global template.\n\n\n\n\nTwo floating beams were tested in a V-shaped arrangement to investigate local wave amplification. Motion-capture markers recorded beam motion and deformation alongside fixed calibration points and markers in the surrounding field.\n\n\n\nFloating beam experiment in the O.H. Hinsdale Large Wave Basin.\n\n\nThe archive was difficult to use directly. Marker labels were not stable across runs, beam geometry changed between configuration families, and not every point remained visible. Manual relabeling would have been slow and difficult to reproduce.\nThe useful signal was geometric: five ordered points on each beam formed a recognizable shape even when their labels changed.\n\n\n\nExperimental layout and key geometric variables.\n\n\n\n\n\nLet the trajectory archive be\n\\[\nX\\in\\mathbb{R}^{N_m\\times 4\\times N_t},\n\\]\nwith \\(N_m\\) labeled markers and \\(N_t\\) frames. Instead of classifying every frame independently, the method searched a window around the trial midpoint and selected the frame containing the largest number of valid markers. Ties were resolved in favor of the frame nearest the midpoint.\nThis turns a moving point-cloud problem into a static assignment problem. Once a marker is identified in the representative frame, its entire measured trajectory follows from the archive index.\n\n\n\nOne global template was not adequate because the beam gap changed between configuration families. Three families were therefore represented: the standard arrangement, a 60 cm apex gap, and a 120 cm apex gap.\nFor each family, a small labeled set defined mean point locations, segment lengths, directions, and left–right beam separation. Local neighborhoods around the expected points limited the candidate set before scoring.\nFor an ordered five-point candidate \\(q_{b,1},\\ldots,q_{b,5}\\), the score combined position, spacing, direction, turn angle, and a weak line-fit penalty,\n\\[\nJ_b=w_pJ_{\\mathrm{pos}}+w_sJ_{\\mathrm{space}}+w_dJ_{\\mathrm{dir}}+w_tJ_{\\mathrm{turn}}+w_\\ell J_{\\mathrm{line}}.\n\\]\nThe line term was deliberately weak: it rejected implausible assignments without forcing a flexible beam to behave as a rigid straight segment.\n\n\n\nLeft and right candidates were scored separately and then evaluated together. A pair was rejected if it reused a marker or if the two beam polylines crossed in plan view. A separation penalty favored configurations consistent with the training geometry.\nThese constraints eliminated assignments that looked locally plausible but could not represent the physical experiment.\n\n\n\nSuccessful representative-frame beam classification.\n\n\n\n\n\nA failed early classification that motivated the weak linearity penalty.\n\n\n\n\n\nThe resulting archive separates left-beam, right-beam, calibration, and field trajectories while preserving run metadata and corresponding wave-gauge records. That data product supports deformation estimates, comparisons between beam-present and no-beam cases, and validation of hydrodynamic and structural models.\n\n\n\nBeam-shape estimate derived from the ordered marker trajectories.\n\n\nThe important contribution is not classification for its own sake. It is the recovery of consistent structural measurements from an archive that could not be analyzed reliably by label alone.\n\n\n\nThe classifier was developed against the usable beam-present records, while remaining failures were associated mainly with incomplete beam visibility. A publication-ready evaluation should state the number of trials, the success rate, the size of the labeled template set, and error rates under deliberate marker dropout. Those metrics would distinguish algorithmic failure from insufficient measurement coverage."
+  },
+  {
+    "objectID": "data-analysis/beam-point-identification.html#key-findings",
+    "href": "data-analysis/beam-point-identification.html#key-findings",
+    "title": "Motion-Capture Classification for Wave-Basin Experiments",
+    "section": "",
+    "text": "Geometry was more reliable than labels, which changed across the campaign.\nA single high-visibility frame was sufficient to identify markers whose full trajectories could then be extracted.\nConfiguration-specific templates and pair-level constraints resolved cases that defeated one global template."
+  },
+  {
+    "objectID": "data-analysis/beam-point-identification.html#experimental-problem",
+    "href": "data-analysis/beam-point-identification.html#experimental-problem",
+    "title": "Motion-Capture Classification for Wave-Basin Experiments",
+    "section": "",
+    "text": "Two floating beams were tested in a V-shaped arrangement to investigate local wave amplification. Motion-capture markers recorded beam motion and deformation alongside fixed calibration points and markers in the surrounding field.\n\n\n\nFloating beam experiment in the O.H. Hinsdale Large Wave Basin.\n\n\nThe archive was difficult to use directly. Marker labels were not stable across runs, beam geometry changed between configuration families, and not every point remained visible. Manual relabeling would have been slow and difficult to reproduce.\nThe useful signal was geometric: five ordered points on each beam formed a recognizable shape even when their labels changed.\n\n\n\nExperimental layout and key geometric variables."
+  },
+  {
+    "objectID": "data-analysis/beam-point-identification.html#reducing-the-time-dependent-problem",
+    "href": "data-analysis/beam-point-identification.html#reducing-the-time-dependent-problem",
+    "title": "Motion-Capture Classification for Wave-Basin Experiments",
+    "section": "",
+    "text": "Let the trajectory archive be\n\\[\nX\\in\\mathbb{R}^{N_m\\times 4\\times N_t},\n\\]\nwith \\(N_m\\) labeled markers and \\(N_t\\) frames. Instead of classifying every frame independently, the method searched a window around the trial midpoint and selected the frame containing the largest number of valid markers. Ties were resolved in favor of the frame nearest the midpoint.\nThis turns a moving point-cloud problem into a static assignment problem. Once a marker is identified in the representative frame, its entire measured trajectory follows from the archive index."
+  },
+  {
+    "objectID": "data-analysis/beam-point-identification.html#templates-and-candidate-selection",
+    "href": "data-analysis/beam-point-identification.html#templates-and-candidate-selection",
+    "title": "Motion-Capture Classification for Wave-Basin Experiments",
+    "section": "",
+    "text": "One global template was not adequate because the beam gap changed between configuration families. Three families were therefore represented: the standard arrangement, a 60 cm apex gap, and a 120 cm apex gap.\nFor each family, a small labeled set defined mean point locations, segment lengths, directions, and left–right beam separation. Local neighborhoods around the expected points limited the candidate set before scoring.\nFor an ordered five-point candidate \\(q_{b,1},\\ldots,q_{b,5}\\), the score combined position, spacing, direction, turn angle, and a weak line-fit penalty,\n\\[\nJ_b=w_pJ_{\\mathrm{pos}}+w_sJ_{\\mathrm{space}}+w_dJ_{\\mathrm{dir}}+w_tJ_{\\mathrm{turn}}+w_\\ell J_{\\mathrm{line}}.\n\\]\nThe line term was deliberately weak: it rejected implausible assignments without forcing a flexible beam to behave as a rigid straight segment."
+  },
+  {
+    "objectID": "data-analysis/beam-point-identification.html#physical-constraints-at-the-pair-level",
+    "href": "data-analysis/beam-point-identification.html#physical-constraints-at-the-pair-level",
+    "title": "Motion-Capture Classification for Wave-Basin Experiments",
+    "section": "",
+    "text": "Left and right candidates were scored separately and then evaluated together. A pair was rejected if it reused a marker or if the two beam polylines crossed in plan view. A separation penalty favored configurations consistent with the training geometry.\nThese constraints eliminated assignments that looked locally plausible but could not represent the physical experiment.\n\n\n\nSuccessful representative-frame beam classification.\n\n\n\n\n\nA failed early classification that motivated the weak linearity penalty."
+  },
+  {
+    "objectID": "data-analysis/beam-point-identification.html#research-value",
+    "href": "data-analysis/beam-point-identification.html#research-value",
+    "title": "Motion-Capture Classification for Wave-Basin Experiments",
+    "section": "",
+    "text": "The resulting archive separates left-beam, right-beam, calibration, and field trajectories while preserving run metadata and corresponding wave-gauge records. That data product supports deformation estimates, comparisons between beam-present and no-beam cases, and validation of hydrodynamic and structural models.\n\n\n\nBeam-shape estimate derived from the ordered marker trajectories.\n\n\nThe important contribution is not classification for its own sake. It is the recovery of consistent structural measurements from an archive that could not be analyzed reliably by label alone."
+  },
+  {
+    "objectID": "data-analysis/beam-point-identification.html#limits-and-next-evidence",
+    "href": "data-analysis/beam-point-identification.html#limits-and-next-evidence",
+    "title": "Motion-Capture Classification for Wave-Basin Experiments",
+    "section": "",
+    "text": "The classifier was developed against the usable beam-present records, while remaining failures were associated mainly with incomplete beam visibility. A publication-ready evaluation should state the number of trials, the success rate, the size of the labeled template set, and error rates under deliberate marker dropout. Those metrics would distinguish algorithmic failure from insufficient measurement coverage."
+  },
+  {
+    "objectID": "data-analysis.html",
+    "href": "data-analysis.html",
+    "title": "Data and Reduced Models",
+    "section": "",
+    "text": "Research methodsData and reduced models.\n  Two studies in turning large experimental and simulation datasets into forms that can be interpreted, tested, and reused.\n\n\n\nExperimental dataGeometry-based identification of beam markers.Recovering reliable structural measurements from an inconsistent motion-capture archive.→\nReduced-order modelingA compact surrogate for WEC-array power.Reducing a large polynomial model while preserving prediction and interpretability.→"
+  },
+  {
+    "objectID": "mathematics/eigenvectors-and-water-waves.html",
+    "href": "mathematics/eigenvectors-and-water-waves.html",
+    "title": "Eigenfunctions and Water-Wave Modes",
+    "section": "",
+    "text": "Mathematical note · Water-wave theory\n\n\n\n\nSeparation of variables turns the governing boundary-value problem into linked eigenvalue problems whose solutions determine oscillation, depth dependence, and dispersion.\n\n\n\nSubjectLinear water waves\n\n\nStructureEigenfunctions\n\n\nSelectionBoundary conditions\n\n\n\n\nThe familiar sinusoidal and hyperbolic factors in linear wave theory are not arbitrary guesses. They are functional modes preserved by the governing operators and selected by the bottom and free-surface boundary conditions.\n\n\n\nFor a matrix \\(A\\), an eigenvector satisfies\n\\[\nAv=\\lambda v.\n\\]\nThe transformation changes magnitude but not direction. A differential operator has the same structure, except that its eigenvectors are functions.\nFor example,\n\\[\n\\frac{d^2}{dt^2}e^{i\\omega t}=-\\omega^2e^{i\\omega t}.\n\\]\nThe complex exponential is an eigenfunction of the second derivative, with eigenvalue \\(-\\omega^2\\). Its real and imaginary parts supply the sine and cosine modes familiar from vibration and wave problems.\n\n\n\nFor incompressible, irrotational flow, the velocity potential satisfies Laplace’s equation,\n\\[\n\\nabla^2\\phi=0.\n\\]\nIn two dimensions, assume a separated spatial form \\(\\phi=X(x)Z(z)T(t)\\). Dividing the spatial equation by \\(XZ\\) gives\n\\[\n\\frac{X''}{X}=-\\frac{Z''}{Z}=-k^2,\n\\]\nand therefore\n\\[\nX''+k^2X=0,\\qquad Z''-k^2Z=0.\n\\]\nThe horizontal eigenfunctions oscillate,\n\\[\nX(x)=A\\cos(kx)+B\\sin(kx),\n\\]\nwhile the vertical solutions are exponential or hyperbolic. The opposite signs are what produce periodic behavior along the surface and decay or depth structure through the water column.\n\n\n\nThe separation constant \\(k\\) is not chosen freely. For water of depth \\(h\\), the impermeable-bed condition is\n\\[\n\\frac{\\partial\\phi}{\\partial z}=0\\qquad\\text{at }z=-h.\n\\]\nIt selects a vertical factor proportional to \\(\\cosh k(z+h)\\). Linearized kinematic and dynamic conditions at the free surface then link the vertical structure to the harmonic time dependence. Their compatibility yields the dispersion relation\n\\[\n\\sigma^2=gk\\tanh(kh).\n\\]\nThis is the decisive selection rule. Wavenumber \\(k\\) and angular frequency \\(\\sigma\\) are related eigenvalue-like quantities fixed by the operator, domain, and boundary conditions.\n\n\n\nA progressive-wave potential can be written\n\\[\n\\phi(x,z,t)=\n\\frac{H}{2}\\frac{g}{\\sigma}\n\\frac{\\cosh k(z+h)}{\\cosh kh}\n\\sin(kx-\\sigma t).\n\\]\nEach factor has a distinct role:\n\n\\(\\sin(kx-\\sigma t)\\) describes horizontal and temporal phase,\n\\(\\cosh k(z+h)/\\cosh kh\\) describes variation with depth,\n\\(\\sigma^2=gk\\tanh(kh)\\) ensures that the free-surface conditions are satisfied.\n\nThe mode is therefore a solution to an entire boundary-value problem, not merely to Laplace’s equation in isolation.\n\n\n\nEigenvectors reveal the directions naturally preserved by a matrix. Eigenfunctions reveal the shapes naturally preserved by a differential operator. In water-wave theory, those shapes provide a basis for decomposing more complicated fields into modes whose behavior can be analyzed separately.\nThis perspective also clarifies where the physics enters. The differential equation determines the allowable families of functions; the geometry and boundary conditions decide which members of those families can exist.\n\n\n\nThe derivation assumes small-amplitude waves, inviscid and irrotational flow, a flat impermeable bed, and linearized free-surface conditions. Nonlinearity, viscosity, variable bathymetry, and strong breaking require richer descriptions, but the eigenfunction picture remains the organizing starting point for many of them."
+  },
+  {
+    "objectID": "mathematics/eigenvectors-and-water-waves.html#central-idea",
+    "href": "mathematics/eigenvectors-and-water-waves.html#central-idea",
+    "title": "Eigenfunctions and Water-Wave Modes",
+    "section": "",
+    "text": "The familiar sinusoidal and hyperbolic factors in linear wave theory are not arbitrary guesses. They are functional modes preserved by the governing operators and selected by the bottom and free-surface boundary conditions."
+  },
+  {
+    "objectID": "mathematics/eigenvectors-and-water-waves.html#from-vectors-to-functions",
+    "href": "mathematics/eigenvectors-and-water-waves.html#from-vectors-to-functions",
+    "title": "Eigenfunctions and Water-Wave Modes",
+    "section": "",
+    "text": "For a matrix \\(A\\), an eigenvector satisfies\n\\[\nAv=\\lambda v.\n\\]\nThe transformation changes magnitude but not direction. A differential operator has the same structure, except that its eigenvectors are functions.\nFor example,\n\\[\n\\frac{d^2}{dt^2}e^{i\\omega t}=-\\omega^2e^{i\\omega t}.\n\\]\nThe complex exponential is an eigenfunction of the second derivative, with eigenvalue \\(-\\omega^2\\). Its real and imaginary parts supply the sine and cosine modes familiar from vibration and wave problems."
+  },
+  {
+    "objectID": "mathematics/eigenvectors-and-water-waves.html#separation-in-the-fluid-domain",
+    "href": "mathematics/eigenvectors-and-water-waves.html#separation-in-the-fluid-domain",
+    "title": "Eigenfunctions and Water-Wave Modes",
+    "section": "",
+    "text": "For incompressible, irrotational flow, the velocity potential satisfies Laplace’s equation,\n\\[\n\\nabla^2\\phi=0.\n\\]\nIn two dimensions, assume a separated spatial form \\(\\phi=X(x)Z(z)T(t)\\). Dividing the spatial equation by \\(XZ\\) gives\n\\[\n\\frac{X''}{X}=-\\frac{Z''}{Z}=-k^2,\n\\]\nand therefore\n\\[\nX''+k^2X=0,\\qquad Z''-k^2Z=0.\n\\]\nThe horizontal eigenfunctions oscillate,\n\\[\nX(x)=A\\cos(kx)+B\\sin(kx),\n\\]\nwhile the vertical solutions are exponential or hyperbolic. The opposite signs are what produce periodic behavior along the surface and decay or depth structure through the water column."
+  },
+  {
+    "objectID": "mathematics/eigenvectors-and-water-waves.html#boundary-conditions-select-the-mode",
+    "href": "mathematics/eigenvectors-and-water-waves.html#boundary-conditions-select-the-mode",
+    "title": "Eigenfunctions and Water-Wave Modes",
+    "section": "",
+    "text": "The separation constant \\(k\\) is not chosen freely. For water of depth \\(h\\), the impermeable-bed condition is\n\\[\n\\frac{\\partial\\phi}{\\partial z}=0\\qquad\\text{at }z=-h.\n\\]\nIt selects a vertical factor proportional to \\(\\cosh k(z+h)\\). Linearized kinematic and dynamic conditions at the free surface then link the vertical structure to the harmonic time dependence. Their compatibility yields the dispersion relation\n\\[\n\\sigma^2=gk\\tanh(kh).\n\\]\nThis is the decisive selection rule. Wavenumber \\(k\\) and angular frequency \\(\\sigma\\) are related eigenvalue-like quantities fixed by the operator, domain, and boundary conditions."
+  },
+  {
+    "objectID": "mathematics/eigenvectors-and-water-waves.html#the-classical-mode",
+    "href": "mathematics/eigenvectors-and-water-waves.html#the-classical-mode",
+    "title": "Eigenfunctions and Water-Wave Modes",
+    "section": "",
+    "text": "A progressive-wave potential can be written\n\\[\n\\phi(x,z,t)=\n\\frac{H}{2}\\frac{g}{\\sigma}\n\\frac{\\cosh k(z+h)}{\\cosh kh}\n\\sin(kx-\\sigma t).\n\\]\nEach factor has a distinct role:\n\n\\(\\sin(kx-\\sigma t)\\) describes horizontal and temporal phase,\n\\(\\cosh k(z+h)/\\cosh kh\\) describes variation with depth,\n\\(\\sigma^2=gk\\tanh(kh)\\) ensures that the free-surface conditions are satisfied.\n\nThe mode is therefore a solution to an entire boundary-value problem, not merely to Laplace’s equation in isolation."
+  },
+  {
+    "objectID": "mathematics/eigenvectors-and-water-waves.html#why-the-viewpoint-matters",
+    "href": "mathematics/eigenvectors-and-water-waves.html#why-the-viewpoint-matters",
+    "title": "Eigenfunctions and Water-Wave Modes",
+    "section": "",
+    "text": "Eigenvectors reveal the directions naturally preserved by a matrix. Eigenfunctions reveal the shapes naturally preserved by a differential operator. In water-wave theory, those shapes provide a basis for decomposing more complicated fields into modes whose behavior can be analyzed separately.\nThis perspective also clarifies where the physics enters. The differential equation determines the allowable families of functions; the geometry and boundary conditions decide which members of those families can exist."
+  },
+  {
+    "objectID": "mathematics/eigenvectors-and-water-waves.html#limits",
+    "href": "mathematics/eigenvectors-and-water-waves.html#limits",
+    "title": "Eigenfunctions and Water-Wave Modes",
+    "section": "",
+    "text": "The derivation assumes small-amplitude waves, inviscid and irrotational flow, a flat impermeable bed, and linearized free-surface conditions. Nonlinearity, viscosity, variable bathymetry, and strong breaking require richer descriptions, but the eigenfunction picture remains the organizing starting point for many of them."
+  },
+  {
+    "objectID": "mathematics.html",
+    "href": "mathematics.html",
+    "title": "Mathematical Notes",
+    "section": "",
+    "text": "Mathematical notesIdeas worth explaining carefully.Expositions connecting abstract structure to geometric and physical intuition.\nComplex analysisRational maps on the Riemann sphere.How compactification links analytic, algebraic, and geometric viewpoints.→Water-wave theoryWhy water-wave modes are eigenfunctions.How linear operators and boundary conditions select oscillatory and depth-dependent structure.→"
+  },
+  {
+    "objectID": "outputs.html",
+    "href": "outputs.html",
+    "title": "Outputs",
+    "section": "",
+    "text": "Research record\n    Reports and longer-form work.\n  \n  Full documents are collected here for readers who want the derivations, assumptions, and extended results behind the shorter web articles.\n\n\n\n\n\n  Technical report · PDF\n  \n    Nonlinear Wave Propagation and Structural Response Analysis for PacWave South\n    Wave statistics, nonlinear propagation, WEC-Sim response, and extreme-event interpretation.\n  \n  ↗\n\n\n\n  Technical report · PDF\n  \n    Mooring Load Prediction for PacWave South\n    Coupled mooring dynamics, return-level estimation, and fatigue-governing sea states.\n  \n  ↗\n\n\n\n  Research report · PDF\n  \n    Hydrodynamic Simulation and Reduced Modeling of WEC Arrays\n    Two-device array hydrodynamics, a simulation-derived response database, polynomial reduction, and sensitivity analysis.\n  \n  ↗\n\n\n\n  Expository paper · PDF\n  \n    Mathematical Bridges: Complex Functions, Algebra, and Geometry\n    The Riemann sphere, rational maps, branched coverings, and Möbius transformations.\n  \n  ↗"
+  },
+  {
+    "objectID": "physics-based-simulation.html",
+    "href": "physics-based-simulation.html",
+    "title": "Hydrodynamic Modeling",
+    "section": "",
+    "text": "Research methodsHydrodynamic modeling.First-principles models for understanding how geometry, waves, and nearby bodies shape device response.\nArray interactionTwo-device wave-energy arrays in WAMIT.Resolving radiation, scattering, shadowing, and phase structure across wave conditions and device spacing.→"
+  },
+  {
+    "objectID": "research/pacwave-nonlinear-wave-propagation.html",
+    "href": "research/pacwave-nonlinear-wave-propagation.html",
+    "title": "Nonlinear Waves and Extreme WEC Response",
+    "section": "",
+    "text": "Selected research · Nonlinear waves\n\n\n\n\nMean absorbed power changed little between linear and nonlinear forcing, but the nonlinear cases retained heavier-tailed wave and heave statistics—the part of the response most relevant to extremes.\n\n\n\nSystemPoint-absorber WEC\n\n\nEvidenceMeasured wave records and simulation\n\n\nFocusExtreme response statistics\n\n\n\n\n\nLinear propagation rapidly moved wave statistics toward a Gaussian baseline.\nNonlinear Schrödinger propagation retained elevated kurtosis over distance.\nThe difference carried into simulated heave response even when mean absorbed power remained similar.\n\n\n\n\nWave-energy studies often emphasize average power. Structural excursions, mooring loads, and survivability are controlled by a different part of the distribution: rare events in the upper tail. The question here was whether a linear wave description can reproduce those events well enough for design-oriented simulation.\nThe comparison separated two effects that are easy to conflate:\n\nchanges in mean energy capture, and\nchanges in the probability of unusually large waves and motions.\n\n\n\n\nPacWave South testing site and berth region.\n\n\n\n\n\nThe study considered conditions relevant to PacWave South, an open-ocean test site off Newport, Oregon. Raw surface-elevation records were required because a spectrum alone does not preserve the phase information and non-Gaussian structure needed for a controlled propagation comparison.\nAvailable PacWave products supplied site statistics and spectra, while the selected Ekofisk North Sea archive supplied measured time histories. Those records were used as physically observed forcing examples under PacWave-like depth and bandwidth considerations; they were not presented as direct measurements from PacWave. That distinction limits site-specific claims but enables a clean comparison between linear and nonlinear evolution of the same input record.\n\n\n\nSea-state coverage in the measured North Sea archive used for time-series forcing.\n\n\n\n\n\nThe linear baseline represents the surface elevation as a superposition of sinusoidal components,\n\\[\n\\eta(t)=\\sum_i a_i\\sin(\\omega_i t+\\phi_i).\n\\]\nThis representation is useful and computationally efficient, but it tends toward Gaussian surface-elevation statistics and Rayleigh wave-height statistics. It does not retain nonlinear envelope interactions that can concentrate energy into rare events.\nFor the deep-to-intermediate, approximately narrow-banded conditions considered here, the nonlinear comparison used the nonlinear Schrödinger equation,\n\\[\ni(\\psi_t+C_g\\psi_x)+\\mu\\psi_{xx}+\\nu|\\psi|^2\\psi=0,\n\\]\nwhere \\(\\psi\\) is the complex wave envelope and the cubic term allows amplitude-dependent evolution.\nMeasured records were divided into approximately 54-minute segments, propagated over a sequence of distances under both assumptions, and then supplied to WEC-Sim as forcing for a Laboratory Upgrade Point Absorber model.\n\n\n\nFrom measured wave records to linear and nonlinear propagation, statistical qualification, and WEC response.\n\n\n\n\n\nSkewness and kurtosis provided compact measures of asymmetry and tail weight. For a Gaussian process, skewness is zero and kurtosis is three. Elevated kurtosis indicates that large deviations occur more often than a Gaussian model would predict.\nUnder linear propagation, representative cases moved quickly toward the Gaussian reference. Under nonlinear propagation, skewness still diminished, but elevated kurtosis persisted farther downstream.\n\n\n\nRepresentative skewness–kurtosis comparison after propagation.\n\n\nThe WEC response showed the same qualitative distinction. WEC-Sim introduces additional nonlinear behavior, so even linear forcing can produce mildly non-Gaussian motion. Nonlinearly propagated forcing nevertheless produced systematically heavier-tailed heave response.\nAverage PTO power told a more restrained story: the peak-period damping scheme produced broadly similar mean capture under the two forcing models. Nonlinearity therefore mattered most in the tails, not the mean.\n\n\n\nInstantaneous PTO power under linear and nonlinear forcing.\n\n\n\n\n\nThe result argues against using average power as the sole test of whether a wave model is adequate. A linear model may be sufficient for an energy estimate while still understating the events that drive structural demand.\nA practical design study can use this insight selectively: identify whether the depth and bandwidth support an envelope model, preserve measured time histories when possible, and ensure that high-kurtosis cases are included in the response envelope.\n\n\n\nThe forcing records came from the North Sea rather than PacWave itself, and the device response was numerical rather than a direct open-ocean validation. The study therefore establishes a mechanism and a modeling sensitivity, not a site-certified prediction of PacWave extremes. Future work should repeat the comparison with PacWave time histories and quantify uncertainty in the nonlinear coefficients and device model.\n\nFull technical report Download the complete analysis (PDF)"
+  },
+  {
+    "objectID": "research/pacwave-nonlinear-wave-propagation.html#key-findings",
+    "href": "research/pacwave-nonlinear-wave-propagation.html#key-findings",
+    "title": "Nonlinear Waves and Extreme WEC Response",
+    "section": "",
+    "text": "Linear propagation rapidly moved wave statistics toward a Gaussian baseline.\nNonlinear Schrödinger propagation retained elevated kurtosis over distance.\nThe difference carried into simulated heave response even when mean absorbed power remained similar."
+  },
+  {
+    "objectID": "research/pacwave-nonlinear-wave-propagation.html#research-question",
+    "href": "research/pacwave-nonlinear-wave-propagation.html#research-question",
+    "title": "Nonlinear Waves and Extreme WEC Response",
+    "section": "",
+    "text": "Wave-energy studies often emphasize average power. Structural excursions, mooring loads, and survivability are controlled by a different part of the distribution: rare events in the upper tail. The question here was whether a linear wave description can reproduce those events well enough for design-oriented simulation.\nThe comparison separated two effects that are easy to conflate:\n\nchanges in mean energy capture, and\nchanges in the probability of unusually large waves and motions.\n\n\n\n\nPacWave South testing site and berth region."
+  },
+  {
+    "objectID": "research/pacwave-nonlinear-wave-propagation.html#evidence-and-scope",
+    "href": "research/pacwave-nonlinear-wave-propagation.html#evidence-and-scope",
+    "title": "Nonlinear Waves and Extreme WEC Response",
+    "section": "",
+    "text": "The study considered conditions relevant to PacWave South, an open-ocean test site off Newport, Oregon. Raw surface-elevation records were required because a spectrum alone does not preserve the phase information and non-Gaussian structure needed for a controlled propagation comparison.\nAvailable PacWave products supplied site statistics and spectra, while the selected Ekofisk North Sea archive supplied measured time histories. Those records were used as physically observed forcing examples under PacWave-like depth and bandwidth considerations; they were not presented as direct measurements from PacWave. That distinction limits site-specific claims but enables a clean comparison between linear and nonlinear evolution of the same input record.\n\n\n\nSea-state coverage in the measured North Sea archive used for time-series forcing."
+  },
+  {
+    "objectID": "research/pacwave-nonlinear-wave-propagation.html#linear-and-nonlinear-propagation",
+    "href": "research/pacwave-nonlinear-wave-propagation.html#linear-and-nonlinear-propagation",
+    "title": "Nonlinear Waves and Extreme WEC Response",
+    "section": "",
+    "text": "The linear baseline represents the surface elevation as a superposition of sinusoidal components,\n\\[\n\\eta(t)=\\sum_i a_i\\sin(\\omega_i t+\\phi_i).\n\\]\nThis representation is useful and computationally efficient, but it tends toward Gaussian surface-elevation statistics and Rayleigh wave-height statistics. It does not retain nonlinear envelope interactions that can concentrate energy into rare events.\nFor the deep-to-intermediate, approximately narrow-banded conditions considered here, the nonlinear comparison used the nonlinear Schrödinger equation,\n\\[\ni(\\psi_t+C_g\\psi_x)+\\mu\\psi_{xx}+\\nu|\\psi|^2\\psi=0,\n\\]\nwhere \\(\\psi\\) is the complex wave envelope and the cubic term allows amplitude-dependent evolution.\nMeasured records were divided into approximately 54-minute segments, propagated over a sequence of distances under both assumptions, and then supplied to WEC-Sim as forcing for a Laboratory Upgrade Point Absorber model.\n\n\n\nFrom measured wave records to linear and nonlinear propagation, statistical qualification, and WEC response."
+  },
+  {
+    "objectID": "research/pacwave-nonlinear-wave-propagation.html#what-changed",
+    "href": "research/pacwave-nonlinear-wave-propagation.html#what-changed",
+    "title": "Nonlinear Waves and Extreme WEC Response",
+    "section": "",
+    "text": "Skewness and kurtosis provided compact measures of asymmetry and tail weight. For a Gaussian process, skewness is zero and kurtosis is three. Elevated kurtosis indicates that large deviations occur more often than a Gaussian model would predict.\nUnder linear propagation, representative cases moved quickly toward the Gaussian reference. Under nonlinear propagation, skewness still diminished, but elevated kurtosis persisted farther downstream.\n\n\n\nRepresentative skewness–kurtosis comparison after propagation.\n\n\nThe WEC response showed the same qualitative distinction. WEC-Sim introduces additional nonlinear behavior, so even linear forcing can produce mildly non-Gaussian motion. Nonlinearly propagated forcing nevertheless produced systematically heavier-tailed heave response.\nAverage PTO power told a more restrained story: the peak-period damping scheme produced broadly similar mean capture under the two forcing models. Nonlinearity therefore mattered most in the tails, not the mean.\n\n\n\nInstantaneous PTO power under linear and nonlinear forcing."
+  },
+  {
+    "objectID": "research/pacwave-nonlinear-wave-propagation.html#interpretation",
+    "href": "research/pacwave-nonlinear-wave-propagation.html#interpretation",
+    "title": "Nonlinear Waves and Extreme WEC Response",
+    "section": "",
+    "text": "The result argues against using average power as the sole test of whether a wave model is adequate. A linear model may be sufficient for an energy estimate while still understating the events that drive structural demand.\nA practical design study can use this insight selectively: identify whether the depth and bandwidth support an envelope model, preserve measured time histories when possible, and ensure that high-kurtosis cases are included in the response envelope."
+  },
+  {
+    "objectID": "research/pacwave-nonlinear-wave-propagation.html#limitations",
+    "href": "research/pacwave-nonlinear-wave-propagation.html#limitations",
+    "title": "Nonlinear Waves and Extreme WEC Response",
+    "section": "",
+    "text": "The forcing records came from the North Sea rather than PacWave itself, and the device response was numerical rather than a direct open-ocean validation. The study therefore establishes a mechanism and a modeling sensitivity, not a site-certified prediction of PacWave extremes. Future work should repeat the comparison with PacWave time histories and quantify uncertainty in the nonlinear coefficients and device model.\n\nFull technical report Download the complete analysis (PDF)"
+  }
+]

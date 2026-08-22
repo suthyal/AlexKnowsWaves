@@ -1,189 +1,100 @@
 ---
-title: ""
+title: "Nonlinear Waves and Extreme WEC Response"
+description: "A study of how nonlinear wave propagation changes extreme-event statistics and simulated wave-energy-converter response."
 format:
   html:
     title-block: false
 ---
 
-::: {.project-page}
+::: {.article-shell}
 
-# 1.1 Nonlinear Wave Propagation and Structural Response Analysis for PacWave South
+<p class="article-kicker">Selected research · Nonlinear waves</p>
+# Nonlinear forcing preserves the heavy tails that matter for WEC response.
 
-::: {.callout-tip appearance="simple"}
-## Full report
+<p class="article-dek">Mean absorbed power changed little between linear and nonlinear forcing, but the nonlinear cases retained heavier-tailed wave and heave statistics—the part of the response most relevant to extremes.</p>
 
-This page is adapted from the full Task 4 research report, available [here](../assets/pdfs/pacwave-task4-report.pdf).
+<div class="article-meta">
+  <div><strong>System</strong>Point-absorber WEC</div>
+  <div><strong>Evidence</strong>Measured wave records and simulation</div>
+  <div><strong>Focus</strong>Extreme response statistics</div>
+</div>
+
+::: {.key-findings}
+## Key findings
+
+- Linear propagation rapidly moved wave statistics toward a Gaussian baseline.
+- Nonlinear Schrödinger propagation retained elevated kurtosis over distance.
+- The difference carried into simulated heave response even when mean absorbed power remained similar.
 :::
 
-## Overview
+## Research question
 
-This project examined how nonlinear wave propagation changes the statistical character of ocean-wave forcing and how those changes carry through into wave energy converter response. The motivating question was practical: if a device is simulated with a standard linear wave model, what behavior is missed when the true sea state contains stronger non-Gaussian structure?
+Wave-energy studies often emphasize average power. Structural excursions, mooring loads, and survivability are controlled by a different part of the distribution: rare events in the upper tail. The question here was whether a linear wave description can reproduce those events well enough for design-oriented simulation.
 
-The report addressed that question in three stages. First, it characterized the PacWave South site and compared available wave datasets. Second, it selected an appropriate nonlinear propagation model for PacWave-like conditions. Third, it propagated measured wave time series under both linear and nonlinear models, used those wave fields as forcing in WEC-Sim, and compared the resulting device response.
+The comparison separated two effects that are easy to conflate:
 
-The main conclusion was not that nonlinear modeling dramatically changes mean absorbed power. Instead, the report showed something more targeted and more important for design: nonlinear propagation preserves elevated kurtosis and makes extreme wave events more common, and those changes are reflected in the WEC response as well.
+1. changes in mean energy capture, and
+2. changes in the probability of unusually large waves and motions.
 
-<!-- Full report Figure 1: PacWave South Testing Site -->
 ![PacWave South testing site and berth region.](../assets/images/pacwave-nonlinear-wave-propagation/PacWaveSouthTestingSite.jpg)
 
-## Why this problem matters
+## Evidence and scope
 
-For wave energy systems, average behavior is only part of the design problem. Mooring loads, structural excursions, and survivability are strongly influenced by rare events and heavy-tailed response statistics. A model that reproduces the mean response while underrepresenting extremes can still be inadequate for engineering decisions.
+The study considered conditions relevant to PacWave South, an open-ocean test site off Newport, Oregon. Raw surface-elevation records were required because a spectrum alone does not preserve the phase information and non-Gaussian structure needed for a controlled propagation comparison.
 
-That is why the report focused on skewness, kurtosis, and extreme-event probability rather than only on mean quantities. The project’s core argument was that nonlinearity matters not because it necessarily changes the average sea state, but because it changes the distribution of events around that average.
+Available PacWave products supplied site statistics and spectra, while the selected Ekofisk North Sea archive supplied measured time histories. Those records were used as physically observed forcing examples under PacWave-like depth and bandwidth considerations; they were not presented as direct measurements from PacWave. That distinction limits site-specific claims but enables a clean comparison between linear and nonlinear evolution of the same input record.
 
-## Site characterization and data selection
+![Sea-state coverage in the measured North Sea archive used for time-series forcing.](../assets/images/pacwave-nonlinear-wave-propagation/NorthSea_Hs_Tp_Contour.svg)
 
-The work began with PacWave South, a grid-connected open-ocean test site offshore of Newport, Oregon. The report then compared three wave-data sources:
+## Linear and nonlinear propagation
 
-- PacWave Spotter buoy data
-- regional hindcast data
-- Ekofisk North Sea laser-altimeter time series
-
-The key distinction was that the Spotter and hindcast products primarily provided wave statistics or spectra, while the North Sea record provided raw measured time series. Because the project needed model-independent time histories that could be propagated under both linear and nonlinear assumptions, the North Sea dataset was selected as the most useful forcing source.
-
-A major part of the study was therefore not just simulation, but choosing a forcing dataset that preserved the information needed to test nonlinear evolution properly.
-
-<!-- Full report Figure 11: Contour Plot of Hs and Tp for the Ekofisk North Sea data for 2002–2020 -->
-![Example contour view of sea-state coverage in the North Sea dataset.](../assets/images/pacwave-nonlinear-wave-propagation/NorthSea_Hs_Tp_Contour.svg)
-
-## Why a nonlinear model was needed
-
-A central point of the report is that spectra and bulk statistics already carry modeling assumptions. In particular, standard linear random-wave analysis assumes that the free surface can be represented as a superposition of sinusoids,
+The linear baseline represents the surface elevation as a superposition of sinusoidal components,
 
 $$
-\eta(t) = \sum_{i=1}^{\infty} a_i \sin(\omega_i t + \phi_i).
+\eta(t)=\sum_i a_i\sin(\omega_i t+\phi_i).
 $$
 
-That assumption is useful, but it also fixes the statistical structure of the wave field. Under the linear framework, amplitude statistics are taken to be Gaussian, and wave-height statistics become Rayleigh-distributed. The report used this as the baseline against which nonlinear behavior was compared.
+This representation is useful and computationally efficient, but it tends toward Gaussian surface-elevation statistics and Rayleigh wave-height statistics. It does not retain nonlinear envelope interactions that can concentrate energy into rare events.
 
-From there, the project considered two nonlinear models:
-
-- the Korteweg–de Vries equation for shallow-water behavior
-- the nonlinear Schrödinger equation for deep to intermediate water
-
-The final model choice was based on PacWave-like wave conditions, bandwidth, and depth regime. The report concluded that the nonlinear Schrödinger equation was the better choice because PacWave South conditions lie mainly in the deep-to-intermediate range and are approximately narrow-banded.
-
-The NLS envelope equation was written in the report as
+For the deep-to-intermediate, approximately narrow-banded conditions considered here, the nonlinear comparison used the nonlinear Schrödinger equation,
 
 $$
-i(\psi_t + C_g \psi_x) + \mu \psi_{xx} + \nu |\psi|^2 \psi = 0.
+i(\psi_t+C_g\psi_x)+\mu\psi_{xx}+\nu|\psi|^2\psi=0,
 $$
 
-Here, $\psi$ is the wave envelope, $C_g$ is the group velocity, and the nonlinear term $|\psi|^2 \psi$ allows the model to preserve effects that are absent in a purely linear propagator.
+where $\psi$ is the complex wave envelope and the cubic term allows amplitude-dependent evolution.
 
-## Simulation workflow
+Measured records were divided into approximately 54-minute segments, propagated over a sequence of distances under both assumptions, and then supplied to WEC-Sim as forcing for a Laboratory Upgrade Point Absorber model.
 
-Once the data source and wave model were selected, the workflow moved from site characterization to device simulation.
+![From measured wave records to linear and nonlinear propagation, statistical qualification, and WEC response.](../assets/images/pacwave-nonlinear-wave-propagation/SimulationWorkflow.png)
 
-The North Sea records were first segmented into approximately 54-minute windows. That duration was chosen to preserve enough waves to estimate skewness and kurtosis reliably while also matching a power-of-two record length for FFT-based processing. Each time series was then propagated at a sequence of distances using both linear and nonlinear evolution models.
+## What changed
 
-Those propagated wave records were used as forcing functions in WEC-Sim for a LUPA point absorber, with analysis focused on float heave response. The device model also included a peak-period-based PTO damping scheme, so the workflow connected wave statistics, device dynamics, and absorbed power within one simulation chain.
+Skewness and kurtosis provided compact measures of asymmetry and tail weight. For a Gaussian process, skewness is zero and kurtosis is three. Elevated kurtosis indicates that large deviations occur more often than a Gaussian model would predict.
 
-<!-- Full report Figure 18: Data qualification and simulation process -->
-![Data qualification and simulation workflow.](../assets/images/pacwave-nonlinear-wave-propagation/SimulationWorkflow.png)
+Under linear propagation, representative cases moved quickly toward the Gaussian reference. Under nonlinear propagation, skewness still diminished, but elevated kurtosis persisted farther downstream.
 
-## Statistical metrics used in the comparison
+![Representative skewness–kurtosis comparison after propagation.](../assets/images/pacwave-nonlinear-wave-propagation/SkewnessKurtosis.svg)
 
-The report used skewness and kurtosis as the main low-order indicators of non-Gaussian behavior. Skewness was used to measure asymmetry in the free-surface distribution, while kurtosis measured tail heaviness and concentration around the mean.
+The WEC response showed the same qualitative distinction. WEC-Sim introduces additional nonlinear behavior, so even linear forcing can produce mildly non-Gaussian motion. Nonlinearly propagated forcing nevertheless produced systematically heavier-tailed heave response.
 
-The skewness was defined as
+Average PTO power told a more restrained story: the peak-period damping scheme produced broadly similar mean capture under the two forcing models. Nonlinearity therefore mattered most in the tails, not the mean.
 
-$$
-s
-=
-\frac{\mathbb{E}[(\eta-\mu)^3]}{\sigma^3},
-$$
+![Instantaneous PTO power under linear and nonlinear forcing.](../assets/images/pacwave-nonlinear-wave-propagation/PowerOutputs.png)
 
-and the kurtosis as
+## Interpretation
 
-$$
-\kappa
-=
-\frac{\mathbb{E}[(\eta-\mu)^4]}{\sigma^4}.
-$$
+The result argues against using average power as the sole test of whether a wave model is adequate. A linear model may be sufficient for an energy estimate while still understating the events that drive structural demand.
 
-For a Gaussian process, the skewness is zero and the kurtosis is three. In practice, the report emphasized that elevated kurtosis is especially important because it indicates a greater likelihood of large-magnitude events.
+A practical design study can use this insight selectively: identify whether the depth and bandwidth support an envelope model, preserve measured time histories when possible, and ensure that high-kurtosis cases are included in the response envelope.
 
-The project then fit Pearson distributions to the measured moments in order to estimate excess tail area. This gave a more direct way to compare how much more likely extremes became once nonlinear propagation was retained.
+## Limitations
 
-## What changed under nonlinear propagation
+The forcing records came from the North Sea rather than PacWave itself, and the device response was numerical rather than a direct open-ocean validation. The study therefore establishes a mechanism and a modeling sensitivity, not a site-certified prediction of PacWave extremes. Future work should repeat the comparison with PacWave time histories and quantify uncertainty in the nonlinear coefficients and device model.
 
-One of the clearest results in the report is that linear propagation rapidly drives the wave statistics back toward the Gaussian baseline, while nonlinear propagation preserves elevated kurtosis over distance.
-
-That result appeared first in the wave input itself. When representative time series were propagated under linear theory, their skewness and kurtosis moved quickly toward the linear-theory reference point on the skewness–kurtosis plots. Under NLS propagation, the skewness still diminished, but the larger kurtosis values were better preserved.
-
-The same pattern then appeared in the WEC response. WEC-Sim includes some nonlinearity internally, so even linear input can generate mildly nonlinear response statistics. But when the forcing came from nonlinearly propagated waves, the heave motion retained systematically larger kurtosis and therefore a greater prevalence of extremes.
-
-<!-- Full report Figure 24: Contour plots of skewness and kurtosis for 5000m of wave propagation -->
-![Representative skewness–kurtosis result for propagated cases.](../assets/images/pacwave-nonlinear-wave-propagation/SkewnessKurtosis.svg)
-
-## Why the equations of motion still matter
-
-The report did not present this as a purely wave-statistics problem. The point was to understand how wave-model choice affects actual device behavior in WEC-Sim.
-
-The governing equation of motion used in the report was
-
-$$
-M \ddot{X}
-=
-\vec{F}_{\mathrm{exc}}(t)
-+
-\vec{F}_{\mathrm{rad}}(t)
-+
-\vec{F}_{\mathrm{pto}}(t)
-+
-\vec{F}_{v}
-+
-\vec{F}_{me}(t)
-+
-\vec{F}_{B}(t)
-+
-\vec{F}_{m}(t).
-$$
-
-This matters because the device response is not just a filtered copy of the wave elevation. It is shaped by excitation, radiation, PTO behavior, buoyancy, viscous effects, Morison-type forcing, and mooring response.
-
-For the PTO model, the report also used the instantaneous absorbed-power relation
-
-$$
-P_{\mathrm{pto}} = -F_{\mathrm{pto}} X_{\mathrm{rel}}.
-$$
-
-This helps explain why the project looked separately at mean power capture and tail behavior. Mean absorbed power is dominated by the typical motion range, while structural and survivability concerns are more sensitive to the upper tail of the response.
-
-## Power versus extremes
-
-A particularly useful outcome of the project is that it separates two engineering questions that are often blurred together.
-
-The first is whether nonlinear forcing substantially changes average power capture.
-
-The second is whether nonlinear forcing changes the probability of large motions and extreme events.
-
-The report’s answer was that average power capture under the peak-period PTO scheme remained broadly similar between linear and nonlinear forcing, while the extreme-event statistics changed more meaningfully. That is the central design implication: nonlinearity may not dominate the mean, but it matters in the tails.
-
-<!-- Full report Figure 26: Instantaneous WEC power output using a peak period control scheme -->
-![Instantaneous WEC power output for linear and nonlinear forcing.](../assets/images/pacwave-nonlinear-wave-propagation/PowerOutputs.png)
-
-## Design implication
-
-The report closed by proposing a practical simplified procedure for incorporating nonlinear analysis into WEC design studies.
-
-The recommendation was not that every case requires a full nonlinear treatment from the start. Instead, the suggested workflow was:
-
-1. characterize whether the site is in the depth and bandwidth range where NLS-type modeling is appropriate
-2. work with time series directly when possible
-3. ensure that the analyzed test set includes sufficiently high-kurtosis cases
-4. evaluate dynamics with those higher-kurtosis inputs included in the design envelope
-
-That recommendation follows directly from the project’s main result: the most important difference between linear and nonlinear forcing showed up in the prevalence of extremes, not just in the average response.
-
-## Role in the broader research program
-
-This report sits at the intersection of ocean-wave statistics, nonlinear propagation, and WEC dynamics. It connects site characterization to model selection, then links wave-model choice directly to simulated device response.
-
-More broadly, the project argues for a shift in emphasis. If a wave-energy study is concerned only with average absorbed power, a linear model may appear sufficient. But if the study is concerned with extreme response, mooring loads, survivability, or heavy-tailed motion statistics, then the nonlinear structure of the forcing becomes much more important.
-
-That is the main contribution of this work: it shows, with a concrete simulation workflow, that preserving nonlinear wave statistics changes what kinds of events a device is likely to experience, even when the mean energy picture looks almost unchanged.
+<div class="output-link">
+  <strong>Full technical report</strong>
+  <a href="../assets/pdfs/pacwave-task4-report.pdf">Download the complete analysis (PDF)</a>
+</div>
 
 :::

@@ -1,38 +1,14 @@
 ---
-title: ""
+title: "Hydrodynamic Modeling"
+description: "Frequency-domain hydrodynamic modeling of interacting wave-energy devices."
 format:
   html:
     title-block: false
 ---
 
-::: {.section-page}
-
-# Physics-Based Simulation
-
-This section highlights focused technical work in numerical modeling, simulation workflows, and validation.
-
-<div class="project-list">
-<!-- future 3.1, 3.2, 3.3 rows -->
-
-<div class="project-item">
-<a class="project-link" href="physics-based-simulation/simulating-wec-arrays-in-wamit.qmd">
-<div class="project-number">3.1</div>
-<div class="project-text">
-<div class="project-title">Simulating Wave Energy Converter Arrays in WAMIT</div>
-<div class="project-tags">
-<span class="project-tag">hydrodynamic simulation</span>
-<span class="project-tag">WAMIT</span>
-<span class="project-tag">wave energy</span>
-<span class="project-tag">array interactions</span>
-<span class="project-tag">frequency-domain modeling</span>
-<span class="project-tag">ocean engineering</span>
-</div>
-</div>
-</a>
-</div>
-
-<div class="project-divider"></div>
-
-</div>
-
+::: {.collection-page}
+```{=html}
+<header class="collection-header"><div><p class="eyebrow">Research methods</p><h1>Hydrodynamic modeling.</h1></div><p class="collection-header__dek">First-principles models for understanding how geometry, waves, and nearby bodies shape device response.</p></header>
+<div class="project-list"><a class="project-card" href="physics-based-simulation/simulating-wec-arrays-in-wamit.html"><span class="project-card__meta">Array interaction</span><div><h2>Two-device wave-energy arrays in WAMIT.</h2><p>Resolving radiation, scattering, shadowing, and phase structure across wave conditions and device spacing.</p></div><span class="project-card__arrow">→</span></a></div>
+```
 :::

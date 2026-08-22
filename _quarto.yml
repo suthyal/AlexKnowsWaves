@@ -1,32 +1,43 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - assets/images/og.png
 
 website:
   title: "Alex Sutherland"
-  site-url: "https://suthyal.github.io/alex-sutherland-site/"
+  site-url: "https://suthyal.github.io/AlexKnowsWaves/"
+  description: "Ocean engineering researcher studying waves, floating structures, and marine energy systems."
   favicon: assets/icons/siteLogo.png
+  image: "https://suthyal.github.io/AlexKnowsWaves/assets/images/og.png"
+  image-alt: "Alex Sutherland — Ocean engineering and applied mathematics"
+  open-graph: true
+  twitter-card: true
   navbar:
-    left:
-      - href: index.qmd
-        text: Home
+    title: "Alex Sutherland"
+    right:
       - href: research.qmd
         text: Research
-      - href: data-analysis.qmd
-        text: Data Analysis
-      - href: physics-based-simulation.qmd
-        text: Physics-Based Simulation
-      - href: mathematics.qmd
-        text: Mathematics
+      - href: outputs.qmd
+        text: Outputs
+      - href: notes.qmd
+        text: Notes
       - href: about.qmd
         text: About
+  page-footer:
+    left: "© 2026 Alex Sutherland"
+    right:
+      - text: GitHub
+        href: https://github.com/suthyal
 
 format:
   html:
-    theme: none
+    theme: cosmo
     css: styles.css
     toc: false
     smooth-scroll: true
     html-math-method: mathjax
+    anchor-sections: false
+    link-external-newwindow: true
 
 editor: visual

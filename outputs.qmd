@@ -1,0 +1,61 @@
+---
+title: "Outputs"
+description: "Technical reports, papers, and research notes by Alex Sutherland."
+format:
+  html:
+    title-block: false
+---
+
+::: {.collection-page}
+
+```{=html}
+<header class="collection-header">
+  <div>
+    <p class="eyebrow">Research record</p>
+    <h1>Reports and longer-form work.</h1>
+  </div>
+  <p class="collection-header__dek">Full documents are collected here for readers who want the derivations, assumptions, and extended results behind the shorter web articles.</p>
+</header>
+
+<div class="project-list">
+
+<a class="project-card" href="assets/pdfs/pacwave-task4-report.pdf">
+  <span class="project-card__meta">Technical report · PDF</span>
+  <div>
+    <h2>Nonlinear Wave Propagation and Structural Response Analysis for PacWave South</h2>
+    <p>Wave statistics, nonlinear propagation, WEC-Sim response, and extreme-event interpretation.</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">↗</span>
+</a>
+
+<a class="project-card" href="assets/pdfs/pacwave-task3-report.pdf">
+  <span class="project-card__meta">Technical report · PDF</span>
+  <div>
+    <h2>Mooring Load Prediction for PacWave South</h2>
+    <p>Coupled mooring dynamics, return-level estimation, and fatigue-governing sea states.</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">↗</span>
+</a>
+
+<a class="project-card" href="assets/pdfs/wec-array-final-solo-report.pdf">
+  <span class="project-card__meta">Research report · PDF</span>
+  <div>
+    <h2>Hydrodynamic Simulation and Reduced Modeling of WEC Arrays</h2>
+    <p>Two-device array hydrodynamics, a simulation-derived response database, polynomial reduction, and sensitivity analysis.</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">↗</span>
+</a>
+
+<a class="project-card" href="assets/pdfs/mathematical-bridges.pdf">
+  <span class="project-card__meta">Expository paper · PDF</span>
+  <div>
+    <h2>Mathematical Bridges: Complex Functions, Algebra, and Geometry</h2>
+    <p>The Riemann sphere, rational maps, branched coverings, and Möbius transformations.</p>
+  </div>
+  <span class="project-card__arrow" aria-hidden="true">↗</span>
+</a>
+
+</div>
+```
+
+:::
