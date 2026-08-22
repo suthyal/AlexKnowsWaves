@@ -1,6 +1,6 @@
 ---
 title: "Research"
-description: "Selected research on ocean waves, floating structures, experiments, and reduced-order models."
+description: "Research in computer simulation, ocean waves, and uncertainty."
 format:
   html:
     title-block: false
@@ -11,10 +11,10 @@ format:
 ```{=html}
 <header class="collection-header">
   <div>
-    <p class="eyebrow">Selected research</p>
-    <h1>Questions grounded in physical systems.</h1>
+    <p class="eyebrow">Research</p>
+    <h1>Computer simulation, ocean waves, and uncertainty.</h1>
   </div>
-  <p class="collection-header__dek">I study marine-energy systems by moving between first-principles models, controlled experiments, environmental records, and interpretable statistical models.</p>
+  <p class="collection-header__dek">My research uses numerical models, experimental measurements, environmental records, and statistical analysis.</p>
 </header>
 
 <div class="project-list">

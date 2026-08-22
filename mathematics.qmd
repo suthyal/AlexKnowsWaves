@@ -8,7 +8,7 @@ format:
 
 ::: {.collection-page}
 ```{=html}
-<header class="collection-header"><div><p class="eyebrow">Mathematical notes</p><h1>Ideas worth explaining carefully.</h1></div><p class="collection-header__dek">Expositions connecting abstract structure to geometric and physical intuition.</p></header>
+<header class="collection-header"><div><p class="eyebrow">Mathematics</p><h1>Mathematical notes.</h1></div><p class="collection-header__dek">Notes on complex analysis, geometry, eigenfunctions, and water-wave theory.</p></header>
 <div class="project-list"><a class="project-card" href="mathematics/mathematical-bridges.html"><span class="project-card__meta">Complex analysis</span><div><h2>Rational maps on the Riemann sphere.</h2><p>How compactification links analytic, algebraic, and geometric viewpoints.</p></div><span class="project-card__arrow">→</span></a><a class="project-card" href="mathematics/eigenvectors-and-water-waves.html"><span class="project-card__meta">Water-wave theory</span><div><h2>Why water-wave modes are eigenfunctions.</h2><p>How linear operators and boundary conditions select oscillatory and depth-dependent structure.</p></div><span class="project-card__arrow">→</span></a></div>
 ```
 :::

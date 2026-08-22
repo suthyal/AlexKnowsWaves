@@ -11,8 +11,8 @@ format:
 ```{=html}
 <header class="collection-header">
   <div>
-    <p class="eyebrow">Research record</p>
-    <h1>Reports and longer-form work.</h1>
+    <p class="eyebrow">Outputs</p>
+    <h1>Reports and papers.</h1>
   </div>
   <p class="collection-header__dek">Full documents are collected here for readers who want the derivations, assumptions, and extended results behind the shorter web articles.</p>
 </header>

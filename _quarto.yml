@@ -7,7 +7,7 @@ project:
 website:
   title: "Alex Sutherland"
   site-url: "https://suthyal.github.io/AlexKnowsWaves/"
-  description: "Ocean engineering researcher studying waves, floating structures, and marine energy systems."
+  description: "Research in computer simulation, ocean waves, and uncertainty."
   favicon: assets/icons/siteLogo.png
   image: "https://suthyal.github.io/AlexKnowsWaves/assets/images/og.png"
   image-alt: "Alex Sutherland — Ocean engineering and applied mathematics"

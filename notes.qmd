@@ -12,9 +12,9 @@ format:
 <header class="collection-header">
   <div>
     <p class="eyebrow">Mathematical notes</p>
-    <h1>Ideas worth explaining carefully.</h1>
+    <h1>Mathematical notes.</h1>
   </div>
-  <p class="collection-header__dek">Short expositions on the mathematical structures that recur in applied work: eigenfunctions, complex geometry, rational maps, and wave modes.</p>
+  <p class="collection-header__dek">Notes on eigenfunctions, complex geometry, rational maps, and water-wave modes.</p>
 </header>
 
 <div class="project-list">

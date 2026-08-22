@@ -10,7 +10,7 @@ format:
 
 ```{=html}
 <p class="eyebrow">About</p>
-<h1>Research across mathematics, computation, and experiment.</h1>
+<h1>About</h1>
 
 <div class="about-grid">
   <div>
@@ -18,13 +18,13 @@ format:
     <p class="caption">Preparing an experiment in the O.H. Hinsdale Large Wave Basin.</p>
   </div>
   <div class="about-copy">
-    <p>I am an applied mathematician and ocean engineer interested in how waves, floating structures, and uncertainty interact in marine-energy systems.</p>
+    <p>I am an applied mathematician and ocean engineer working on computer simulation, ocean waves, and uncertainty.</p>
 
-    <p>I am pursuing a PhD in Ocean & Coastal Engineering at Oregon State University, where I previously completed an MSc in Mathematics. My research combines hydrodynamic simulation, physical experiments, time-series analysis, and reduced-order modeling. I am especially drawn to problems where a model must do more than predict: it should expose the physical structure responsible for the result.</p>
+    <p>I am pursuing a PhD in Ocean & Coastal Engineering at Oregon State University, where I previously completed an MSc in Mathematics. My research combines hydrodynamic simulation, physical experiments, time-series analysis, and reduced-order modeling. I use these methods to study wave behavior and assess the assumptions and uncertainty in engineering predictions.</p>
 
     <p>Recent work has examined nonlinear wave statistics and extreme WEC response, long-term mooring loads, hydrodynamic interaction in WEC arrays, and measurement extraction from wave-basin experiments. I have also contributed to structural-dynamics research at Sandia National Laboratories.</p>
 
-    <p>I currently support DOE-funded wave-energy research as a Graduate Research Assistant at Oregon State. Across projects, my aim is consistent: connect mathematical clarity with physically credible evidence.</p>
+    <p>I currently support DOE-funded wave-energy research as a Graduate Research Assistant at Oregon State University.</p>
 
     <div class="about-links">
       <a href="research.html">Selected research</a>
