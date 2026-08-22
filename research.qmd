@@ -19,7 +19,7 @@ format:
 
 <div class="project-list">
 
-<a class="project-card" href="research/pacwave-nonlinear-wave-propagation.html">
+<a class="project-card" href="research/nonlinear-waves-wec-response.html">
   <span class="project-card__meta">Nonlinear waves · Extreme response</span>
   <div>
     <h2>Nonlinear forcing preserves the heavy tails that matter for WEC response.</h2>
@@ -28,7 +28,7 @@ format:
   <span class="project-card__arrow" aria-hidden="true">→</span>
 </a>
 
-<a class="project-card" href="research/pacwave-mooring-load-prediction.html">
+<a class="project-card" href="research/pacwave-mooring-loads.html">
   <span class="project-card__meta">Mooring dynamics · Long-term loads</span>
   <div>
     <h2>A few sea states dominate simulated mooring fatigue demand.</h2>
@@ -37,7 +37,7 @@ format:
   <span class="project-card__arrow" aria-hidden="true">→</span>
 </a>
 
-<a class="project-card" href="data-analysis/beam-point-identification.html">
+<a class="project-card" href="research/wave-basin-motion-capture.html">
   <span class="project-card__meta">Wave-basin experiments · Measurement</span>
   <div>
     <h2>Geometry turns inconsistent motion-capture records into an analysis-ready archive.</h2>
@@ -46,7 +46,7 @@ format:
   <span class="project-card__arrow" aria-hidden="true">→</span>
 </a>
 
-<a class="project-card" href="physics-based-simulation/simulating-wec-arrays-in-wamit.html">
+<a class="project-card" href="research/wec-array-hydrodynamics.html">
   <span class="project-card__meta">Hydrodynamics · Array interaction</span>
   <div>
     <h2>Resolving how two wave-energy devices modify one another’s wave field.</h2>
@@ -55,7 +55,7 @@ format:
   <span class="project-card__arrow" aria-hidden="true">→</span>
 </a>
 
-<a class="project-card" href="data-analysis/constructing-a-polynomial-surrogate-for-wec-array-power.html">
+<a class="project-card" href="research/wec-array-power-surrogate.html">
   <span class="project-card__meta">Reduced-order modeling · Interpretation</span>
   <div>
     <h2>Twelve polynomial terms capture the dominant WEC-array power response.</h2>
