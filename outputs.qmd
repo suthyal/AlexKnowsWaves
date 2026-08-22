@@ -4,6 +4,7 @@ description: "Technical reports, papers, and research notes by Alex Sutherland."
 format:
   html:
     title-block: false
+page-layout: full
 ---
 
 ::: {.collection-page}
@@ -11,10 +12,10 @@ format:
 ```{=html}
 <header class="collection-header">
   <div>
-    <p class="eyebrow">Outputs</p>
-    <h1>Reports and papers.</h1>
+    <p class="eyebrow">Papers and reports</p>
+    <h1>Research documents.</h1>
   </div>
-  <p class="collection-header__dek">Full documents are collected here for readers who want the derivations, assumptions, and extended results behind the shorter web articles.</p>
+  <p class="collection-header__dek">Full documents for readers who want the derivations, assumptions, and extended results behind the shorter web articles.</p>
 </header>
 
 <div class="project-list">

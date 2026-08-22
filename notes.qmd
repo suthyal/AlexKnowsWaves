@@ -4,6 +4,7 @@ description: "Mathematical notes connecting analysis, geometry, and water-wave t
 format:
   html:
     title-block: false
+page-layout: full
 ---
 
 ::: {.collection-page}
@@ -12,9 +13,9 @@ format:
 <header class="collection-header">
   <div>
     <p class="eyebrow">Mathematical notes</p>
-    <h1>Mathematical notes.</h1>
+    <h1>Mathematics behind the models.</h1>
   </div>
-  <p class="collection-header__dek">Notes on eigenfunctions, complex geometry, rational maps, and water-wave modes.</p>
+  <p class="collection-header__dek">These notes develop mathematical ideas that support wave analysis, alongside broader work in geometry and complex analysis.</p>
 </header>
 
 <div class="project-list">
