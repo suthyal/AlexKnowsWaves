@@ -15,7 +15,7 @@ page-layout: full
     <p class="eyebrow">Papers and reports</p>
     <h1>Research documents.</h1>
   </div>
-  <p class="collection-header__dek">Full documents for readers who want the derivations, assumptions, and extended results behind the shorter web articles.</p>
+  <p class="collection-header__dek">The full documents, for readers who want the derivations, assumptions, and extended results behind the shorter web articles.</p>
 </header>
 
 <div class="project-list">

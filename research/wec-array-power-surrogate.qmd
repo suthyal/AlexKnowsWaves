@@ -1,6 +1,6 @@
 ---
 title: "A Reduced Model for WEC-Array Power"
-description: "A 12-term polynomial surrogate predicts two-device WEC-array power and exposes sensitivity to wave conditions."
+description: "A 12-term polynomial surrogate predicts the power of a two-device WEC array and shows how sensitive it is to wave conditions."
 format:
   html:
     title-block: false
@@ -11,7 +11,7 @@ format:
 <p class="article-kicker">Selected research · Reduced-order modeling</p>
 # Twelve polynomial terms capture the dominant WEC-array power response.
 
-<p class="article-dek">A reduced surrogate preserves strong validation performance while making the dependence on wave height, period, direction, and device spacing explicit.</p>
+<p class="article-dek">A reduced surrogate validates nearly as well as the full model and makes the dependence on wave height, period, direction, and device spacing explicit.</p>
 
 <div class="article-meta">
   <div><strong>System</strong>Two-device WEC array</div>
@@ -22,14 +22,14 @@ format:
 ::: {.key-findings}
 ## Key findings
 
-- Backward reduction retained 12 of 56 third-order polynomial terms.
-- The reduced model achieved validation $R^2=0.927$.
+- Backward reduction kept 12 of 56 third-order polynomial terms.
+- The reduced model reached a validation $R^2$ of 0.927.
 - Height-driven terms, especially $H_s$, $H_s^2$, and $H_s^2T_p$, carried most of the derivative-based influence.
 :::
 
 ## Research question
 
-A hydrodynamic simulation campaign can resolve array response over many spacings and sea states, but repeated evaluation is expensive. The aim was to replace that database with a compact analytical model that remained accurate enough for prediction and simple enough to interpret.
+A hydrodynamic simulation campaign can resolve array response over many spacings and sea states, but evaluating it again and again is expensive. The aim was to replace that database with a compact analytical model, accurate enough to predict with and simple enough to interpret.
 
 The target was mean PTO power,
 
@@ -41,33 +41,33 @@ where $S$ is device spacing, $H_s$ is significant wave height, $T_p$ is peak per
 
 ## Building the candidate model
 
-Each input was standardized as $z=(x-\mu)/\sigma$. Direction was encoded as sine and cosine rather than as a raw angle so that the representation remained continuous through $0^\circ$ and $360^\circ$.
+Each input was standardized as $z=(x-\mu)/\sigma$. Direction was encoded as a sine and a cosine, not as a raw angle, so that the representation stays continuous through $0^\circ$ and $360^\circ$.
 
-A complete third-order polynomial basis produced 56 candidate terms. Ridge regression controlled the instability created by correlated polynomial features,
+A complete third-order polynomial basis gave 56 candidate terms. Polynomial features are strongly correlated, so ridge regression was used to keep the fit stable,
 
 $$
 \hat\beta=\arg\min_\beta\left(\lVert y-\Phi\beta\rVert^2+\lambda\lVert\beta\rVert^2\right).
 $$
 
-Backward elimination then removed terms that did not materially improve validation performance. With $\lambda=10$, the final model retained 12 terms.
+Backward elimination then removed the terms that did not materially improve validation performance. With $\lambda=10$, the final model kept 12 terms.
 
 ## Validation
 
-The sampled table contained 444,780 rows drawn from North Sea, PacWave South, and deep-water NDBC environmental datasets. On the held-out validation set, the reduced surrogate achieved $R^2=0.927$ and closely tracked the full polynomial model despite discarding most of its terms.
+The sampled table held 444,780 rows drawn from North Sea, PacWave South, and deep-water NDBC environmental datasets. On the held-out validation set, the reduced surrogate reached $R^2=0.927$ and tracked the full polynomial model closely, despite dropping most of its terms.
 
 ![Validation comparison between the full polynomial model and the 12-term surrogate.](../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/ModelValidationComparison.svg)
 
-The result demonstrates useful compression: the dominant response structure survives in a much smaller expression. For publication, the validation record should also state the power units associated with the reported RMSE and document how environmental cases were separated between training and validation.
+The compression works: the dominant structure of the response survives in a much smaller expression. Two details are still missing from the validation record, namely the power units for the reported RMSE and a description of how environmental cases were split between training and validation.
 
 ## What the response surface shows
 
-The reduced expression was evaluated across the $(H_s,T_p)$ domain. Absolute array power rises strongly with wave height and forms a structured band across peak period. The conditions that maximize absolute power are not necessarily those that maximize normalized performance, so capture width and total power must be interpreted separately.
+The reduced expression was evaluated across the $(H_s,T_p)$ domain. Absolute array power rises steeply with wave height and forms a distinct band across peak period. The conditions that maximize absolute power are not necessarily the ones that maximize normalized performance, so capture width and total power have to be read separately.
 
 ![Predicted total PTO power for the two-device array over the deep-water design domain.](../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/PTOPowerSurface.svg)
 
 ## Exact sensitivity from an interpretable model
 
-Because the surrogate is a polynomial, its derivatives are analytical. A span-scaled sensitivity measure placed derivatives with different physical units on comparable footing before combining them,
+Because the surrogate is a polynomial, its derivatives are available in closed form. A span-scaled sensitivity measure puts derivatives with different physical units on a comparable footing before combining them,
 
 $$
 S_{\mathrm{tot}}=
@@ -75,19 +75,19 @@ S_{\mathrm{tot}}=
 \left(\left|\frac{\partial P_{\mathrm{PTO}}}{\partial x}\right|\Delta x\right)^2}.
 $$
 
-The highest total sensitivity appeared in the high-$H_s$, low-$T_p$ region. Term-level analysis showed that the linear and quadratic wave-height terms and the mixed $H_s^2T_p$ term accounted for most of the influence.
+Total sensitivity was highest in the region of high $H_s$ and low $T_p$. A term-by-term breakdown showed that the linear and quadratic wave-height terms and the mixed $H_s^2T_p$ term accounted for most of the influence.
 
 ![Normalized total sensitivity of the reduced PTO-power model.](../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/TotalSensitivity.svg)
 
 ## Interpretation
 
-The value of the reduced model is not simply speed. It creates a direct bridge between a physics-derived database and a small mathematical expression whose slopes and interactions can be inspected exactly.
+Speed is only part of the value of the reduced model. It also links a physics-derived database to a small mathematical expression whose slopes and interactions can be inspected exactly.
 
-That makes it useful both for rapid prediction and for deciding where additional simulations would be most informative. Regions of high derivative magnitude are natural candidates for denser sampling, uncertainty analysis, or targeted physical investigation.
+That makes it useful for rapid prediction and for deciding where more simulations would be most informative. Regions where the derivatives are large are natural candidates for denser sampling, uncertainty analysis, or targeted physical investigation.
 
 ## Limitations
 
-Polynomial extrapolation outside the sampled domain is unsafe, and a single global $R^2$ does not show where errors are concentrated. A stronger uncertainty assessment would report residual structure by sea-state region, confirm group-wise separation between training and validation, and compare the polynomial against simpler and more flexible alternatives.
+A polynomial should not be extrapolated outside the sampled domain, and a single global $R^2$ does not show where the errors are concentrated. A stronger uncertainty assessment would report residuals by sea-state region, confirm that training and validation data were separated by group, and compare the polynomial with both simpler and more flexible alternatives.
 
 <div class="output-link">
   <strong>Full research report</strong>

@@ -15,19 +15,19 @@ page-layout: full
     <p class="eyebrow">Research program</p>
     <h1>Questions, methods, and applications.</h1>
   </div>
-  <p class="collection-header__dek">The work combines numerical models, experimental measurements, environmental records, and statistical analysis to study wave behavior and quantify uncertainty.</p>
+  <p class="collection-header__dek">I combine numerical models, experimental measurements, environmental records, and statistical analysis to study how waves behave and to quantify the uncertainty in predictions about them.</p>
 </header>
 
 <section class="research-group">
 <h2>Wave simulation and model fidelity</h2>
-<p>How propagation, hydrodynamic interaction, and response models represent the physics of ocean waves.</p>
+<p>How well models of propagation, hydrodynamic interaction, and device response capture the physics of ocean waves.</p>
 <div class="project-list">
 
 <a class="project-card" href="research/nonlinear-waves-wec-response.html">
   <span class="project-card__meta">Simulation · Nonlinear waves</span>
   <div>
     <h2>Nonlinear forcing preserves the heavy tails that matter for WEC response.</h2>
-    <p>Measured time series, nonlinear propagation, and device simulation show why mean power alone can miss design-relevant extremes.</p>
+    <p>Measured time series, nonlinear propagation, and device simulation show why mean power alone can miss the extremes that matter for design.</p>
   </div>
   <span class="project-card__arrow" aria-hidden="true">→</span>
 </a>
@@ -35,8 +35,8 @@ page-layout: full
 <a class="project-card" href="research/wec-array-hydrodynamics.html">
   <span class="project-card__meta">Simulation · Hydrodynamics</span>
   <div>
-    <h2>Resolving how two wave-energy devices modify one another’s wave field.</h2>
-    <p>Frequency-domain hydrodynamics links device geometry, scattering, radiation, spacing, and directional response.</p>
+    <h2>How two wave-energy devices change each other’s wave field and response.</h2>
+    <p>Frequency-domain hydrodynamics links device geometry and spacing to scattering, radiation, and directional response.</p>
   </div>
   <span class="project-card__arrow" aria-hidden="true">→</span>
 </a>
@@ -46,14 +46,14 @@ page-layout: full
 
 <section class="research-group">
 <h2>Uncertainty and reduced models</h2>
-<p>Which environmental conditions, model terms, and response statistics control an engineering conclusion.</p>
+<p>Which environmental conditions, model terms, and response statistics decide an engineering conclusion.</p>
 <div class="project-list">
 
 <a class="project-card" href="research/pacwave-mooring-loads.html">
   <span class="project-card__meta">Uncertainty · Long-term loads</span>
   <div>
     <h2>A few sea states dominate simulated mooring fatigue demand.</h2>
-    <p>Coupled time-domain simulations identify the governing leg for extremes and a compact set of conditions for fatigue screening.</p>
+    <p>Coupled time-domain simulations identify the mooring leg that governs extreme loads and a short list of sea states for fatigue screening.</p>
   </div>
   <span class="project-card__arrow" aria-hidden="true">→</span>
 </a>
@@ -62,7 +62,7 @@ page-layout: full
   <span class="project-card__meta">Reduced-order modeling · Sensitivity</span>
   <div>
     <h2>Twelve polynomial terms capture the dominant WEC-array power response.</h2>
-    <p>A reduced model reproduces the main response surface and makes sensitivity to wave height and period explicit.</p>
+    <p>A reduced model reproduces the main response surface and makes its sensitivity to wave height and period explicit.</p>
   </div>
   <span class="project-card__arrow" aria-hidden="true">→</span>
 </a>
@@ -72,14 +72,14 @@ page-layout: full
 
 <section class="research-group">
 <h2>Experiments and validation</h2>
-<p>Measurements and geometric methods that test, organize, or qualify computational results.</p>
+<p>Measurements that test computational results, and the methods that make those measurements usable.</p>
 <div class="project-list">
 
 <a class="project-card" href="research/wave-basin-motion-capture.html">
   <span class="project-card__meta">Validation · Wave-basin measurement</span>
   <div>
     <h2>Geometry turns inconsistent motion-capture records into an analysis-ready archive.</h2>
-    <p>A classifier identifies beam, calibration, and field markers without relying on unstable labels across the experimental campaign.</p>
+    <p>A classifier identifies beam, calibration, and field markers by their geometry, without relying on labels that changed during the experimental campaign.</p>
   </div>
   <span class="project-card__arrow" aria-hidden="true">→</span>
 </a>

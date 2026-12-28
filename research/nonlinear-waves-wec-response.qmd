@@ -1,6 +1,6 @@
 ---
 title: "Nonlinear Waves and Extreme WEC Response"
-description: "A study of how nonlinear wave propagation changes extreme-event statistics and simulated wave-energy-converter response."
+description: "How nonlinear wave propagation changes extreme-event statistics and the simulated response of a wave-energy converter."
 format:
   html:
     title-block: false
@@ -11,7 +11,7 @@ format:
 <p class="article-kicker">Selected research · Nonlinear waves</p>
 # Nonlinear forcing preserves the heavy tails that matter for WEC response.
 
-<p class="article-dek">Mean absorbed power changed little between linear and nonlinear forcing, but the nonlinear cases retained heavier-tailed wave and heave statistics—the part of the response most relevant to extremes.</p>
+<p class="article-dek">Mean absorbed power was nearly the same under linear and nonlinear forcing. The nonlinear cases, however, kept heavier-tailed wave and heave statistics, and the tails are where extreme response lives.</p>
 
 <div class="article-meta">
   <div><strong>System</strong>Point-absorber WEC</div>
@@ -22,16 +22,16 @@ format:
 ::: {.key-findings}
 ## Key findings
 
-- Linear propagation rapidly moved wave statistics toward a Gaussian baseline.
-- Nonlinear Schrödinger propagation retained elevated kurtosis over distance.
-- The difference carried into simulated heave response even when mean absorbed power remained similar.
+- Linear propagation quickly pushed wave statistics toward a Gaussian baseline.
+- Nonlinear Schrödinger propagation kept kurtosis elevated over distance.
+- The difference carried through to simulated heave response, even though mean absorbed power stayed similar.
 :::
 
 ## Research question
 
-Wave-energy studies often emphasize average power. Structural excursions, mooring loads, and survivability are controlled by a different part of the distribution: rare events in the upper tail. The question here was whether a linear wave description can reproduce those events well enough for design-oriented simulation.
+Wave-energy studies usually focus on average power. Structural excursions, mooring loads, and survivability depend on something else: the rare events in the upper tail of the distribution. This study asks whether a linear description of the waves reproduces those events well enough for design-oriented simulation.
 
-The comparison separated two effects that are easy to conflate:
+The comparison separates two effects that are easy to confuse:
 
 1. changes in mean energy capture, and
 2. changes in the probability of unusually large waves and motions.
@@ -40,57 +40,57 @@ The comparison separated two effects that are easy to conflate:
 
 ## Evidence and scope
 
-The study considered conditions relevant to PacWave South, an open-ocean test site off Newport, Oregon. Raw surface-elevation records were required because a spectrum alone does not preserve the phase information and non-Gaussian structure needed for a controlled propagation comparison.
+The study targets conditions relevant to PacWave South, an open-ocean test site off Newport, Oregon. It needs raw surface-elevation records, because a spectrum alone discards the phase information and non-Gaussian structure that a controlled propagation comparison depends on.
 
-Available PacWave products supplied site statistics and spectra, while the selected Ekofisk North Sea archive supplied measured time histories. Those records were used as physically observed forcing examples under PacWave-like depth and bandwidth considerations; they were not presented as direct measurements from PacWave. That distinction limits site-specific claims but enables a clean comparison between linear and nonlinear evolution of the same input record.
+The available PacWave products supplied site statistics and spectra. The measured time histories came from the Ekofisk archive in the North Sea. Those records serve as physically observed forcing, chosen to suit PacWave-like depth and bandwidth; they are not measurements from PacWave. That limits any site-specific claim, but it allows a clean comparison between linear and nonlinear evolution of the same input record.
 
 ![Sea-state coverage in the measured North Sea archive used for time-series forcing.](../assets/images/pacwave-nonlinear-wave-propagation/NorthSea_Hs_Tp_Contour.svg)
 
 ## Linear and nonlinear propagation
 
-The linear baseline represents the surface elevation as a superposition of sinusoidal components,
+The linear baseline writes the surface elevation as a sum of sinusoidal components,
 
 $$
 \eta(t)=\sum_i a_i\sin(\omega_i t+\phi_i).
 $$
 
-This representation is useful and computationally efficient, but it tends toward Gaussian surface-elevation statistics and Rayleigh wave-height statistics. It does not retain nonlinear envelope interactions that can concentrate energy into rare events.
+This representation is cheap to compute and widely used, but it tends toward Gaussian surface-elevation statistics and Rayleigh wave-height statistics. It leaves out the nonlinear envelope interactions that can concentrate energy into rare events.
 
-For the deep-to-intermediate, approximately narrow-banded conditions considered here, the nonlinear comparison used the nonlinear Schrödinger equation,
+The conditions considered here are deep to intermediate in depth and approximately narrow-banded, so the nonlinear comparison uses the nonlinear Schrödinger equation,
 
 $$
 i(\psi_t+C_g\psi_x)+\mu\psi_{xx}+\nu|\psi|^2\psi=0,
 $$
 
-where $\psi$ is the complex wave envelope and the cubic term allows amplitude-dependent evolution.
+where $\psi$ is the complex wave envelope and the cubic term lets the evolution depend on amplitude.
 
-Measured records were divided into approximately 54-minute segments, propagated over a sequence of distances under both assumptions, and then supplied to WEC-Sim as forcing for a Laboratory Upgrade Point Absorber model.
+Each measured record was split into segments of about 54 minutes and propagated over a series of distances under both models. The results were then used as forcing in WEC-Sim for a model of the Laboratory Upgrade Point Absorber.
 
 ![From measured wave records to linear and nonlinear propagation, statistical qualification, and WEC response.](../assets/images/pacwave-nonlinear-wave-propagation/SimulationWorkflow.png)
 
 ## What changed
 
-Skewness and kurtosis provided compact measures of asymmetry and tail weight. For a Gaussian process, skewness is zero and kurtosis is three. Elevated kurtosis indicates that large deviations occur more often than a Gaussian model would predict.
+Skewness measures asymmetry and kurtosis measures tail weight. A Gaussian process has skewness zero and kurtosis three, so kurtosis above three means large deviations occur more often than a Gaussian model predicts.
 
-Under linear propagation, representative cases moved quickly toward the Gaussian reference. Under nonlinear propagation, skewness still diminished, but elevated kurtosis persisted farther downstream.
+Under linear propagation, representative cases moved quickly toward the Gaussian reference. Under nonlinear propagation, skewness still decayed, but the elevated kurtosis persisted much farther downstream.
 
 ![Representative skewness–kurtosis comparison after propagation.](../assets/images/pacwave-nonlinear-wave-propagation/SkewnessKurtosis.svg)
 
-The WEC response showed the same qualitative distinction. WEC-Sim introduces additional nonlinear behavior, so even linear forcing can produce mildly non-Gaussian motion. Nonlinearly propagated forcing nevertheless produced systematically heavier-tailed heave response.
+The WEC response showed the same pattern. WEC-Sim adds nonlinear behavior of its own, so even linear forcing produces mildly non-Gaussian motion. Even so, nonlinearly propagated forcing gave consistently heavier-tailed heave response.
 
-Average PTO power told a more restrained story: the peak-period damping scheme produced broadly similar mean capture under the two forcing models. Nonlinearity therefore mattered most in the tails, not the mean.
+Average PTO power was far less sensitive. With the peak-period damping scheme, mean capture was broadly similar under the two forcing models. Nonlinearity mattered in the tails and hardly at all in the mean.
 
 ![Instantaneous PTO power under linear and nonlinear forcing.](../assets/images/pacwave-nonlinear-wave-propagation/PowerOutputs.png)
 
 ## Interpretation
 
-The result argues against using average power as the sole test of whether a wave model is adequate. A linear model may be sufficient for an energy estimate while still understating the events that drive structural demand.
+Average power alone cannot show whether a wave model is adequate. A linear model can be good enough for an energy estimate and still understate the events that drive structural demand.
 
-A practical design study can use this insight selectively: identify whether the depth and bandwidth support an envelope model, preserve measured time histories when possible, and ensure that high-kurtosis cases are included in the response envelope.
+A design study can apply this selectively. Check whether the depth and bandwidth support an envelope model, keep measured time histories where they exist, and make sure high-kurtosis cases are part of the response envelope.
 
 ## Limitations
 
-The forcing records came from the North Sea rather than PacWave itself, and the device response was numerical rather than a direct open-ocean validation. The study therefore establishes a mechanism and a modeling sensitivity, not a site-certified prediction of PacWave extremes. Future work should repeat the comparison with PacWave time histories and quantify uncertainty in the nonlinear coefficients and device model.
+The forcing records came from the North Sea, not from PacWave, and the device response was simulated, not measured in the open ocean. The study therefore establishes a mechanism and a modeling sensitivity. It is not a site-certified prediction of PacWave extremes. Future work should repeat the comparison with PacWave time histories and quantify the uncertainty in the nonlinear coefficients and the device model.
 
 <div class="output-link">
   <strong>Full technical report</strong>

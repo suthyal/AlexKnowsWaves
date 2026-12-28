@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Coupled simulations identify governing mooring legs, extreme-load return levels, and fatigue-dominant sea states.">
+<meta name="description" content="Coupled simulations identify the governing mooring leg, extreme-load return levels, and the sea states that dominate fatigue.">
 
 <title>PacWave Mooring Loads and Fatigue – Alex Sutherland</title>
 <style>
@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46941449b6866cdf6bbd6877005ab7e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -105,11 +105,11 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css">
 <meta property="og:title" content="PacWave Mooring Loads and Fatigue – Alex Sutherland">
-<meta property="og:description" content="Coupled simulations identify governing mooring legs, extreme-load return levels, and fatigue-dominant sea states.">
+<meta property="og:description" content="Coupled simulations identify the governing mooring leg, extreme-load return levels, and the sea states that dominate fatigue.">
 <meta property="og:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/pacwave-mooring-load-prediction/OceanSentinelMooringConfiguration.svg">
 <meta property="og:site_name" content="Alex Sutherland">
 <meta name="twitter:title" content="PacWave Mooring Loads and Fatigue – Alex Sutherland">
-<meta name="twitter:description" content="Coupled simulations identify governing mooring legs, extreme-load return levels, and fatigue-dominant sea states.">
+<meta name="twitter:description" content="Coupled simulations identify the governing mooring leg, extreme-load return levels, and the sea states that dominate fatigue.">
 <meta name="twitter:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/pacwave-mooring-load-prediction/OceanSentinelMooringConfiguration.svg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -169,7 +169,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Coupled simulations identify governing mooring legs, extreme-load return levels, and fatigue-dominant sea states.
+    Coupled simulations identify the governing mooring leg, extreme-load return levels, and the sea states that dominate fatigue.
   </div>
 </div>
 
@@ -193,7 +193,7 @@ Selected research · Mooring dynamics
 <section id="a-few-sea-states-dominate-simulated-mooring-fatigue-demand." class="level1">
 <h1>A few sea states dominate simulated mooring fatigue demand.</h1>
 <p class="article-dek">
-Coupled WEC and mooring simulations reduced a large sea-state set to the conditions that governed long-term extremes and fatigue screening.
+Coupled WEC and mooring simulations narrowed a large set of sea states down to the few that govern long-term extremes and fatigue.
 </p>
 <div class="article-meta">
 <div>
@@ -209,15 +209,15 @@ Coupled WEC and mooring simulations reduced a large sea-state set to the conditi
 <section id="key-findings" class="level2 key-findings">
 <h2 data-anchor-id="key-findings">Key findings</h2>
 <ul>
-<li>The East leg governed the internally consistent extreme-load estimates.</li>
-<li>One sea state, <span class="math inline">\((H_s,T_p)=(2.10\ \mathrm{m},7.52\ \mathrm{s})\)</span>, contributed roughly 63–78% of the annualized fatigue proxy, depending on leg.</li>
-<li>Only two to three unique sea states were needed to reach 80% cumulative contribution for every leg.</li>
+<li>The East leg governed the extreme-load estimates among the legs with internally consistent results.</li>
+<li>One sea state, <span class="math inline">\((H_s,T_p)=(2.10\ \mathrm{m},7.52\ \mathrm{s})\)</span>, contributed roughly 63–78% of the annualized fatigue proxy, depending on the leg.</li>
+<li>For every leg, two or three sea states were enough to reach 80% of the cumulative contribution.</li>
 </ul>
 </section>
 <section id="research-question" class="level2">
 <h2 data-anchor-id="research-question">Research question</h2>
-<p>A mooring system experiences both rare high-tension events and millions of smaller load cycles. Design decisions require both views: return levels for survivability and accumulated cycling for fatigue.</p>
-<p>The central problem was therefore one of reduction. Given many irregular sea states and five coupled mooring legs, which tensions and environmental conditions carry the long-term design signal?</p>
+<p>A mooring system sees rare high-tension events and millions of smaller load cycles. Design needs both views: return levels for survivability and accumulated cycling for fatigue.</p>
+<p>The problem is one of reduction. Given many irregular sea states and five coupled mooring legs, which tensions and which environmental conditions matter most for long-term design?</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/images/pacwave-mooring-load-prediction/OceanSentinelMooringConfiguration.svg" class="img-fluid figure-img"></p>
@@ -227,16 +227,16 @@ Coupled WEC and mooring simulations reduced a large sea-state set to the conditi
 </section>
 <section id="coupled-dynamics" class="level2">
 <h2 data-anchor-id="coupled-dynamics">Coupled dynamics</h2>
-<p>WEC-Sim supplied the floating-body response and MoorDyn resolved the mooring lines with a lumped-mass representation. For each internal node,</p>
+<p>WEC-Sim computed the floating-body response, and MoorDyn resolved the mooring lines with a lumped-mass model. For each internal node,</p>
 <p><span class="math display">\[
 m_i\ddot r_i=T_{i+1}-T_i+F_{\mathrm{ext},i}.
 \]</span></p>
-<p>This form retains nonlinear line geometry, transient motion, and elastic-damped segment behavior without requiring a continuous cable solution at every time step.</p>
-<p>The five modeled legs were North, East, Southeast, Southwest, and West. A 180-second start-up interval was removed before analysis. At each time, the leg-level screening signal was defined conservatively as the larger of fairlead and anchor tension,</p>
+<p>This form keeps the nonlinear line geometry, transient motion, and elastic-damped segment behavior without solving a continuous cable problem at every time step.</p>
+<p>The five modeled legs were North, East, Southeast, Southwest, and West. The first 180 seconds of each run were discarded as start-up. At each time step, the screening signal for a leg was taken, conservatively, as the larger of its fairlead and anchor tensions,</p>
 <p><span class="math display">\[
 T(t)=\max\!\left(T_{\mathrm{fair}}(t),T_{\mathrm{anch}}(t)\right).
 \]</span></p>
-<p>The broader simulation environment was checked against the experimentally tested Laboratory Upgrade Point Absorber. The RAO comparison supplied physical context for the WEC model, although it was not a direct validation of the final PacWave mooring configuration.</p>
+<p>The wider simulation setup was checked against the Laboratory Upgrade Point Absorber, which has been tested experimentally. The RAO comparison gives physical grounding for the WEC model, but it does not directly validate the final PacWave mooring configuration.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/images/pacwave-mooring-load-prediction/LUPA_RAO_Validation.png" class="img-fluid figure-img"></p>
@@ -246,18 +246,18 @@ T(t)=\max\!\left(T_{\mathrm{fair}}(t),T_{\mathrm{anch}}(t)\right).
 </section>
 <section id="extreme-tensions" class="level2">
 <h2 data-anchor-id="extreme-tensions">Extreme tensions</h2>
-<p>High peaks in each sea state were represented with a peaks-over-threshold model. Long-term occurrence weights then combined the sea-state-specific tails into an annual exceedance rate,</p>
+<p>A peaks-over-threshold model described the high peaks in each sea state. Long-term occurrence weights then combined the tails from the individual sea states into an annual exceedance rate,</p>
 <p><span class="math display">\[
 \Lambda(T)=\sum_i \lambda_i\Pr(Y_i&gt;T-u_i\mid Y_i&gt;0).
 \]</span></p>
-<p>Return tension <span class="math inline">\(T_R\)</span> is the value satisfying <span class="math inline">\(\Lambda(T_R)=1/R\)</span>. Among legs with internally consistent scaling, the East leg governed, with reported estimates of 4.84 MN, 10.17 MN, and 17.06 MN for 1-, 10-, and 50-year return periods.</p>
+<p>The return tension <span class="math inline">\(T_R\)</span> is the value that satisfies <span class="math inline">\(\Lambda(T_R)=1/R\)</span>. Among the legs with internally consistent scaling, the East leg governed, with estimates of 4.84 MN, 10.17 MN, and 17.06 MN at return periods of 1, 10, and 50 years.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/images/pacwave-mooring-load-prediction/EastLeg_ExceedanceRateCurve.svg" class="img-fluid figure-img"></p>
 <figcaption>Weighted annual exceedance-rate curve for the East mooring leg.</figcaption>
 </figure>
 </div>
-<p>The West-leg output was excluded from interpretation because its return values were identical across periods and orders of magnitude larger than the other legs. That behavior indicates a scaling or post-processing fault, not a credible physical result.</p>
+<p>The West-leg output was left out of the interpretation. Its return values were identical across return periods and orders of magnitude larger than those of the other legs, which points to a scaling or post-processing fault and not to a credible physical result.</p>
 </section>
 <section id="fatigue-concentration" class="level2">
 <h2 data-anchor-id="fatigue-concentration">Fatigue concentration</h2>
@@ -265,22 +265,22 @@ T(t)=\max\!\left(T_{\mathrm{fair}}(t),T_{\mathrm{anch}}(t)\right).
 <p><span class="math display">\[
 M_i(m)=\sum_j n_j(\Delta T_j)^m,
 \]</span></p>
-<p>and long-term weights converted it to an annualized contribution. Ranking those contributions revealed strong concentration rather than a diffuse fatigue climate.</p>
+<p>and the long-term weights turned it into an annualized contribution. Ranking those contributions showed that fatigue demand is concentrated in a few sea states and is not spread evenly across the wave climate.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/images/pacwave-mooring-load-prediction/SELeg_FatigueContributionMap.svg" class="img-fluid figure-img"></p>
 <figcaption>Annualized fatigue-proxy contribution across representative sea states for the Southeast leg.</figcaption>
 </figure>
 </div>
-<p>The same dominant sea state appeared for every leg and for both <span class="math inline">\(m=3\)</span> and <span class="math inline">\(m=5\)</span>. This stability matters: it suggests that a smaller follow-on test or simulation campaign can retain the main fatigue signal if it always includes the dominant condition and adds the few cases needed to reach a chosen coverage threshold.</p>
+<p>The same sea state dominated for every leg and for both <span class="math inline">\(m=3\)</span> and <span class="math inline">\(m=5\)</span>. Because the ranking is that stable, a smaller follow-on test or simulation campaign can keep most of the fatigue signal, provided it includes the dominant condition and the few extra cases needed to reach a chosen coverage threshold.</p>
 </section>
 <section id="design-implication" class="level2">
 <h2 data-anchor-id="design-implication">Design implication</h2>
-<p>The study converts a large environmental set into a compact design picture. The East leg deserves the closest attention in the extreme-load assessment, while fatigue evaluation can concentrate on a small cluster of sea states rather than treating every condition as equally informative.</p>
+<p>The study reduces a large set of environmental conditions to a short list. The East leg deserves the closest attention in the extreme-load assessment. Fatigue evaluation can concentrate on a small cluster of sea states and does not need to treat every condition as equally informative.</p>
 </section>
 <section id="limitations" class="level2">
 <h2 data-anchor-id="limitations">Limitations</h2>
-<p>The results remain simulation-based. The unresolved West-leg scaling anomaly should be corrected before the full mooring set is used for design, and the return levels require uncertainty bounds and sensitivity to threshold choice. The LUPA comparison supports the body model but does not validate the PacWave mooring lines themselves.</p>
+<p>The results come from simulation alone. The West-leg scaling anomaly needs to be fixed before the full mooring set is used for design. The return levels still need uncertainty bounds and a check of their sensitivity to the threshold choice. The LUPA comparison supports the body model but does not validate the PacWave mooring lines themselves.</p>
 <div class="output-link">
 <p><strong>Full technical report</strong> <a href="../assets/pdfs/pacwave-task3-report.pdf">Download the complete analysis (PDF)</a></p>
 </div>
