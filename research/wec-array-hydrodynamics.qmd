@@ -9,9 +9,9 @@ format:
 ::: {.article-shell}
 
 <p class="article-kicker">Selected research · Hydrodynamics</p>
-# Resolving how two wave-energy devices modify one another’s response.
+# How two wave-energy devices change each other’s wave field and response.
 
-<p class="article-dek">A frequency-domain model connects device geometry to radiation, scattering, phase, and power across spacing and wave conditions.</p>
+<p class="article-dek">A frequency-domain model connects device geometry to radiation, scattering, phase, and power across a range of spacings and wave conditions.</p>
 
 <div class="article-meta">
   <div><strong>System</strong>Two-device WEC array</div>
@@ -22,40 +22,40 @@ format:
 ::: {.key-findings}
 ## Research contribution
 
-- The model resolves the array as a coupled fluid–body system rather than two isolated devices.
-- Wave-field and response outputs expose scattering, shadowing, and phase differences between the floats.
-- A structured parameter study supplies the physics-based data used by the companion reduced-order model.
+- The model treats the array as one coupled fluid–body system, not as two isolated devices.
+- Its wave-field and response outputs show scattering, shadowing, and phase differences between the floats.
+- A structured parameter study supplies the physics-based data behind the companion reduced-order model.
 :::
 
 ## Research question
 
-When wave-energy converters operate near one another, each device changes the wave field experienced by the other. Performance therefore depends not only on the incident sea state and individual device response, but also on spacing, direction, radiation, and diffraction across the array.
+When wave-energy converters operate close together, each device changes the wave field the other one sees. Performance then depends on more than the incident sea state and the response of a single device. Spacing, wave direction, radiation, and diffraction across the array all play a part.
 
-The aim was to construct a model that preserved those interactions over enough environmental and geometric conditions to support both physical interpretation and later statistical reduction.
+The aim was a model that keeps those interactions across enough environmental and geometric conditions to support physical interpretation now and statistical reduction later.
 
 ![Laboratory Upgrade Point Absorber: numerical geometry and experimental realization.](../assets/images/simulating-wec-arrays-in-wamit/LUPA_FIGURE.png)
 
 ## From geometry to hydrodynamic coefficients
 
-Device geometry was first reconstructed from physical dimensions and then prepared for WAMIT, a frequency-domain potential-flow solver. WAMIT computes the excitation, radiation, and diffraction quantities needed to solve the coupled linear response of multiple bodies.
+The device geometry was reconstructed from its physical dimensions and prepared for WAMIT, a frequency-domain potential-flow solver. WAMIT computes the excitation, radiation, and diffraction quantities needed to solve the coupled linear response of several bodies.
 
-This distinction is central. A single-device model cannot reproduce how one float shadows another, how scattered waves change local forcing, or how radiation from one body alters the response of its neighbor.
+The multi-body treatment is essential. A single-device model cannot reproduce how one float shadows another, how scattered waves change the local forcing, or how radiation from one body alters the response of its neighbor.
 
 ## Reading the wave field
 
-The surrounding field makes the interaction visible. Incident, diffracted, and radiated contributions combine to form regions of amplification and attenuation around the pair.
+The wave field around the devices makes the interaction visible. Incident, diffracted, and radiated contributions combine into regions of amplification and attenuation around the pair.
 
 ![Representative WAMIT wave field for the two-device array.](../assets/images/simulating-wec-arrays-in-wamit/WAMITWaveField.svg)
 
-These patterns are not decorative outputs. They explain why two nominally identical devices can experience different forcing and why array power cannot always be estimated by multiplying a single-device result.
+These patterns explain why two nominally identical devices can see different forcing, and why array power cannot always be estimated by multiplying a single-device result.
 
 ## Coupled response and phase
 
-The model also resolves the relative phase of the two floats. Spacing and frequency determine whether their motions reinforce, oppose, or shift relative to one another. Reconstructed time histories make this phase structure easier to interpret than coefficients alone.
+The model also resolves the relative phase of the two floats. Spacing and frequency determine whether their motions reinforce one another, oppose one another, or fall somewhere between. Reconstructed time histories show this phase structure more clearly than the coefficients do.
 
 ![Reconstructed response showing motion and phase differences between the two floats.](../assets/images/simulating-wec-arrays-in-wamit/TimeSeries.svg)
 
-Response-amplitude operators provide the complementary frequency-domain view. An RAO maps incident-wave amplitude to a selected motion or force response at each frequency, revealing resonant regions and differences between the two bodies.
+Response-amplitude operators give the matching frequency-domain view. An RAO maps incident-wave amplitude to a chosen motion or force response at each frequency, which reveals the resonant regions and the differences between the two bodies.
 
 ![Representative response-amplitude operator for the array model.](../assets/images/simulating-wec-arrays-in-wamit/RAO.svg)
 
@@ -67,19 +67,19 @@ $$
 (S,H_s,T_p,\mathrm{Dir}),
 $$
 
-covering device spacing, significant wave height, peak period, and direction. The resulting database carries both environmental variation and the hydrodynamic coupling imposed by the geometry.
+covering device spacing, significant wave height, peak period, and wave direction. The resulting database captures both the environmental variation and the hydrodynamic coupling imposed by the geometry.
 
-That database supports a companion study in which the simulated PTO response is compressed into a 12-term polynomial surrogate. The relationship between the two studies is deliberate: the hydrodynamic model supplies physical fidelity, while the reduced model supplies speed and interpretable sensitivity.
+The database feeds a companion study, which compresses the simulated PTO response into a 12-term polynomial surrogate. The two studies are designed to work together: the hydrodynamic model provides the physical fidelity, and the reduced model provides speed and sensitivities that are easy to interpret.
 
 ## What the model establishes
 
-The array should be treated as one coupled hydrodynamic system. Wave fields, RAOs, and phase-resolved motion all show that the response of each device depends on the presence and placement of the other.
+The array has to be treated as one coupled hydrodynamic system. The wave fields, RAOs, and phase-resolved motions all show that the response of each device depends on the presence and placement of the other.
 
-The model also creates a defensible path from geometry to performance mapping: define the bodies, compute the interaction coefficients, resolve response over a controlled parameter set, and only then reduce the data.
+The model also sets out a defensible route from geometry to a performance map: define the bodies, compute the interaction coefficients, resolve the response over a controlled parameter set, and only then reduce the data.
 
 ## Limits
 
-Potential-flow theory assumes inviscid, irrotational flow and linearized wave and body response. It does not directly capture viscous loss, strongly nonlinear free-surface behavior, or every control and mooring effect. Experimental comparison is therefore important before using the model outside the conditions for which those assumptions are credible.
+Potential-flow theory assumes inviscid, irrotational flow and linearized wave and body response. It does not directly capture viscous losses, strongly nonlinear free-surface behavior, or every control and mooring effect. The model should be compared with experiments before it is used outside the conditions where those assumptions hold.
 
 <div class="output-link">
   <strong>Full research report</strong>

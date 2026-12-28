@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A 12-term polynomial surrogate predicts two-device WEC-array power and exposes sensitivity to wave conditions.">
+<meta name="description" content="A 12-term polynomial surrogate predicts the power of a two-device WEC array and shows how sensitive it is to wave conditions.">
 
 <title>A Reduced Model for WEC-Array Power – Alex Sutherland</title>
 <style>
@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46941449b6866cdf6bbd6877005ab7e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -105,11 +105,11 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css">
 <meta property="og:title" content="A Reduced Model for WEC-Array Power – Alex Sutherland">
-<meta property="og:description" content="A 12-term polynomial surrogate predicts two-device WEC-array power and exposes sensitivity to wave conditions.">
+<meta property="og:description" content="A 12-term polynomial surrogate predicts the power of a two-device WEC array and shows how sensitive it is to wave conditions.">
 <meta property="og:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/ModelValidationComparison.svg">
 <meta property="og:site_name" content="Alex Sutherland">
 <meta name="twitter:title" content="A Reduced Model for WEC-Array Power – Alex Sutherland">
-<meta name="twitter:description" content="A 12-term polynomial surrogate predicts two-device WEC-array power and exposes sensitivity to wave conditions.">
+<meta name="twitter:description" content="A 12-term polynomial surrogate predicts the power of a two-device WEC array and shows how sensitive it is to wave conditions.">
 <meta name="twitter:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/ModelValidationComparison.svg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -169,7 +169,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    A 12-term polynomial surrogate predicts two-device WEC-array power and exposes sensitivity to wave conditions.
+    A 12-term polynomial surrogate predicts the power of a two-device WEC array and shows how sensitive it is to wave conditions.
   </div>
 </div>
 
@@ -193,7 +193,7 @@ Selected research · Reduced-order modeling
 <section id="twelve-polynomial-terms-capture-the-dominant-wec-array-power-response." class="level1">
 <h1>Twelve polynomial terms capture the dominant WEC-array power response.</h1>
 <p class="article-dek">
-A reduced surrogate preserves strong validation performance while making the dependence on wave height, period, direction, and device spacing explicit.
+A reduced surrogate validates nearly as well as the full model and makes the dependence on wave height, period, direction, and device spacing explicit.
 </p>
 <div class="article-meta">
 <div>
@@ -209,14 +209,14 @@ A reduced surrogate preserves strong validation performance while making the dep
 <section id="key-findings" class="level2 key-findings">
 <h2 data-anchor-id="key-findings">Key findings</h2>
 <ul>
-<li>Backward reduction retained 12 of 56 third-order polynomial terms.</li>
-<li>The reduced model achieved validation <span class="math inline">\(R^2=0.927\)</span>.</li>
+<li>Backward reduction kept 12 of 56 third-order polynomial terms.</li>
+<li>The reduced model reached a validation <span class="math inline">\(R^2\)</span> of 0.927.</li>
 <li>Height-driven terms, especially <span class="math inline">\(H_s\)</span>, <span class="math inline">\(H_s^2\)</span>, and <span class="math inline">\(H_s^2T_p\)</span>, carried most of the derivative-based influence.</li>
 </ul>
 </section>
 <section id="research-question" class="level2">
 <h2 data-anchor-id="research-question">Research question</h2>
-<p>A hydrodynamic simulation campaign can resolve array response over many spacings and sea states, but repeated evaluation is expensive. The aim was to replace that database with a compact analytical model that remained accurate enough for prediction and simple enough to interpret.</p>
+<p>A hydrodynamic simulation campaign can resolve array response over many spacings and sea states, but evaluating it again and again is expensive. The aim was to replace that database with a compact analytical model, accurate enough to predict with and simple enough to interpret.</p>
 <p>The target was mean PTO power,</p>
 <p><span class="math display">\[
 P_{\mathrm{PTO}}=f(S,H_s,T_p,\mathrm{Dir}),
@@ -225,27 +225,27 @@ P_{\mathrm{PTO}}=f(S,H_s,T_p,\mathrm{Dir}),
 </section>
 <section id="building-the-candidate-model" class="level2">
 <h2 data-anchor-id="building-the-candidate-model">Building the candidate model</h2>
-<p>Each input was standardized as <span class="math inline">\(z=(x-\mu)/\sigma\)</span>. Direction was encoded as sine and cosine rather than as a raw angle so that the representation remained continuous through <span class="math inline">\(0^\circ\)</span> and <span class="math inline">\(360^\circ\)</span>.</p>
-<p>A complete third-order polynomial basis produced 56 candidate terms. Ridge regression controlled the instability created by correlated polynomial features,</p>
+<p>Each input was standardized as <span class="math inline">\(z=(x-\mu)/\sigma\)</span>. Direction was encoded as a sine and a cosine, not as a raw angle, so that the representation stays continuous through <span class="math inline">\(0^\circ\)</span> and <span class="math inline">\(360^\circ\)</span>.</p>
+<p>A complete third-order polynomial basis gave 56 candidate terms. Polynomial features are strongly correlated, so ridge regression was used to keep the fit stable,</p>
 <p><span class="math display">\[
 \hat\beta=\arg\min_\beta\left(\lVert y-\Phi\beta\rVert^2+\lambda\lVert\beta\rVert^2\right).
 \]</span></p>
-<p>Backward elimination then removed terms that did not materially improve validation performance. With <span class="math inline">\(\lambda=10\)</span>, the final model retained 12 terms.</p>
+<p>Backward elimination then removed the terms that did not materially improve validation performance. With <span class="math inline">\(\lambda=10\)</span>, the final model kept 12 terms.</p>
 </section>
 <section id="validation" class="level2">
 <h2 data-anchor-id="validation">Validation</h2>
-<p>The sampled table contained 444,780 rows drawn from North Sea, PacWave South, and deep-water NDBC environmental datasets. On the held-out validation set, the reduced surrogate achieved <span class="math inline">\(R^2=0.927\)</span> and closely tracked the full polynomial model despite discarding most of its terms.</p>
+<p>The sampled table held 444,780 rows drawn from North Sea, PacWave South, and deep-water NDBC environmental datasets. On the held-out validation set, the reduced surrogate reached <span class="math inline">\(R^2=0.927\)</span> and tracked the full polynomial model closely, despite dropping most of its terms.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/ModelValidationComparison.svg" class="img-fluid figure-img"></p>
 <figcaption>Validation comparison between the full polynomial model and the 12-term surrogate.</figcaption>
 </figure>
 </div>
-<p>The result demonstrates useful compression: the dominant response structure survives in a much smaller expression. For publication, the validation record should also state the power units associated with the reported RMSE and document how environmental cases were separated between training and validation.</p>
+<p>The compression works: the dominant structure of the response survives in a much smaller expression. Two details are still missing from the validation record, namely the power units for the reported RMSE and a description of how environmental cases were split between training and validation.</p>
 </section>
 <section id="what-the-response-surface-shows" class="level2">
 <h2 data-anchor-id="what-the-response-surface-shows">What the response surface shows</h2>
-<p>The reduced expression was evaluated across the <span class="math inline">\((H_s,T_p)\)</span> domain. Absolute array power rises strongly with wave height and forms a structured band across peak period. The conditions that maximize absolute power are not necessarily those that maximize normalized performance, so capture width and total power must be interpreted separately.</p>
+<p>The reduced expression was evaluated across the <span class="math inline">\((H_s,T_p)\)</span> domain. Absolute array power rises steeply with wave height and forms a distinct band across peak period. The conditions that maximize absolute power are not necessarily the ones that maximize normalized performance, so capture width and total power have to be read separately.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/PTOPowerSurface.svg" class="img-fluid figure-img"></p>
@@ -255,13 +255,13 @@ P_{\mathrm{PTO}}=f(S,H_s,T_p,\mathrm{Dir}),
 </section>
 <section id="exact-sensitivity-from-an-interpretable-model" class="level2">
 <h2 data-anchor-id="exact-sensitivity-from-an-interpretable-model">Exact sensitivity from an interpretable model</h2>
-<p>Because the surrogate is a polynomial, its derivatives are analytical. A span-scaled sensitivity measure placed derivatives with different physical units on comparable footing before combining them,</p>
+<p>Because the surrogate is a polynomial, its derivatives are available in closed form. A span-scaled sensitivity measure puts derivatives with different physical units on a comparable footing before combining them,</p>
 <p><span class="math display">\[
 S_{\mathrm{tot}}=
 \sqrt{\sum_{x\in\{H_s,T_p,S,\beta\}}
 \left(\left|\frac{\partial P_{\mathrm{PTO}}}{\partial x}\right|\Delta x\right)^2}.
 \]</span></p>
-<p>The highest total sensitivity appeared in the high-<span class="math inline">\(H_s\)</span>, low-<span class="math inline">\(T_p\)</span> region. Term-level analysis showed that the linear and quadratic wave-height terms and the mixed <span class="math inline">\(H_s^2T_p\)</span> term accounted for most of the influence.</p>
+<p>Total sensitivity was highest in the region of high <span class="math inline">\(H_s\)</span> and low <span class="math inline">\(T_p\)</span>. A term-by-term breakdown showed that the linear and quadratic wave-height terms and the mixed <span class="math inline">\(H_s^2T_p\)</span> term accounted for most of the influence.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/images/constructing-a-polynomial-surrogate-for-wec-array-power/TotalSensitivity.svg" class="img-fluid figure-img"></p>
@@ -271,12 +271,12 @@ S_{\mathrm{tot}}=
 </section>
 <section id="interpretation" class="level2">
 <h2 data-anchor-id="interpretation">Interpretation</h2>
-<p>The value of the reduced model is not simply speed. It creates a direct bridge between a physics-derived database and a small mathematical expression whose slopes and interactions can be inspected exactly.</p>
-<p>That makes it useful both for rapid prediction and for deciding where additional simulations would be most informative. Regions of high derivative magnitude are natural candidates for denser sampling, uncertainty analysis, or targeted physical investigation.</p>
+<p>Speed is only part of the value of the reduced model. It also links a physics-derived database to a small mathematical expression whose slopes and interactions can be inspected exactly.</p>
+<p>That makes it useful for rapid prediction and for deciding where more simulations would be most informative. Regions where the derivatives are large are natural candidates for denser sampling, uncertainty analysis, or targeted physical investigation.</p>
 </section>
 <section id="limitations" class="level2">
 <h2 data-anchor-id="limitations">Limitations</h2>
-<p>Polynomial extrapolation outside the sampled domain is unsafe, and a single global <span class="math inline">\(R^2\)</span> does not show where errors are concentrated. A stronger uncertainty assessment would report residual structure by sea-state region, confirm group-wise separation between training and validation, and compare the polynomial against simpler and more flexible alternatives.</p>
+<p>A polynomial should not be extrapolated outside the sampled domain, and a single global <span class="math inline">\(R^2\)</span> does not show where the errors are concentrated. A stronger uncertainty assessment would report residuals by sea-state region, confirm that training and validation data were separated by group, and compare the polynomial with both simpler and more flexible alternatives.</p>
 <div class="output-link">
 <p><strong>Full research report</strong> <a href="../assets/pdfs/wec-array-final-solo-report.pdf">Download the complete analysis (PDF)</a></p>
 </div>

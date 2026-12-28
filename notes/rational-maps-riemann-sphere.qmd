@@ -14,7 +14,7 @@ suppress-bibliography: true
 <p class="article-kicker">Mathematical note · Complex analysis</p>
 # Rational maps on the Riemann sphere.
 
-<p class="article-dek">Compactifying the complex plane turns analytic, algebraic, and geometric descriptions into views of the same object.</p>
+<p class="article-dek">Once the complex plane is compactified, the analytic, algebraic, and geometric descriptions of a map turn out to be views of the same object.</p>
 
 <div class="article-meta">
   <div><strong>Subject</strong>Complex analysis</div>
@@ -25,24 +25,24 @@ suppress-bibliography: true
 ::: {.key-findings}
 ## Central idea
 
-Every meromorphic function on the Riemann sphere is rational. Its degree records how the sphere covers itself, and the degree-one maps are precisely the Möbius transformations.
+Every meromorphic function on the Riemann sphere is rational. Its degree counts how many times the map wraps the sphere over itself, and the maps of degree one are exactly the Möbius transformations.
 :::
 
 ## From plane to sphere
 
-Adjoining one point compactifies the complex plane,
+Adding a single point compactifies the complex plane,
 
 $$
 \Sigma=\mathbb{C}\cup\{\infty\}.
 $$
 
-Stereographic projection realizes $\Sigma$ as the unit sphere. If $Q=(x_1,x_2,x_3)$ is a point away from the north pole, its planar coordinates are
+Stereographic projection identifies $\Sigma$ with the unit sphere. If $Q=(x_1,x_2,x_3)$ is a point away from the north pole, its planar coordinates are
 
 $$
 x=\frac{x_1}{1-x_3},\qquad y=\frac{x_2}{1-x_3}.
 $$
 
-The north pole corresponds to infinity. What appeared to be unbounded behavior in the plane becomes local behavior near an ordinary point of a compact surface.
+The north pole corresponds to infinity. Behavior that looked unbounded in the plane becomes local behavior near an ordinary point of a compact surface.
 
 ![Stereographic projection between the unit sphere and the complex plane.](../assets/images/mathematical-bridges/StereographicProjection.jpg){fig-align="center" width="48%"}
 
@@ -54,9 +54,9 @@ $$
 J(z)=\frac{1}{z}
 $$
 
-exchanges zero and infinity, allowing behavior near infinity to be studied in a local coordinate near zero.
+exchanges zero and infinity, so behavior near infinity can be studied in a local coordinate near zero.
 
-Compactness then imposes a strong global restriction: a meromorphic function on $\Sigma$ has only finitely many poles. Removing their principal parts leaves a holomorphic function on a compact Riemann surface, and that remainder must be constant. Consequently,
+Compactness then imposes a strong global restriction: a meromorphic function on $\Sigma$ has only finitely many poles. Subtracting their principal parts leaves a holomorphic function on a compact Riemann surface, which must be constant. It follows that
 
 $$
 f(z)=\frac{p(z)}{q(z)}
@@ -72,9 +72,9 @@ $$
 \deg f=\max\{\deg p,\deg q\}.
 $$
 
-This algebraic degree is also geometric. A degree-$k$ rational map is generically a $k$-to-one self-map of the sphere, with multiplicity changing only at branch points.
+The algebraic degree also has a geometric meaning. A rational map of degree $k$ is generically a $k$-to-one map of the sphere to itself, and the multiplicity changes only at branch points.
 
-The map $f(z)=z^2$ is generically two-to-one. Its exceptional points are zero and infinity, where the local multiplicity is two.
+The map $f(z)=z^2$ is generically two-to-one. The exceptions are zero and infinity, where the local multiplicity is two.
 
 ![The map $z\mapsto z^2$ viewed as a branched self-covering of the sphere.](../assets/images/mathematical-bridges/CoveringSpace.jpg){fig-align="center" width="82%"}
 
@@ -86,7 +86,7 @@ $$
 T(z)=\frac{az+b}{cz+d},\qquad ad-bc\ne0.
 $$
 
-They are exactly the meromorphic bijections of the sphere. Rotations, dilations, translations, and inversion are all examples, and together they generate the full Möbius group.
+These are exactly the meromorphic bijections of the sphere. Rotations, dilations, translations, and inversion are all examples, and together they generate the full Möbius group.
 
 A non-singular matrix
 
@@ -94,17 +94,17 @@ $$
 M=\begin{pmatrix}a&b\\c&d\end{pmatrix}
 $$
 
-represents the same transformation after multiplication by any nonzero scalar. Composition corresponds to matrix multiplication, giving
+represents the same transformation as any nonzero scalar multiple of itself. Composition of maps corresponds to matrix multiplication, which gives
 
 $$
 \operatorname{Aut}(\Sigma)\cong PGL(2,\mathbb C).
 $$
 
-Here the three viewpoints meet: the maps are meromorphic bijections, projective linear transformations, and conformal automorphisms that send generalized circles to generalized circles.
+The three viewpoints meet here. The same maps are meromorphic bijections, projective linear transformations, and conformal automorphisms that send generalized circles to generalized circles.
 
 ## Why the connection is useful
 
-The sphere turns several separate-looking facts into one sequence,
+On the sphere, several facts that look unrelated fall into a single chain,
 
 $$
 \text{compactification}\longrightarrow
@@ -113,7 +113,7 @@ $$
 PGL(2,\mathbb C).
 $$
 
-Analysis determines which maps are possible, algebra records them as rational functions and matrices, and geometry explains their global action.
+Analysis determines which maps are possible, algebra records them as rational functions and matrices, and geometry explains how they act on the whole sphere.
 
 <div class="output-link">
   <strong>Full expository paper</strong>

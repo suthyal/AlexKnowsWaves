@@ -1,6 +1,6 @@
 ---
 title: "Motion-Capture Classification for Wave-Basin Experiments"
-description: "A geometry-based classifier converts inconsistent motion-capture records into an analysis-ready structural dataset."
+description: "A geometry-based classifier turns inconsistent motion-capture records into a structural dataset ready for analysis."
 format:
   html:
     title-block: false
@@ -11,7 +11,7 @@ format:
 <p class="article-kicker">Selected research · Wave-basin measurement</p>
 # Geometry recovers reliable beam motion from an inconsistent experimental archive.
 
-<p class="article-dek">A representative-frame classifier identifies structural markers by shape and spacing, then extracts their complete trajectories for bending analysis and model comparison.</p>
+<p class="article-dek">The classifier picks one representative frame per trial, identifies the structural markers in it by shape and spacing, and then pulls their full trajectories for bending analysis and model comparison.</p>
 
 <div class="article-meta">
   <div><strong>Facility</strong>O.H. Hinsdale Large Wave Basin</div>
@@ -22,20 +22,20 @@ format:
 ::: {.key-findings}
 ## Key findings
 
-- Geometry was more reliable than labels, which changed across the campaign.
-- A single high-visibility frame was sufficient to identify markers whose full trajectories could then be extracted.
-- Configuration-specific templates and pair-level constraints resolved cases that defeated one global template.
+- Geometry was more reliable than the marker labels, which changed during the campaign.
+- One high-visibility frame was enough to identify the markers, and their full trajectories could then be extracted.
+- Configuration-specific templates and pair-level constraints resolved cases that a single global template could not.
 :::
 
 ## Experimental problem
 
-Two floating beams were tested in a V-shaped arrangement to investigate local wave amplification. Motion-capture markers recorded beam motion and deformation alongside fixed calibration points and markers in the surrounding field.
+Two floating beams were tested in a V-shaped arrangement to study local wave amplification. Motion-capture markers recorded the motion and deformation of the beams, along with fixed calibration points and markers in the surrounding field.
 
 ![Floating beam experiment in the O.H. Hinsdale Large Wave Basin.](../assets/images/beam-classification/beam_in_hinsdale.png)
 
-The archive was difficult to use directly. Marker labels were not stable across runs, beam geometry changed between configuration families, and not every point remained visible. Manual relabeling would have been slow and difficult to reproduce.
+The archive was hard to use as recorded. Marker labels were not stable from run to run, the beam geometry changed between configuration families, and some points dropped out of view. Relabeling by hand would have been slow and hard to reproduce.
 
-The useful signal was geometric: five ordered points on each beam formed a recognizable shape even when their labels changed.
+What stayed constant was the geometry. The five ordered points on each beam formed a recognizable shape even when their labels changed.
 
 ![Experimental layout and key geometric variables.](../assets/images/beam-classification/EXPERIMENTAL_LAYOUT.svg)
 
@@ -47,15 +47,15 @@ $$
 X\in\mathbb{R}^{N_m\times 4\times N_t},
 $$
 
-with $N_m$ labeled markers and $N_t$ frames. Instead of classifying every frame independently, the method searched a window around the trial midpoint and selected the frame containing the largest number of valid markers. Ties were resolved in favor of the frame nearest the midpoint.
+with $N_m$ labeled markers and $N_t$ frames. The method does not classify every frame independently. It searches a window around the midpoint of the trial and selects the frame with the most valid markers, breaking ties in favor of the frame nearest the midpoint.
 
-This turns a moving point-cloud problem into a static assignment problem. Once a marker is identified in the representative frame, its entire measured trajectory follows from the archive index.
+This turns a moving point-cloud problem into a static assignment problem. Once a marker is identified in the representative frame, its whole measured trajectory follows from its index in the archive.
 
 ## Templates and candidate selection
 
-One global template was not adequate because the beam gap changed between configuration families. Three families were therefore represented: the standard arrangement, a 60 cm apex gap, and a 120 cm apex gap.
+A single global template was not enough, because the gap between the beams changed from one configuration family to the next. The classifier therefore uses three families: the standard arrangement, a 60 cm apex gap, and a 120 cm apex gap.
 
-For each family, a small labeled set defined mean point locations, segment lengths, directions, and left–right beam separation. Local neighborhoods around the expected points limited the candidate set before scoring.
+For each family, a small labeled set defined the mean point locations, segment lengths, directions, and left–right beam separation. Only points in local neighborhoods around the expected locations were considered as candidates for scoring.
 
 For an ordered five-point candidate $q_{b,1},\ldots,q_{b,5}$, the score combined position, spacing, direction, turn angle, and a weak line-fit penalty,
 
@@ -63,13 +63,13 @@ $$
 J_b=w_pJ_{\mathrm{pos}}+w_sJ_{\mathrm{space}}+w_dJ_{\mathrm{dir}}+w_tJ_{\mathrm{turn}}+w_\ell J_{\mathrm{line}}.
 $$
 
-The line term was deliberately weak: it rejected implausible assignments without forcing a flexible beam to behave as a rigid straight segment.
+The line term was kept weak on purpose. It rejects implausible assignments without forcing a flexible beam to look like a rigid straight segment.
 
 ## Physical constraints at the pair level
 
-Left and right candidates were scored separately and then evaluated together. A pair was rejected if it reused a marker or if the two beam polylines crossed in plan view. A separation penalty favored configurations consistent with the training geometry.
+Left and right candidates were scored separately and then evaluated as a pair. A pair was rejected if it used the same marker twice or if the two beam polylines crossed in plan view. A separation penalty favored pairs consistent with the training geometry.
 
-These constraints eliminated assignments that looked locally plausible but could not represent the physical experiment.
+These constraints removed assignments that looked plausible locally but could not occur in the physical experiment.
 
 ![Successful representative-frame beam classification.](../assets/images/beam-classification/DiagCase1_Q100H05T12R_H0p05_T1p2_BEAM_planDiagnostic.png)
 
@@ -77,14 +77,14 @@ These constraints eliminated assignments that looked locally plausible but could
 
 ## Research value
 
-The resulting archive separates left-beam, right-beam, calibration, and field trajectories while preserving run metadata and corresponding wave-gauge records. That data product supports deformation estimates, comparisons between beam-present and no-beam cases, and validation of hydrodynamic and structural models.
+The resulting archive separates left-beam, right-beam, calibration, and field trajectories, and it keeps the run metadata and matching wave-gauge records alongside them. It supports deformation estimates, comparisons between runs with and without the beams, and validation of hydrodynamic and structural models.
 
 ![Beam-shape estimate derived from the ordered marker trajectories.](../assets/images/beam-classification/BENDING_FIT.svg)
 
-The important contribution is not classification for its own sake. It is the recovery of consistent structural measurements from an archive that could not be analyzed reliably by label alone.
+The classifier matters because of what it recovers: consistent structural measurements from an archive that could not be analyzed reliably by label alone.
 
 ## Limits and next evidence
 
-The classifier was developed against the usable beam-present records, while remaining failures were associated mainly with incomplete beam visibility. A publication-ready evaluation should state the number of trials, the success rate, the size of the labeled template set, and error rates under deliberate marker dropout. Those metrics would distinguish algorithmic failure from insufficient measurement coverage.
+The classifier was developed on the usable records with the beams present, and the remaining failures came mainly from incomplete beam visibility. A full evaluation still needs to report the number of trials, the success rate, the size of the labeled template set, and the error rate under deliberate marker dropout. Those numbers would separate failures of the algorithm from gaps in measurement coverage.
 
 :::

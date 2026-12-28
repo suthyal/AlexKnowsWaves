@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="A mathematical note showing how operators, boundary conditions, and separation of variables select classical water-wave modes.">
+<meta name="description" content="A mathematical note on how operators, boundary conditions, and separation of variables select the classical water-wave modes.">
 
 <title>Eigenfunctions and Water-Wave Modes – Alex Sutherland</title>
 <style>
@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46941449b6866cdf6bbd6877005ab7e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -105,12 +105,12 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css">
 <meta property="og:title" content="Eigenfunctions and Water-Wave Modes – Alex Sutherland">
-<meta property="og:description" content="A mathematical note showing how operators, boundary conditions, and separation of variables select classical water-wave modes.">
+<meta property="og:description" content="A mathematical note on how operators, boundary conditions, and separation of variables select the classical water-wave modes.">
 <meta property="og:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/og.png">
 <meta property="og:site_name" content="Alex Sutherland">
 <meta property="og:image:alt" content="Alex Sutherland — Ocean engineering and applied mathematics">
 <meta name="twitter:title" content="Eigenfunctions and Water-Wave Modes – Alex Sutherland">
-<meta name="twitter:description" content="A mathematical note showing how operators, boundary conditions, and separation of variables select classical water-wave modes.">
+<meta name="twitter:description" content="A mathematical note on how operators, boundary conditions, and separation of variables select the classical water-wave modes.">
 <meta name="twitter:image" content="https://suthyal.github.io/AlexKnowsWaves/assets/images/og.png">
 <meta name="twitter:image:alt" content="Alex Sutherland — Ocean engineering and applied mathematics">
 <meta name="twitter:card" content="summary_large_image">
@@ -171,7 +171,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    A mathematical note showing how operators, boundary conditions, and separation of variables select classical water-wave modes.
+    A mathematical note on how operators, boundary conditions, and separation of variables select the classical water-wave modes.
   </div>
 </div>
 
@@ -195,7 +195,7 @@ Mathematical note · Water-wave theory
 <section id="why-classical-water-wave-modes-are-eigenfunctions." class="level1">
 <h1>Why classical water-wave modes are eigenfunctions.</h1>
 <p class="article-dek">
-Separation of variables turns the governing boundary-value problem into linked eigenvalue problems whose solutions determine oscillation, depth dependence, and dispersion.
+Separation of variables turns the governing boundary-value problem into linked eigenvalue problems. Their solutions fix how the wave oscillates, how it varies with depth, and how it disperses.
 </p>
 <div class="article-meta">
 <div>
@@ -210,7 +210,7 @@ Separation of variables turns the governing boundary-value problem into linked e
 </div>
 <section id="central-idea" class="level2 key-findings">
 <h2 data-anchor-id="central-idea">Central idea</h2>
-<p>The familiar sinusoidal and hyperbolic factors in linear wave theory are not arbitrary guesses. They are functional modes preserved by the governing operators and selected by the bottom and free-surface boundary conditions.</p>
+<p>The sinusoidal and hyperbolic factors in linear wave theory are not arbitrary guesses. They are the functions that the governing operators preserve, and the boundary conditions at the bed and the free surface select them.</p>
 </section>
 <section id="from-vectors-to-functions" class="level2">
 <h2 data-anchor-id="from-vectors-to-functions">From vectors to functions</h2>
@@ -218,12 +218,12 @@ Separation of variables turns the governing boundary-value problem into linked e
 <p><span class="math display">\[
 Av=\lambda v.
 \]</span></p>
-<p>The transformation changes magnitude but not direction. A differential operator has the same structure, except that its eigenvectors are functions.</p>
+<p>The matrix changes the vector’s magnitude but not its direction. A differential operator has the same structure, except that its eigenvectors are functions.</p>
 <p>For example,</p>
 <p><span class="math display">\[
 \frac{d^2}{dt^2}e^{i\omega t}=-\omega^2e^{i\omega t}.
 \]</span></p>
-<p>The complex exponential is an eigenfunction of the second derivative, with eigenvalue <span class="math inline">\(-\omega^2\)</span>. Its real and imaginary parts supply the sine and cosine modes familiar from vibration and wave problems.</p>
+<p>The complex exponential is an eigenfunction of the second derivative, with eigenvalue <span class="math inline">\(-\omega^2\)</span>. Its real and imaginary parts are the cosine and sine modes familiar from vibration and wave problems.</p>
 </section>
 <section id="separation-in-the-fluid-domain" class="level2">
 <h2 data-anchor-id="separation-in-the-fluid-domain">Separation in the fluid domain</h2>
@@ -231,7 +231,7 @@ Av=\lambda v.
 <p><span class="math display">\[
 \nabla^2\phi=0.
 \]</span></p>
-<p>In two dimensions, assume a separated spatial form <span class="math inline">\(\phi=X(x)Z(z)T(t)\)</span>. Dividing the spatial equation by <span class="math inline">\(XZ\)</span> gives</p>
+<p>In two dimensions, assume the separated form <span class="math inline">\(\phi=X(x)Z(z)T(t)\)</span>. Dividing Laplace’s equation by <span class="math inline">\(XZ\)</span> gives</p>
 <p><span class="math display">\[
 \frac{X''}{X}=-\frac{Z''}{Z}=-k^2,
 \]</span></p>
@@ -243,19 +243,19 @@ X''+k^2X=0,\qquad Z''-k^2Z=0.
 <p><span class="math display">\[
 X(x)=A\cos(kx)+B\sin(kx),
 \]</span></p>
-<p>while the vertical solutions are exponential or hyperbolic. The opposite signs are what produce periodic behavior along the surface and decay or depth structure through the water column.</p>
+<p>while the vertical solutions are exponential or hyperbolic. The opposite signs in the two equations are the reason the wave is periodic along the surface but varies monotonically with depth.</p>
 </section>
 <section id="boundary-conditions-select-the-mode" class="level2">
 <h2 data-anchor-id="boundary-conditions-select-the-mode">Boundary conditions select the mode</h2>
-<p>The separation constant <span class="math inline">\(k\)</span> is not chosen freely. For water of depth <span class="math inline">\(h\)</span>, the impermeable-bed condition is</p>
+<p>The separation constant <span class="math inline">\(k\)</span> cannot be chosen freely. For water of depth <span class="math inline">\(h\)</span>, the impermeable-bed condition is</p>
 <p><span class="math display">\[
 \frac{\partial\phi}{\partial z}=0\qquad\text{at }z=-h.
 \]</span></p>
-<p>It selects a vertical factor proportional to <span class="math inline">\(\cosh k(z+h)\)</span>. Linearized kinematic and dynamic conditions at the free surface then link the vertical structure to the harmonic time dependence. Their compatibility yields the dispersion relation</p>
+<p>It selects a vertical factor proportional to <span class="math inline">\(\cosh k(z+h)\)</span>. The linearized kinematic and dynamic conditions at the free surface then tie the vertical structure to the harmonic time dependence. They can both hold only if <span class="math inline">\(k\)</span> and <span class="math inline">\(\sigma\)</span> satisfy the dispersion relation</p>
 <p><span class="math display">\[
 \sigma^2=gk\tanh(kh).
 \]</span></p>
-<p>This is the decisive selection rule. Wavenumber <span class="math inline">\(k\)</span> and angular frequency <span class="math inline">\(\sigma\)</span> are related eigenvalue-like quantities fixed by the operator, domain, and boundary conditions.</p>
+<p>This is the selection rule that matters most. The wavenumber <span class="math inline">\(k\)</span> and the angular frequency <span class="math inline">\(\sigma\)</span> behave like linked eigenvalues, fixed by the operator, the domain, and the boundary conditions.</p>
 </section>
 <section id="the-classical-mode" class="level2">
 <h2 data-anchor-id="the-classical-mode">The classical mode</h2>
@@ -266,22 +266,22 @@ X(x)=A\cos(kx)+B\sin(kx),
 \frac{\cosh k(z+h)}{\cosh kh}
 \sin(kx-\sigma t).
 \]</span></p>
-<p>Each factor has a distinct role:</p>
+<p>Each factor has its own job:</p>
 <ul>
-<li><span class="math inline">\(\sin(kx-\sigma t)\)</span> describes horizontal and temporal phase,</li>
-<li><span class="math inline">\(\cosh k(z+h)/\cosh kh\)</span> describes variation with depth,</li>
+<li><span class="math inline">\(\sin(kx-\sigma t)\)</span> describes the phase in space and time,</li>
+<li><span class="math inline">\(\cosh k(z+h)/\cosh kh\)</span> describes the variation with depth,</li>
 <li><span class="math inline">\(\sigma^2=gk\tanh(kh)\)</span> ensures that the free-surface conditions are satisfied.</li>
 </ul>
-<p>The mode is therefore a solution to an entire boundary-value problem, not merely to Laplace’s equation in isolation.</p>
+<p>The mode solves the whole boundary-value problem, not just Laplace’s equation.</p>
 </section>
 <section id="why-the-viewpoint-matters" class="level2">
 <h2 data-anchor-id="why-the-viewpoint-matters">Why the viewpoint matters</h2>
-<p>Eigenvectors reveal the directions naturally preserved by a matrix. Eigenfunctions reveal the shapes naturally preserved by a differential operator. In water-wave theory, those shapes provide a basis for decomposing more complicated fields into modes whose behavior can be analyzed separately.</p>
-<p>This perspective also clarifies where the physics enters. The differential equation determines the allowable families of functions; the geometry and boundary conditions decide which members of those families can exist.</p>
+<p>Eigenvectors are the directions a matrix preserves. Eigenfunctions are the shapes a differential operator preserves. In water-wave theory, those shapes form a basis: a complicated field can be decomposed into modes, and each mode can be analyzed on its own.</p>
+<p>The viewpoint also shows where the physics enters. The differential equation determines which families of functions are allowed, and the geometry and boundary conditions decide which members of those families can exist.</p>
 </section>
 <section id="limits" class="level2">
 <h2 data-anchor-id="limits">Limits</h2>
-<p>The derivation assumes small-amplitude waves, inviscid and irrotational flow, a flat impermeable bed, and linearized free-surface conditions. Nonlinearity, viscosity, variable bathymetry, and strong breaking require richer descriptions, but the eigenfunction picture remains the organizing starting point for many of them.</p>
+<p>The derivation assumes small-amplitude waves, inviscid and irrotational flow, a flat impermeable bed, and linearized free-surface conditions. Nonlinearity, viscosity, variable bathymetry, and strong breaking all need richer descriptions, though many of those descriptions still start from the eigenfunction picture.</p>
 </section>
 </section>
 </div>

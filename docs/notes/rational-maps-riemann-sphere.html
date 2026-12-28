@@ -43,7 +43,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-46941449b6866cdf6bbd6877005ab7e7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -193,7 +193,7 @@ Mathematical note · Complex analysis
 <section id="rational-maps-on-the-riemann-sphere." class="level1">
 <h1>Rational maps on the Riemann sphere.</h1>
 <p class="article-dek">
-Compactifying the complex plane turns analytic, algebraic, and geometric descriptions into views of the same object.
+Once the complex plane is compactified, the analytic, algebraic, and geometric descriptions of a map turn out to be views of the same object.
 </p>
 <div class="article-meta">
 <div>
@@ -208,19 +208,19 @@ Compactifying the complex plane turns analytic, algebraic, and geometric descrip
 </div>
 <section id="central-idea" class="level2 key-findings">
 <h2 data-anchor-id="central-idea">Central idea</h2>
-<p>Every meromorphic function on the Riemann sphere is rational. Its degree records how the sphere covers itself, and the degree-one maps are precisely the Möbius transformations.</p>
+<p>Every meromorphic function on the Riemann sphere is rational. Its degree counts how many times the map wraps the sphere over itself, and the maps of degree one are exactly the Möbius transformations.</p>
 </section>
 <section id="from-plane-to-sphere" class="level2">
 <h2 data-anchor-id="from-plane-to-sphere">From plane to sphere</h2>
-<p>Adjoining one point compactifies the complex plane,</p>
+<p>Adding a single point compactifies the complex plane,</p>
 <p><span class="math display">\[
 \Sigma=\mathbb{C}\cup\{\infty\}.
 \]</span></p>
-<p>Stereographic projection realizes <span class="math inline">\(\Sigma\)</span> as the unit sphere. If <span class="math inline">\(Q=(x_1,x_2,x_3)\)</span> is a point away from the north pole, its planar coordinates are</p>
+<p>Stereographic projection identifies <span class="math inline">\(\Sigma\)</span> with the unit sphere. If <span class="math inline">\(Q=(x_1,x_2,x_3)\)</span> is a point away from the north pole, its planar coordinates are</p>
 <p><span class="math display">\[
 x=\frac{x_1}{1-x_3},\qquad y=\frac{x_2}{1-x_3}.
 \]</span></p>
-<p>The north pole corresponds to infinity. What appeared to be unbounded behavior in the plane becomes local behavior near an ordinary point of a compact surface.</p>
+<p>The north pole corresponds to infinity. Behavior that looked unbounded in the plane becomes local behavior near an ordinary point of a compact surface.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/images/mathematical-bridges/StereographicProjection.jpg" class="img-fluid figure-img" style="width:48.0%"></p>
@@ -234,8 +234,8 @@ x=\frac{x_1}{1-x_3},\qquad y=\frac{x_2}{1-x_3}.
 <p><span class="math display">\[
 J(z)=\frac{1}{z}
 \]</span></p>
-<p>exchanges zero and infinity, allowing behavior near infinity to be studied in a local coordinate near zero.</p>
-<p>Compactness then imposes a strong global restriction: a meromorphic function on <span class="math inline">\(\Sigma\)</span> has only finitely many poles. Removing their principal parts leaves a holomorphic function on a compact Riemann surface, and that remainder must be constant. Consequently,</p>
+<p>exchanges zero and infinity, so behavior near infinity can be studied in a local coordinate near zero.</p>
+<p>Compactness then imposes a strong global restriction: a meromorphic function on <span class="math inline">\(\Sigma\)</span> has only finitely many poles. Subtracting their principal parts leaves a holomorphic function on a compact Riemann surface, which must be constant. It follows that</p>
 <p><span class="math display">\[
 f(z)=\frac{p(z)}{q(z)}
 \]</span></p>
@@ -247,8 +247,8 @@ f(z)=\frac{p(z)}{q(z)}
 <p><span class="math display">\[
 \deg f=\max\{\deg p,\deg q\}.
 \]</span></p>
-<p>This algebraic degree is also geometric. A degree-<span class="math inline">\(k\)</span> rational map is generically a <span class="math inline">\(k\)</span>-to-one self-map of the sphere, with multiplicity changing only at branch points.</p>
-<p>The map <span class="math inline">\(f(z)=z^2\)</span> is generically two-to-one. Its exceptional points are zero and infinity, where the local multiplicity is two.</p>
+<p>The algebraic degree also has a geometric meaning. A rational map of degree <span class="math inline">\(k\)</span> is generically a <span class="math inline">\(k\)</span>-to-one map of the sphere to itself, and the multiplicity changes only at branch points.</p>
+<p>The map <span class="math inline">\(f(z)=z^2\)</span> is generically two-to-one. The exceptions are zero and infinity, where the local multiplicity is two.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../assets/images/mathematical-bridges/CoveringSpace.jpg" class="img-fluid figure-img" style="width:82.0%"></p>
@@ -262,27 +262,27 @@ f(z)=\frac{p(z)}{q(z)}
 <p><span class="math display">\[
 T(z)=\frac{az+b}{cz+d},\qquad ad-bc\ne0.
 \]</span></p>
-<p>They are exactly the meromorphic bijections of the sphere. Rotations, dilations, translations, and inversion are all examples, and together they generate the full Möbius group.</p>
+<p>These are exactly the meromorphic bijections of the sphere. Rotations, dilations, translations, and inversion are all examples, and together they generate the full Möbius group.</p>
 <p>A non-singular matrix</p>
 <p><span class="math display">\[
 M=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}
 \]</span></p>
-<p>represents the same transformation after multiplication by any nonzero scalar. Composition corresponds to matrix multiplication, giving</p>
+<p>represents the same transformation as any nonzero scalar multiple of itself. Composition of maps corresponds to matrix multiplication, which gives</p>
 <p><span class="math display">\[
 \operatorname{Aut}(\Sigma)\cong PGL(2,\mathbb C).
 \]</span></p>
-<p>Here the three viewpoints meet: the maps are meromorphic bijections, projective linear transformations, and conformal automorphisms that send generalized circles to generalized circles.</p>
+<p>The three viewpoints meet here. The same maps are meromorphic bijections, projective linear transformations, and conformal automorphisms that send generalized circles to generalized circles.</p>
 </section>
 <section id="why-the-connection-is-useful" class="level2">
 <h2 data-anchor-id="why-the-connection-is-useful">Why the connection is useful</h2>
-<p>The sphere turns several separate-looking facts into one sequence,</p>
+<p>On the sphere, several facts that look unrelated fall into a single chain,</p>
 <p><span class="math display">\[
 \text{compactification}\longrightarrow
 \text{rational maps}\longrightarrow
 \text{branched coverings}\longrightarrow
 PGL(2,\mathbb C).
 \]</span></p>
-<p>Analysis determines which maps are possible, algebra records them as rational functions and matrices, and geometry explains their global action.</p>
+<p>Analysis determines which maps are possible, algebra records them as rational functions and matrices, and geometry explains how they act on the whole sphere.</p>
 <div class="output-link">
 <p><strong>Full expository paper</strong> <a href="../assets/pdfs/mathematical-bridges.pdf">Download the paper with proofs and references (PDF)</a></p>
 </div>

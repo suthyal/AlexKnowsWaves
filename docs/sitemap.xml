@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://suthyal.github.io/AlexKnowsWaves/research.html</loc>
-    <lastmod>2026-08-22T22:41:17.358Z</lastmod>
-  </url>
-  <url>
-    <loc>https://suthyal.github.io/AlexKnowsWaves/research/wec-array-hydrodynamics.html</loc>
-    <lastmod>2026-08-22T22:02:57.640Z</lastmod>
-  </url>
-  <url>
-    <loc>https://suthyal.github.io/AlexKnowsWaves/research/pacwave-mooring-loads.html</loc>
-    <lastmod>2026-08-22T22:02:57.640Z</lastmod>
-  </url>
-  <url>
-    <loc>https://suthyal.github.io/AlexKnowsWaves/outputs.html</loc>
-    <lastmod>2026-08-22T22:41:36.715Z</lastmod>
-  </url>
-  <url>
-    <loc>https://suthyal.github.io/AlexKnowsWaves/notes/rational-maps-riemann-sphere.html</loc>
-    <lastmod>2026-08-22T22:02:57.640Z</lastmod>
-  </url>
-  <url>
     <loc>https://suthyal.github.io/AlexKnowsWaves/index.html</loc>
-    <lastmod>2026-08-22T22:40:54.065Z</lastmod>
-  </url>
-  <url>
-    <loc>https://suthyal.github.io/AlexKnowsWaves/about.html</loc>
-    <lastmod>2026-08-22T22:41:36.715Z</lastmod>
-  </url>
-  <url>
-    <loc>https://suthyal.github.io/AlexKnowsWaves/notes/eigenfunctions-water-waves.html</loc>
-    <lastmod>2026-08-22T22:02:57.640Z</lastmod>
+    <lastmod>2026-12-28T23:25:17.294Z</lastmod>
   </url>
   <url>
     <loc>https://suthyal.github.io/AlexKnowsWaves/notes.html</loc>
-    <lastmod>2026-08-22T22:41:36.715Z</lastmod>
+    <lastmod>2026-12-28T23:25:17.297Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suthyal.github.io/AlexKnowsWaves/notes/rational-maps-riemann-sphere.html</loc>
+    <lastmod>2026-12-28T23:25:17.293Z</lastmod>
   </url>
   <url>
     <loc>https://suthyal.github.io/AlexKnowsWaves/research/nonlinear-waves-wec-response.html</loc>
-    <lastmod>2026-08-22T22:02:57.640Z</lastmod>
-  </url>
-  <url>
-    <loc>https://suthyal.github.io/AlexKnowsWaves/research/wave-basin-motion-capture.html</loc>
-    <lastmod>2026-08-22T22:02:57.640Z</lastmod>
+    <lastmod>2026-12-28T23:25:16.566Z</lastmod>
   </url>
   <url>
     <loc>https://suthyal.github.io/AlexKnowsWaves/research/wec-array-power-surrogate.html</loc>
-    <lastmod>2026-08-22T22:02:57.640Z</lastmod>
+    <lastmod>2026-12-28T23:25:16.998Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suthyal.github.io/AlexKnowsWaves/outputs.html</loc>
+    <lastmod>2026-12-28T23:25:17.296Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suthyal.github.io/AlexKnowsWaves/research.html</loc>
+    <lastmod>2026-12-28T23:25:17.295Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suthyal.github.io/AlexKnowsWaves/research/wec-array-hydrodynamics.html</loc>
+    <lastmod>2026-12-28T23:25:16.894Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suthyal.github.io/AlexKnowsWaves/research/pacwave-mooring-loads.html</loc>
+    <lastmod>2026-12-28T23:25:16.678Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suthyal.github.io/AlexKnowsWaves/research/wave-basin-motion-capture.html</loc>
+    <lastmod>2026-12-28T23:25:16.786Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suthyal.github.io/AlexKnowsWaves/notes/eigenfunctions-water-waves.html</loc>
+    <lastmod>2026-12-28T23:25:17.102Z</lastmod>
+  </url>
+  <url>
+    <loc>https://suthyal.github.io/AlexKnowsWaves/about.html</loc>
+    <lastmod>2026-12-28T23:25:17.294Z</lastmod>
   </url>
 </urlset>

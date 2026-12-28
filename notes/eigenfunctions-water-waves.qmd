@@ -1,6 +1,6 @@
 ---
 title: "Eigenfunctions and Water-Wave Modes"
-description: "A mathematical note showing how operators, boundary conditions, and separation of variables select classical water-wave modes."
+description: "A mathematical note on how operators, boundary conditions, and separation of variables select the classical water-wave modes."
 format:
   html:
     title-block: false
@@ -11,7 +11,7 @@ format:
 <p class="article-kicker">Mathematical note · Water-wave theory</p>
 # Why classical water-wave modes are eigenfunctions.
 
-<p class="article-dek">Separation of variables turns the governing boundary-value problem into linked eigenvalue problems whose solutions determine oscillation, depth dependence, and dispersion.</p>
+<p class="article-dek">Separation of variables turns the governing boundary-value problem into linked eigenvalue problems. Their solutions fix how the wave oscillates, how it varies with depth, and how it disperses.</p>
 
 <div class="article-meta">
   <div><strong>Subject</strong>Linear water waves</div>
@@ -22,7 +22,7 @@ format:
 ::: {.key-findings}
 ## Central idea
 
-The familiar sinusoidal and hyperbolic factors in linear wave theory are not arbitrary guesses. They are functional modes preserved by the governing operators and selected by the bottom and free-surface boundary conditions.
+The sinusoidal and hyperbolic factors in linear wave theory are not arbitrary guesses. They are the functions that the governing operators preserve, and the boundary conditions at the bed and the free surface select them.
 :::
 
 ## From vectors to functions
@@ -33,7 +33,7 @@ $$
 Av=\lambda v.
 $$
 
-The transformation changes magnitude but not direction. A differential operator has the same structure, except that its eigenvectors are functions.
+The matrix changes the vector's magnitude but not its direction. A differential operator has the same structure, except that its eigenvectors are functions.
 
 For example,
 
@@ -41,7 +41,7 @@ $$
 \frac{d^2}{dt^2}e^{i\omega t}=-\omega^2e^{i\omega t}.
 $$
 
-The complex exponential is an eigenfunction of the second derivative, with eigenvalue $-\omega^2$. Its real and imaginary parts supply the sine and cosine modes familiar from vibration and wave problems.
+The complex exponential is an eigenfunction of the second derivative, with eigenvalue $-\omega^2$. Its real and imaginary parts are the cosine and sine modes familiar from vibration and wave problems.
 
 ## Separation in the fluid domain
 
@@ -51,7 +51,7 @@ $$
 \nabla^2\phi=0.
 $$
 
-In two dimensions, assume a separated spatial form $\phi=X(x)Z(z)T(t)$. Dividing the spatial equation by $XZ$ gives
+In two dimensions, assume the separated form $\phi=X(x)Z(z)T(t)$. Dividing Laplace's equation by $XZ$ gives
 
 $$
 \frac{X''}{X}=-\frac{Z''}{Z}=-k^2,
@@ -69,23 +69,23 @@ $$
 X(x)=A\cos(kx)+B\sin(kx),
 $$
 
-while the vertical solutions are exponential or hyperbolic. The opposite signs are what produce periodic behavior along the surface and decay or depth structure through the water column.
+while the vertical solutions are exponential or hyperbolic. The opposite signs in the two equations are the reason the wave is periodic along the surface but varies monotonically with depth.
 
 ## Boundary conditions select the mode
 
-The separation constant $k$ is not chosen freely. For water of depth $h$, the impermeable-bed condition is
+The separation constant $k$ cannot be chosen freely. For water of depth $h$, the impermeable-bed condition is
 
 $$
 \frac{\partial\phi}{\partial z}=0\qquad\text{at }z=-h.
 $$
 
-It selects a vertical factor proportional to $\cosh k(z+h)$. Linearized kinematic and dynamic conditions at the free surface then link the vertical structure to the harmonic time dependence. Their compatibility yields the dispersion relation
+It selects a vertical factor proportional to $\cosh k(z+h)$. The linearized kinematic and dynamic conditions at the free surface then tie the vertical structure to the harmonic time dependence. They can both hold only if $k$ and $\sigma$ satisfy the dispersion relation
 
 $$
 \sigma^2=gk\tanh(kh).
 $$
 
-This is the decisive selection rule. Wavenumber $k$ and angular frequency $\sigma$ are related eigenvalue-like quantities fixed by the operator, domain, and boundary conditions.
+This is the selection rule that matters most. The wavenumber $k$ and the angular frequency $\sigma$ behave like linked eigenvalues, fixed by the operator, the domain, and the boundary conditions.
 
 ## The classical mode
 
@@ -98,22 +98,22 @@ $$
 \sin(kx-\sigma t).
 $$
 
-Each factor has a distinct role:
+Each factor has its own job:
 
-- $\sin(kx-\sigma t)$ describes horizontal and temporal phase,
-- $\cosh k(z+h)/\cosh kh$ describes variation with depth,
+- $\sin(kx-\sigma t)$ describes the phase in space and time,
+- $\cosh k(z+h)/\cosh kh$ describes the variation with depth,
 - $\sigma^2=gk\tanh(kh)$ ensures that the free-surface conditions are satisfied.
 
-The mode is therefore a solution to an entire boundary-value problem, not merely to Laplace’s equation in isolation.
+The mode solves the whole boundary-value problem, not just Laplace’s equation.
 
 ## Why the viewpoint matters
 
-Eigenvectors reveal the directions naturally preserved by a matrix. Eigenfunctions reveal the shapes naturally preserved by a differential operator. In water-wave theory, those shapes provide a basis for decomposing more complicated fields into modes whose behavior can be analyzed separately.
+Eigenvectors are the directions a matrix preserves. Eigenfunctions are the shapes a differential operator preserves. In water-wave theory, those shapes form a basis: a complicated field can be decomposed into modes, and each mode can be analyzed on its own.
 
-This perspective also clarifies where the physics enters. The differential equation determines the allowable families of functions; the geometry and boundary conditions decide which members of those families can exist.
+The viewpoint also shows where the physics enters. The differential equation determines which families of functions are allowed, and the geometry and boundary conditions decide which members of those families can exist.
 
 ## Limits
 
-The derivation assumes small-amplitude waves, inviscid and irrotational flow, a flat impermeable bed, and linearized free-surface conditions. Nonlinearity, viscosity, variable bathymetry, and strong breaking require richer descriptions, but the eigenfunction picture remains the organizing starting point for many of them.
+The derivation assumes small-amplitude waves, inviscid and irrotational flow, a flat impermeable bed, and linearized free-surface conditions. Nonlinearity, viscosity, variable bathymetry, and strong breaking all need richer descriptions, though many of those descriptions still start from the eigenfunction picture.
 
 :::
